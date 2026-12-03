@@ -1,6 +1,6 @@
 public class ArmaduraArmas extends Coleccionables{
     private String tipoArmadura;
-    private boolean removidoDelJuego = false;
+    /*Se quitó el boolean removidoDelJuego ya que es lo mismo que el boolean descatalogado del padre*/
 
 
     @Override
