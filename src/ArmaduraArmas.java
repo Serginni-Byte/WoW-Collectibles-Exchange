@@ -13,7 +13,7 @@ public class ArmaduraArmas extends Coleccionables{
     }
 
     public boolean isRemovidoDelJuego(){
-        return
+        return this.removidoDelJuego;
     }
 
     public void equiparVisualmente(){
