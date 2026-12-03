@@ -2,6 +2,12 @@ public class Mascotas extends Coleccionables{
     private int nivelActual = 0;
     private String familiaAtaque;
 
+    public Mascotas(int nivelActual,String familiaAtaque, String idObjeto, String nombre, String rareza, float tasaDrop, double precioBase, boolean descatalogado) {
+        super(idObjeto, nombre, rareza, tasaDrop, precioBase, descatalogado);
+        this.familiaAtaque = familiaAtaque;
+        this.nivelActual = nivelActual;
+    }
+
     @Override
     public double calcularValorMercado(){
         return
