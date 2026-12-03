@@ -8,7 +8,7 @@ public class Inventario {
     }
 
     public ArrayList<Coleccionables> getListaObjetos() {
-        return inventarioGlobal;
+        return ListaObjetos;
     }
 
     public Coleccionables removerItem(String idObjeto){
