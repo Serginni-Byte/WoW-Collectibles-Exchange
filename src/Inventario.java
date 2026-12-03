@@ -7,6 +7,10 @@ public class Inventario {
 
     }
 
+    public ArrayList<Coleccionables> getListaObjetos() {
+        return inventarioGlobal;
+    }
+
     public Coleccionables removerItem(String idObjeto){
         return
     }
