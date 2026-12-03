@@ -24,7 +24,11 @@ public class Inventario {
     }
 
     public double calcularValorTotal(){
-        return
+        double suma = 0.0;
+        for(Coleccionables object:ListaObjetos){
+            suma +=object.calcularValorMercado();
+        }
+        return suma;
     }
 
 }
