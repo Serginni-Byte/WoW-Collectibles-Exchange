@@ -14,7 +14,7 @@ public abstract class Coleccionables {
         this.precioBase = precioBase;
     }
 
-    public double calcularValorMercado(){
-        return
-    }
+    /*Es mejor que este sea un metodo abstracto ya que si o si sus hijas
+    tienen que implementar su propia logica debido a sus atributos exclusivos*/
+    public abstract double calcularValorMercado();
 }
