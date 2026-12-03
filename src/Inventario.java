@@ -20,7 +20,7 @@ public class Inventario {
     }
 
     public int getCantidadItems(){
-        return
+        return listaObjetos.size();
     }
 
     public double calcularValorTotal(){
