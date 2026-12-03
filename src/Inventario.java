@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class Inventario {
-    private ArrayList<Coleccionables> inventarioGlobal;
+    private ArrayList<Coleccionables> ListaObjetos;
 
     public void agregarItem(Coleccionables item){
 
