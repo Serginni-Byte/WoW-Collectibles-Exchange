@@ -6,6 +6,15 @@ public abstract class Coleccionables {
     protected double precioBase = 0.0;
     protected boolean descatalogado = false;
 
+    public Coleccionables(String idObjeto, String nombre, String rareza, float tasaDrop, double precioBase, boolean descatalogado){
+        this.idObjeto = idObjeto;
+        this.nombre = nombre;
+        this.rareza = rareza;
+        this.tasaDrop = tasaDrop;
+        this.precioBase = precioBase;
+        this.descatalogado = descatalogado;
+    }
+
     public double getPrecioBase() {
         return precioBase;
     }
