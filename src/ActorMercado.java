@@ -18,7 +18,12 @@ public abstract class ActorMercado {
     }
 
     public double calcularValorTotalColeccion(){
-        return //retorna double
+        /*La clase Inventario ya calcula el valor total de la coleccion
+        Lo que hacemos aqui es simplemente llamar al metodo de la clase Inventario
+        con el objeto tipo Inventario que hemos creado en la clase ActorMercado
+        así actua como otra capa de seguridad donde el usuario utiliza este metodo
+        y no el que está en Inventario*/
+        return this.inventarioPersonal.calcularValorTotal();
     }
 
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
