@@ -11,11 +11,20 @@ public class Inventario {
     }
 
     public ArrayList<Coleccionables> getListaObjetos() {
-        return ListaObjetos;
+        return listaObjetos;
     }
 
     public Coleccionables removerItem(String idObjeto){
-        return
+        Coleccionables itemEncontrado = obtenerItem(idObjeto);
+        for(Coleccionables item: listaObjetos){
+            if(item.getIdObjeto().equalsIgnoreCase(idObjeto)){
+                listaObjetos.remove(item); //Borramos el item de la lista o inventario
+            }
+        }
+        return itemEncontrado;//Guardamos ese mismo item en otra variable y lo retornamos
+        //Esto porque el removerItem debe funcionar como una transferencia, por lo que
+        //sale del inventario de uno y entra al inventario de otro.
+
     }
 
     public Coleccionables obtenerItem(String idObjeto){
@@ -42,7 +51,7 @@ public class Inventario {
         calcularValorMercado el programa debería utilizar las versioes overriden de
         cada hijo respectivo, y esto se suma en una iteración normal, se retorna esa
         suma final*/
-        for(Coleccionables object:ListaObjetos){
+        for(Coleccionables object:listaObjetos){
             suma +=object.calcularValorMercado();
         }
         return suma;
