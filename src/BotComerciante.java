@@ -8,6 +8,8 @@ public class BotComerciante extends ActorMercado{
     }
 
     public void generarOferta(){
-
+        /*Aqui debe llamar a la funcion .actualizarPrecios() de MotorEconomía
+        Ya que dentro de esa funcion estamos tambien calculando la inflacion
+        se genera la oferta en base a los precios actualizados.*/
     }
 }
