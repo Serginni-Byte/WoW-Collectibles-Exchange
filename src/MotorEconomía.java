@@ -2,6 +2,7 @@ public class MotorEconomía {
     //MotorEconomía usa Inventario
 
     private Inventario catalogoGlobal;
+    public static final double AMORTIGUADOR_INFLACION = 0.1;
 
     public double calcularInflacion(){
         /*Aqui se aplicó una formulita matematica que es inflacion por brecha
