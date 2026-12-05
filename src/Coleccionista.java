@@ -15,7 +15,7 @@ public class Coleccionista extends ActorMercado{
         return
     }
 
-    public String crearUsuario(){
+    public void crearUsuario(){
         System.out.println("Por favor ingrese un nombre para su usuario: ");
         usuario = scan.nextLine();
         return usuario;
