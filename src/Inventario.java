@@ -4,7 +4,10 @@ public class Inventario {
     private ArrayList<Coleccionables> listaObjetos;
 
     public void agregarItem(Coleccionables item){
-
+        /*Tomar en consideración validaciones, que pasa si el item no existe
+        * o que pasa si ya está agregado, por el momento esta es la lógica
+        * principal para agregarlo*/
+        listaObjetos.add(item);
     }
 
     public ArrayList<Coleccionables> getListaObjetos() {
