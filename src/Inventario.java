@@ -1,5 +1,8 @@
 import java.util.ArrayList;
-
+/*LÓGICA PRINCIPAL IMPLEMENTADA
+HACE FALTA:
+- Realizar validaciones
+- Hacer pruebas*/
 public class Inventario {
     private ArrayList<Coleccionables> listaObjetos;
 
