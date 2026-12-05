@@ -17,8 +17,14 @@ public class Coleccionista extends ActorMercado{
 
     public void crearUsuario(){
         System.out.println("Por favor ingrese un nombre para su usuario: ");
-        usuario = scan.nextLine();
-        return usuario;
+        this.usuario = scan.nextLine();
+        System.out.println("Por favor, ingrese una contraseña para su usuario: ");
+        this.constraseña = scan.nextLine();
+        System.out.println("====== REGISTRO EXISTOSO ======");
+        System.out.println("Bienvenido "+this.usuario+" a WoW Collectible Exchange");
+        /*NOTA: Aquí hace falta hacer validaciones como por ejemplo, no puede existir
+        * dos usuarios distintos, esto tomarlo en cuenta cuando implementemos ficheros
+        * la contraseña si puede ser la misma para varios usuarios.*/
     }
 
     public String imprimirInventarioPersonal(){
