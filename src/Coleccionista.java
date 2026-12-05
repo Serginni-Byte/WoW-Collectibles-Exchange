@@ -4,6 +4,7 @@ public class Coleccionista extends ActorMercado{
 
     private String usuario;
     private String constraseña;
+    Scanner scan = new Scanner(System.in);
 
     @Override
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
