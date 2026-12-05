@@ -19,4 +19,20 @@ public class Coleccionista extends ActorMercado{
     public String imprimirInventarioPersonal(){
         return
     }
+
+    public String getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
+    }
+
+    public String getConstraseña() {
+        return constraseña;
+    }
+
+    public void setConstraseña(String constraseña) {
+        this.constraseña = constraseña;
+    }
 }
