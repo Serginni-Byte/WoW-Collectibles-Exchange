@@ -1,5 +1,9 @@
 public class MotorEconomía {
     //MotorEconomía usa Inventario
+    /*LOGICA DE MOTORECONOMIA IMPLEMENTADA
+    * QUEDA POR HACER:
+    * - Realizar validaciones
+    * - Realizar pruebas*/
 
     private Inventario catalogoGlobal;
     public static final double AMORTIGUADOR_INFLACION = 0.1;
