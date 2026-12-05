@@ -15,6 +15,26 @@ public abstract class Coleccionables {
         this.descatalogado = descatalogado;
     }
 
+    public String getIdObjeto() {
+        return idObjeto;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getRareza() {
+        return rareza;
+    }
+
+    public float getTasaDrop() {
+        return tasaDrop;
+    }
+
+    public boolean isDescatalogado() {
+        return descatalogado;
+    }
+
     public double getPrecioBase() {
         return precioBase;
     }
