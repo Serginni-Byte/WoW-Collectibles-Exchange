@@ -4,6 +4,9 @@ public class MotorEconomía {
     private Inventario catalogoGlobal;
 
     public double calcularInflacion(){
+        /*Aqui se aplicó una formulita matematica que es inflacion por brecha
+        de mercado, es decir que se compara el precio del inventario con el precio
+         del mercado y pues suelen haber brechas, entonces hay inflacion*/
         double valorMercado = catalogoGlobal.calcularValorTotal();
         double sumaBase = 0.0;
         for(Coleccionables item: catalogoGlobal.getListaObjetos()){
