@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class Coleccionista extends ActorMercado{
 
     private String usuario;
