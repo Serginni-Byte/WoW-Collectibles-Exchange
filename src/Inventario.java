@@ -16,7 +16,16 @@ public class Inventario {
     }
 
     public Coleccionables obtenerItem(String idObjeto){
-        return
+        /*Se crea un for-each para recorrer item por y comparar sus idObjeto
+        * se retorna si lo encontramos, si no, retorna vacío. importante usar
+        * el ignoreCase, aunque queda a decisión si lo conservamos o cambiamos
+        * a un simple equals()*/
+        for(Coleccionables item: listaObjetos){
+            if(item.getIdObjeto().equalsIgnoreCase(idObjeto)){
+                return item;
+            }
+        }
+        return null;
     }
 
     public int getCantidadItems(){
