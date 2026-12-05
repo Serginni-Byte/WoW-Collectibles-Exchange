@@ -17,6 +17,11 @@ public class MotorEconomía {
     }
 
     public void actualizarPrecios(){
+        double tasInflacion = calcularInflacion();
+        for(Coleccionables item: catalogoGlobal.getListaObjetos()){
+            //Aqui sumamos 1 a la tasa de inflacion para que sea el 100% mas la inflacion
+            item.setPrecioBase(item.getPrecioBase()*(1+tasInflacion));
+        }
 
     }
 }
