@@ -1,0 +1,543 @@
+tipoArmadura;idObjeto;nombre;rareza;tasaDrop;precioBase;descatalogado
+Mano Izquierda - Orbe;ARM-001;Stormtamer's Orb;Épico;2.44;28659.45;false
+Mano Izquierda - Orbe;ARM-002;Tidebinder's Driftglobe;Épico;3.98;27082.9;false
+Mano Izquierda - Reliquia;ARM-003;Notorious Combatant's Etched Vessel;Épico;3.65;31402.33;false
+Mano Izquierda - Tomo;ARM-004;Scroll of Violent Tides;Épico;3.96;24974.41;false
+Mano Izquierda - General;ARM-005;Notorious Gladiator's Reprieve;Épico;1.25;98661.9;true
+Mano Izquierda - General;ARM-006;Notorious Aspirant's Reprieve;Épico;3.39;32360.04;false
+Mano Izquierda - General;ARM-007;Cursed Monkey Palm;Épico;2.5;25484.46;false
+Mano Izquierda - Linterna;ARM-008;Fogbreaker, Light of the Sea;Épico;3.17;29287.45;false
+Mano Izquierda - Tomo;ARM-009;Codex of Imminent Ruin;Épico;3.79;30656.51;false
+Mano Izquierda - General;ARM-010;Miss Miggi's Towering Spire;Épico;2.79;29889.03;false
+Mano Izquierda - Tomo;ARM-011;Uldir Subject Manifest;Épico;3.44;24900.9;false
+Mano Izquierda - Reliquia;ARM-012;Sinister Combatant's Etched Vessel;Épico;2.61;23714.19;false
+Mano Izquierda - General;ARM-013;Plundered Ambershaper's Egg;Raro;12.62;5366.3;false
+Mano Izquierda - Tomo;ARM-014;Plundered Codex of Otherworldly Vision;Raro;11.81;5972.5;false
+Mano Izquierda - General;ARM-015;Plundered Sapling Seed;Raro;11.24;6932.45;false
+Mano Izquierda - General;ARM-016;Plundered Sand-Scoured Fetish;Raro;9.71;5608.97;false
+Mano Izquierda - Reliquia;ARM-017;Vessel of Last Rites;Raro;8.33;6190.03;false
+Mano Izquierda - Orbe;ARM-018;Rattling Jar of Eyes;Raro;13.02;5992.96;false
+Mano Izquierda - Reliquia;ARM-019;Aureus Vessel;Raro;9.49;6215.13;false
+Mano Izquierda - General;ARM-020;Solena's Watchful Collection;Raro;12.24;5368.72;false
+Mano Izquierda - Reliquia;ARM-021;Inscribed Vessel of Mysticism;Raro;10.09;5610.47;false
+Mano Izquierda - Reliquia;ARM-022;Honorable Combatant's Etched Vessel;Raro;8.85;6464.6;false
+Mano Izquierda - Reliquia;ARM-023;Inked Vessel of Robust Regeneration;Raro;12.95;5790.1;false
+Mano Izquierda - Reliquia;ARM-024;Honorable Combatant's Inked Vessel;Raro;11.84;5823.82;false
+Mano Izquierda - Linterna;ARM-025;Ironcrest Lantern;Poco Común;13.92;1823.62;false
+Mano Izquierda - Tomo;ARM-026;Deeptide Scroll;Poco Común;17.88;1714.54;false
+Mano Izquierda - Linterna;ARM-027;Coldscale Lantern;Raro;12.64;5339.8;false
+Mano Izquierda - General;ARM-028;Gilded Hex-Maw;Raro;12.38;5626.8;false
+Mano Izquierda - General;ARM-029;Earthshaker's Flame;Raro;9.44;5607.97;false
+Mano Izquierda - Linterna;ARM-030;Wavecaller Beacon;Raro;12.68;4927.21;false
+Mano Izquierda - General;ARM-031;Warport Hex Focus;Poco Común;17.38;1747.04;false
+Mano Izquierda - Linterna;ARM-032;Gol Osigr Torch;Poco Común;17.65;1935.16;false
+Mano Izquierda - General;ARM-033;Ancient Chronicler's Focus;Raro;10.92;4991.95;false
+Mano Izquierda - Linterna;ARM-034;Deepwarden Torch;Poco Común;19.39;1622.25;false
+Mano Izquierda - General;ARM-035;Golden Fleet Mojo Charm;Poco Común;17.88;1628.22;false
+Mano Izquierda - Cetro;ARM-036;Loa-Pledged Rod;Raro;9.06;5466.24;false
+Mano Izquierda - General;ARM-037;Zocali Voodoo Idol;Poco Común;15.23;1844.04;false
+Mano Izquierda - General;ARM-038;Dread Gladiator's Reprieve;Épico;0.96;131600.81;true
+Mano Izquierda - General;ARM-039;Rivermarsh Juju;Poco Común;17.31;1782.93;false
+Mano Izquierda - Linterna;ARM-040;Soul-Pillar Lantern;Raro;10.8;5008.24;false
+Mano Izquierda - Tomo;ARM-041;Manual of Reverse Wounding;Poco Común;20.93;1288.06;false
+Mano Izquierda - Tomo;ARM-042;Manual of Elemental Enchancement;Poco Común;20.92;1256.03;false
+Mano Izquierda - General;ARM-043;Dread Aspirant's Reprieve;Raro;10.71;4853.94;false
+Mano Izquierda - General;ARM-044;Dread Combatant's Reprieve;Poco Común;14.16;1597.43;false
+Mano Izquierda - General;ARM-045;Thumping Demonheart Fetish;Épico;2.41;22308.08;false
+Mano Izquierda - General;ARM-046;Wild Gladiator's Reprieve;Épico;1.04;92613.1;true
+Mano Izquierda - General;ARM-047;Warmongering Gladiator's Reprieve;Épico;1.34;94649.21;true
+Mano Izquierda - General;ARM-048;Warmongering Combatant's Endgame;Raro;12.84;4541.18;false
+Mano Izquierda - General;ARM-049;Warmongering Combatant's Reprieve;Raro;8.54;4699.1;false
+Mano Izquierda - General;ARM-050;Wild Gladiator's Endgame;Épico;1.26;106755.72;true
+Mano Izquierda - General;ARM-051;Warmongering Gladiator's Endgame;Épico;1.49;100650.6;true
+Mano Izquierda - General;ARM-052;Gibbering Madness;Épico;2.8;24990.29;false
+Mano Izquierda - General;ARM-053;Deserter's Honor;Épico;3.91;23679.82;false
+Mano Izquierda - Linterna;ARM-054;Fel-Light Lantern;Épico;2.51;19795.0;false
+Mano Izquierda - Tomo;ARM-055;Erorus' Ledger of Trade;Épico;2.97;22541.9;false
+Mano Izquierda - General;ARM-056;Wild Combatant's Endgame;Raro;9.02;3861.58;false
+Mano Izquierda - General;ARM-057;Tor'goroth's Soul Prism;Raro;11.58;3874.5;false
+Mano Izquierda - General;ARM-058;Primal Combatant's Reprieve;Raro;8.32;4360.24;false
+Mano Izquierda - Reliquia;ARM-059;Bileslinger's Censer;Épico;2.76;25432.1;false
+Mano Izquierda - General;ARM-060;Primal Combatant's Endgame;Raro;12.12;4635.77;false
+Mano Izquierda - General;ARM-061;Caged Living Ooze;Épico;3.93;22021.09;false
+Mano Izquierda - Linterna;ARM-062;Engine-Stoker's Lantern;Épico;3.75;21086.81;false
+Mano Izquierda - General;ARM-063;Oshu'gun Basin;Poco Común;21.93;1091.71;false
+Mano Izquierda - Tomo;ARM-064;Resonating Tome of Zyzzix;Raro;11.17;4319.61;false
+Mano Izquierda - General;ARM-065;Primal Gladiator's Endgame;Épico;1.34;97780.57;true
+Mano Izquierda - Linterna;ARM-066;Flickering Lantern Wisp;Épico;2.75;20471.91;false
+Mano Izquierda - General;ARM-067;Interloper's Mossy Skull;Raro;9.65;4130.41;false
+Mano Izquierda - General;ARM-068;Gug'rokk's Grandmother;Raro;9.96;4706.78;false
+Mano Izquierda - Cetro;ARM-069;Captured Arcane Fragment;Épico;2.51;20340.49;false
+Mano Izquierda - General;ARM-070;Sadana's Grisly Visage;Raro;11.96;4895.35;false
+Mano Izquierda - General;ARM-071;Wild Combatant's Reprieve;Raro;13.34;4510.71;false
+Mano Izquierda - Orbe;ARM-072;Blackfire Crystal;Épico;3.38;25143.65;false
+Mano Izquierda - General;ARM-073;Primal Gladiator's Reprieve;Épico;1.01;101545.73;true
+Mano Izquierda - Orbe;ARM-074;Eye of the Beholder;Raro;10.74;4895.76;false
+Mano Izquierda - General;ARM-075;Genesaur Braid;Épico;3.02;22808.02;false
+Mano Izquierda - General;ARM-076;Socrethar's Stone;Raro;11.2;4579.36;false
+Mano Izquierda - General;ARM-077;Tesseract Timepiece;Épico;2.79;22825.64;false
+Mano Izquierda - Linterna;ARM-078;Nethershorn Lantern;Pobre;63.96;16.23;false
+Mano Izquierda - Reliquia;ARM-079;Tournament Gladiator's Endgame;Épico;1.03;101149.02;true
+Mano Izquierda - Reliquia;ARM-080;Tournament Gladiator's Reprieve;Épico;1.11;88360.17;true
+Mano Izquierda - General;ARM-081;Boneboiler's Cauldron;Raro;10.78;4648.33;false
+Mano Izquierda - Cetro;ARM-082;Ancestral Branch;Poco Común;18.24;830.26;false
+Mano Izquierda - Tomo;ARM-083;Ephial's Grimoire;Raro;9.77;3797.06;false
+Mano Izquierda - General;ARM-084;Ruhkmari Bowl;Poco Común;13.96;963.96;false
+Mano Izquierda - General;ARM-085;Shadowsage Cauldron;Poco Común;13.5;1070.16;false
+Mano Izquierda - Cetro;ARM-086;Vile Branch of Festerbloom;Raro;11.64;4058.37;false
+Mano Izquierda - General;ARM-087;Sunsworn Transcription;Poco Común;14.11;799.7;false
+Mano Izquierda - General;ARM-088;Transcription of Hir Oto'ro;Raro;13.37;4666.23;false
+Mano Izquierda - Tomo;ARM-089;Soulkeeper Ledger;Poco Común;17.84;919.58;false
+Mano Izquierda - Orbe;ARM-090;Zangarra Crystal;Poco Común;14.91;873.25;false
+Mano Izquierda - General;ARM-091;Evermorn Twig;Poco Común;13.83;779.51;false
+Mano Izquierda - Reliquia;ARM-092;Beastskull Vessel;Raro;13.55;4016.24;false
+Mano Izquierda - Cetro;ARM-093;Growthshaper Branch;Poco Común;22.88;785.66;false
+Mano Izquierda - Tomo;ARM-094;Shadowtome;Raro;12.63;4781.67;false
+Mano Izquierda - Orbe;ARM-095;Moonwhisper Crystal;Poco Común;18.41;858.14;false
+Mano Izquierda - Tomo;ARM-096;Hellscream's Tome of Destruction;Reliquia;0.5;207597.72;true
+Mano Izquierda - General;ARM-097;Juggernaut's Power Core;Épico;2.85;24126.28;false
+Mano Izquierda - General;ARM-098;Purehearted Cricket Cage;Épico;3.17;24606.47;false
+Mano Izquierda - General;ARM-099;Revelations of Y'Shaarj;Épico;3.65;25437.38;false
+Mano Izquierda - General;ARM-100;Festering Primordial Globule;Épico;3.27;25138.82;false
+Mano Izquierda - General;ARM-101;Prideful Gladiator's Endgame;Épico;1.01;100277.01;true
+Mano Izquierda - General;ARM-102;Prideful Gladiator's Reprieve;Épico;1.16;97829.2;true
+Mano Izquierda - Orbe;ARM-103;Orb of Arcing Lightning;Épico;2.52;26068.51;false
+Mano Izquierda - Orbe;ARM-104;Lei Shen's Orb of Command;Épico;3.88;24296.43;false
+Mano Izquierda - General;ARM-105;Fetish of the Hydra;Épico;3.75;26019.06;false
+Mano Izquierda - General;ARM-106;Void-Boiled Squirrel;Raro;10.87;3994.63;false
+Mano Izquierda - General;ARM-107;Grievous Gladiator's Endgame;Épico;1.11;87599.66;true
+Mano Izquierda - Reliquia;ARM-108;Tornado-Summoning Censer;Épico;5.63;21364.92;false
+Mano Izquierda - General;ARM-109;Grievous Gladiator's Reprieve;Épico;1.09;100627.59;true
+Mano Izquierda - Cetro;ARM-110;Immaculate Pandaren Cane;Épico;5.94;18582.98;false
+Mano Izquierda - Cetro;ARM-111;Immaculate Pandaren Rod;Épico;5.11;19274.4;false
+Mano Izquierda - Orbe;ARM-112;Smoldering Lavacore Orb;Raro;9.77;4320.67;false
+Mano Izquierda - Tomo;ARM-113;Scroll of Whispered Secrets;Épico;5.4;22873.53;false
+Mano Izquierda - Ornamento;ARM-114;Inscribed Red Fan;Épico;6.85;20662.53;false
+Mano Izquierda - Reliquia;ARM-115;Bottle of Potent Potables;Raro;9.05;4547.42;false
+Mano Izquierda - Ornamento;ARM-116;Fan of Fiery Winds;Épico;6.51;18030.94;false
+Mano Izquierda - General;ARM-117;Tyrannical Gladiator's Endgame;Épico;1.48;103969.96;true
+Mano Izquierda - Ornamento;ARM-118;Inscribed Jade Fan;Épico;6.51;20523.72;false
+Mano Izquierda - Orbe;ARM-119;Coldsinger Crystal;Poco Común;21.58;1003.07;false
+Mano Izquierda - General;ARM-120;Malevolent Gladiator's Endgame;Épico;1.4;89892.49;true
+Mano Izquierda - General;ARM-121;Malevolent Gladiator's Reprieve;Épico;1.05;97105.62;true
+Mano Izquierda - General;ARM-122;Tyrannical Gladiator's Reprieve;Épico;1.09;89658.29;true
+Mano Izquierda - Orbe;ARM-123;Immaculate Crystal;Poco Común;18.0;831.02;false
+Mano Izquierda - Orbe;ARM-124;Bejeweled Crystal;Poco Común;22.54;762.58;false
+Mano Izquierda - Ornamento;ARM-125;Inscribed Fan;Raro;9.13;4246.88;false
+Mano Izquierda - Orbe;ARM-126;Grummle Crystal;Poco Común;22.86;821.43;false
+Mano Izquierda - General;ARM-127;Molten Scream;Épico;4.79;20250.57;false
+Mano Izquierda - Reliquia;ARM-128;Goblet of Anger;Épico;5.71;21273.5;false
+Mano Izquierda - General;ARM-129;Umbrella of Chi-Ji;Raro;8.95;4264.89;false
+Mano Izquierda - General;ARM-130;Record of Mysterious Deeds;Raro;10.46;3765.63;false
+Mano Izquierda - Tomo;ARM-131;Ledger of Revolting Rituals;Épico;2.6;25040.95;false
+Mano Izquierda - General;ARM-132;Cataclysmic Gladiator's Endgame;Épico;0.92;100138.63;true
+Mano Izquierda - General;ARM-133;Cataclysmic Gladiator's Reprieve;Épico;0.98;102147.48;true
+Mano Izquierda - Tomo;ARM-134;Heartbound Tome;Épico;6.44;19677.42;false
+Mano Izquierda - General;ARM-135;Bone-Inlaid Sarcophagus Key;Raro;12.84;4558.84;false
+Mano Izquierda - General;ARM-136;Divine Companion;Raro;11.3;3900.64;false
+Mano Izquierda - Orbe;ARM-137;Dragonfire Orb;Épico;3.11;24402.26;false
+Mano Izquierda - Orbe;ARM-138;Globe of Moonlight;Épico;4.18;17200.14;false
+Mano Izquierda - Linterna;ARM-139;Hermit's Lamp;Raro;11.48;4492.23;false
+Mano Izquierda - Cetro;ARM-140;Scepter of Ice;Épico;5.93;18105.53;false
+Mano Izquierda - Orbe;ARM-141;Orb of the First Satyrs;Épico;6.37;19328.22;false
+Mano Izquierda - General;ARM-142;Dungeoneering Guide;Raro;10.81;4002.96;false
+Mano Izquierda - General;ARM-143;Lost Bag of Whammies;Épico;6.09;19343.95;false
+Mano Izquierda - General;ARM-144;Demonic Skull;Épico;5.8;19331.04;false
+Mano Izquierda - Tomo;ARM-145;Battle Tome;Raro;13.56;3448.81;false
+Mano Izquierda - Tomo;ARM-146;Book of Binding Will;Épico;4.4;22885.16;false
+Mano Izquierda - General;ARM-147;Vicious Gladiator's Endgame;Épico;1.3;86915.67;true
+Mano Izquierda - General;ARM-148;Apple-Bent Bough;Raro;9.67;4109.49;false
+Mano Izquierda - General;ARM-149;Vicious Gladiator's Reprieve;Épico;1.11;101180.98;true
+Mano Izquierda - General;ARM-150;Beauty's Favorite Bone;Raro;11.79;4524.64;false
+Mano Izquierda - Orbe;ARM-151;Shamanic Crystal;Poco Común;21.56;947.43;false
+Mano Izquierda - General;ARM-152;Ruthless Gladiator's Endgame;Épico;1.14;91281.86;true
+Mano Izquierda - Linterna;ARM-153;Bioluminescent Lamp;Raro;9.84;4116.29;false
+Mano Izquierda - General;ARM-154;Ruthless Gladiator's Reprieve;Épico;1.25;98979.5;true
+Mano Izquierda - Cetro;ARM-155;Prophet's Scepter;Raro;11.39;4576.14;false
+Mano Izquierda - Orbe;ARM-156;Sorrowmurk Crystal;Poco Común;17.83;851.85;false
+Mano Izquierda - Orbe;ARM-157;Gemmed Crystal;Poco Común;17.36;953.88;false
+Mano Izquierda - Orbe;ARM-158;Blackwolf Crystal;Poco Común;16.35;725.29;false
+Mano Izquierda - Ornamento;ARM-159;Bone-Inlaid Fan;Raro;10.99;3838.69;false
+Mano Izquierda - Tomo;ARM-160;Book of Origination;Raro;9.99;4433.5;false
+Mano Izquierda - Orbe;ARM-161;Intricate Crystal;Poco Común;16.47;724.04;false
+Mano Izquierda - General;ARM-162;Petrified Camel Haunch;Raro;13.54;4242.03;false
+Mano Izquierda - Orbe;ARM-163;Thondroril Crystal;Poco Común;16.93;726.35;false
+Mano Izquierda - Orbe;ARM-164;Mereldar Crystal;Poco Común;21.04;898.26;false
+Mano Izquierda - Tomo;ARM-165;Book of Blood;Raro;12.63;3699.05;false
+Mano Izquierda - Tomo;ARM-166;Lord Rottington's Pressed Wisp Book;Raro;11.12;3621.74;false
+Mano Izquierda - Orbe;ARM-167;Nethander Crystal;Poco Común;19.1;783.26;false
+Mano Izquierda - General;ARM-168;Shriveled Heart;Épico;5.3;21523.68;false
+Mano Izquierda - General;ARM-169;Shadow Silk Spindle;Épico;6.87;17131.78;false
+Mano Izquierda - General;ARM-170;Cosmos;Épico;6.18;17501.57;false
+Mano Izquierda - Tomo;ARM-171;Prison Manifest;Raro;8.38;3874.04;false
+Mano Izquierda - General;ARM-172;Ward of the Violet Citadel;Épico;4.81;18671.98;false
+Mano Izquierda - General;ARM-173;Ironmender;Épico;4.44;22179.13;false
+Mano Izquierda - Reliquia;ARM-174;Urn of Lost Memories;Épico;5.63;19118.9;false
+Mano Izquierda - General;ARM-175;Sundial of Eternal Dusk;Épico;6.78;20887.82;false
+Mano Izquierda - Tomo;ARM-176;Leviathan Fueling Manual;Épico;6.79;19663.11;false
+Mano Izquierda - General;ARM-177;Surplus Limb;Épico;5.14;17418.28;false
+Mano Izquierda - Orbe;ARM-178;Temple Crystal Fragment;Raro;11.79;3477.65;false
+Mano Izquierda - Tomo;ARM-179;Handbook of Obscure Remedies;Épico;5.58;19119.39;false
+Mano Izquierda - General;ARM-180;Symbol of Transgression;Épico;5.39;17475.44;false
+Mano Izquierda - Tomo;ARM-181;Telestra's Journal;Raro;13.19;3838.17;false
+Mano Izquierda - General;ARM-182;Talisman of Heedless Sins;Épico;6.76;16735.92;false
+Mano Izquierda - Orbe;ARM-183;Watchful Eye;Épico;5.04;21902.32;false
+Mano Izquierda - General;ARM-184;Scourgelord's Baton;Épico;5.77;17372.44;false
+Mano Izquierda - General;ARM-185;Wrathful Gladiator's Compendium;Épico;1.15;88993.44;true
+Mano Izquierda - Cetro;ARM-186;Scepter of Murmuring Spirits;Épico;4.22;22155.19;false
+Mano Izquierda - Cetro;ARM-187;Igniter Rod;Épico;6.63;18704.96;false
+Mano Izquierda - General;ARM-188;Matriarch's Spawn;Épico;6.75;21103.67;false
+Mano Izquierda - Orbe;ARM-189;Frostbridge Orb;Raro;13.27;4000.43;false
+Mano Izquierda - Linterna;ARM-190;Chalice of Searing Light;Épico;6.42;19023.25;false
+Mano Izquierda - General;ARM-191;Accursed Spine;Épico;5.53;19657.74;false
+Mano Izquierda - Cetro;ARM-192;Carved Rod;Poco Común;15.36;895.14;false
+Mano Izquierda - General;ARM-193;Relentless Gladiator's Compendium;Épico;1.04;83295.82;true
+Mano Izquierda - General;ARM-194;Mystifying Charm;Épico;5.6;16694.34;false
+Mano Izquierda - Tomo;ARM-195;Hateful Gladiator's Grimoire;Épico;1.26;101250.71;true
+Mano Izquierda - Orbe;ARM-196;Mirkfallon Crystal;Poco Común;15.92;792.88;false
+Mano Izquierda - General;ARM-197;Furious Gladiator's Endgame;Épico;1.44;94017.64;true
+Mano Izquierda - General;ARM-198;Relentless Gladiator's Endgame;Épico;1.11;97282.16;true
+Mano Izquierda - Tomo;ARM-199;Wrathful Gladiator's Grimoire;Épico;1.16;100013.45;true
+Mano Izquierda - General;ARM-200;Hateful Gladiator's Reprieve;Épico;1.21;88125.3;true
+Mano Izquierda - General;ARM-201;Deadly Gladiator's Reprieve;Épico;1.41;84318.24;true
+Mano Izquierda - General;ARM-202;Wrathful Gladiator's Endgame;Épico;0.92;88720.86;true
+Mano Izquierda - General;ARM-203;Wrathful Gladiator's Reprieve;Épico;1.24;100503.42;true
+Mano Izquierda - Tomo;ARM-204;Furious Gladiator's Grimoire;Épico;1.4;80455.77;true
+Mano Izquierda - General;ARM-205;Hateful Gladiator's Endgame;Épico;1.18;94216.05;true
+Mano Izquierda - General;ARM-206;Deadly Gladiator's Endgame;Épico;1.19;81999.12;true
+Mano Izquierda - General;ARM-207;Furious Gladiator's Reprieve;Épico;1.24;89469.32;true
+Mano Izquierda - General;ARM-208;Relentless Gladiator's Reprieve;Épico;1.48;88687.55;true
+Mano Izquierda - Tomo;ARM-209;Deadly Gladiator's Grimoire;Épico;1.45;90430.33;true
+Mano Izquierda - Tomo;ARM-210;Relentless Gladiator's Grimoire;Épico;1.43;100710.32;true
+Mano Izquierda - Reliquia;ARM-211;Chalice of Benedictus;Épico;3.53;23274.11;false
+Mano Izquierda - Linterna;ARM-212;Lightbane Focus;Épico;2.8;23310.25;false
+Mano Izquierda - Tomo;ARM-213;Antique Cornerstone Grimoire;Épico;3.63;22322.48;false
+Mano Izquierda - Tomo;ARM-214;Antediluvian Cornerstone Grimoire;Épico;2.46;19422.95;false
+Mano Izquierda - Orbe;ARM-215;Ice Crystal;Poco Común;22.49;883.72;false
+Mano Izquierda - Orbe;ARM-216;Sishir Crystal;Poco Común;14.81;861.18;false
+Mano Izquierda - Tomo;ARM-217;Tome of Salramm;Raro;12.1;3892.67;false
+Mano Izquierda - General;ARM-218;Seal of Valgarde;Raro;10.72;4012.86;false
+Mano Izquierda - Orbe;ARM-219;Swamplight Crystal;Poco Común;20.15;792.59;false
+Mano Izquierda - Cetro;ARM-220;Gilded Scepter;Poco Común;16.05;687.15;false
+Mano Izquierda - Orbe;ARM-221;Darkspear Orb;Raro;8.9;3645.58;false
+Mano Izquierda - Orbe;ARM-222;Orb of the Eastern Kingdoms;Raro;11.17;4227.15;false
+Mano Izquierda - General;ARM-223;Faces of Doom;Épico;4.71;21003.9;false
+Mano Izquierda - Tomo;ARM-224;Iron-Bound Tome;Épico;6.35;19189.94;false
+Mano Izquierda - Orbe;ARM-225;Moonbrook Crystal;Poco Común;20.54;685.5;false
+Mano Izquierda - Orbe;ARM-226;Lidless Orb;Poco Común;16.47;898.6;false
+Mano Izquierda - General;ARM-227;Glistening Star;Poco Común;20.61;858.3;false
+Mano Izquierda - Orbe;ARM-228;Reflecting Sphere;Poco Común;19.63;667.58;false
+Mano Izquierda - Orbe;ARM-229;Facetted Orb;Poco Común;21.7;841.32;false
+Mano Izquierda - General;ARM-230;Talisman of Scourge Command;Raro;13.44;3265.44;false
+Mano Izquierda - Cetro;ARM-231;Evergreen Branch;Poco Común;18.22;708.43;false
+Mano Izquierda - Cetro;ARM-232;Branch of Sinful Reprieve;Raro;10.58;3173.3;false
+Mano Izquierda - Cetro;ARM-233;Darkened Scepter;Poco Común;18.19;820.35;false
+Mano Izquierda - Tomo;ARM-234;Tome of the Lore Keepers;Raro;10.27;3465.33;false
+Mano Izquierda - Orbe;ARM-235;Polished Orb;Poco Común;24.49;645.35;false
+Mano Izquierda - Cetro;ARM-236;Scepter of Purification;Épico;5.89;18417.77;false
+Mano Izquierda - General;ARM-237;Rituals of the New Moon;Raro;12.51;4818.92;false
+Mano Izquierda - Tomo;ARM-238;Twilight Tome;Raro;8.28;3522.87;false
+Mano Izquierda - Tomo;ARM-239;Brutal Gladiator's Grimoire;Épico;1.18;85011.78;true
+Mano Izquierda - General;ARM-240;Brutal Gladiator's Reprieve;Épico;1.45;88721.63;true
+Mano Izquierda - General;ARM-241;Brutal Gladiator's Endgame;Épico;1.14;84465.05;true
+Mano Izquierda - Tomo;ARM-242;Book of Highborne Hymns;Épico;5.56;18722.77;false
+Mano Izquierda - General;ARM-243;Heart of the Pit;Épico;5.05;18957.9;false
+Mano Izquierda - General;ARM-244;Chronicle of Dark Secrets;Épico;6.15;16525.96;false
+Mano Izquierda - General;ARM-245;Touch of Inspiration;Épico;4.18;15621.63;false
+Mano Izquierda - General;ARM-246;Vengeful Gladiator's Reprieve;Épico;1.19;76941.33;true
+Mano Izquierda - General;ARM-247;Blind-Seers Icon;Épico;4.39;17554.99;false
+Mano Izquierda - General;ARM-248;Vengeful Gladiator's Endgame;Épico;0.98;75269.93;true
+Mano Izquierda - Tomo;ARM-249;Vengeful Gladiator's Grimoire;Épico;1.26;83943.45;true
+Mano Izquierda - Orbe;ARM-250;Coldarra Crystal;Poco Común;15.47;761.25;false
+Mano Izquierda - General;ARM-251;Talisman of Nightbane;Épico;5.1;19193.79;false
+Mano Izquierda - General;ARM-252;Talisman of Kalecgos;Épico;5.93;20542.19;false
+Mano Izquierda - Orbe;ARM-253;Orb of the Soul-Eater;Épico;4.41;18834.76;false
+Mano Izquierda - General;ARM-254;Aran's Soothing Sapphire;Épico;4.23;17044.39;false
+Mano Izquierda - General;ARM-255;Jewel of Infinite Possibilities;Épico;4.28;15281.99;false
+Mano Izquierda - General;ARM-256;Flametongue Seal;Épico;5.97;19839.64;false
+Mano Izquierda - General;ARM-257;Fathomstone;Épico;4.22;16937.51;false
+Mano Izquierda - Linterna;ARM-258;Lamp of Peaceful Radiance;Raro;11.13;3150.24;false
+Mano Izquierda - General;ARM-259;Talisman of the Sun King;Épico;5.76;15998.59;false
+Mano Izquierda - General;ARM-260;Sapphiron's Wing Bone;Épico;6.1;20055.7;false
+Mano Izquierda - Linterna;ARM-261;Swamplight Lantern;Raro;11.91;3261.15;false
+Mano Izquierda - Linterna;ARM-262;Lamp of Peaceful Repose;Raro;11.91;3379.48;false
+Mano Izquierda - General;ARM-263;Voodoo Shaker;Épico;4.85;18925.43;false
+Mano Izquierda - General;ARM-264;Karaborian Talisman;Épico;6.19;19376.49;false
+Mano Izquierda - General;ARM-265;Hortus' Seal of Brilliance;Raro;10.89;3648.55;false
+Mano Izquierda - General;ARM-266;Fetish of the Primal Gods;Épico;4.46;17871.45;false
+Mano Izquierda - General;ARM-267;Signet of Unshakable Faith;Épico;6.64;20380.66;false
+Mano Izquierda - General;ARM-268;Merciless Gladiator's Endgame;Épico;1.36;77717.29;true
+Mano Izquierda - General;ARM-269;Lordaeron Medical Guide;Raro;10.43;3797.53;false
+Mano Izquierda - General;ARM-270;Gladiator's Endgame;Épico;1.27;89513.71;true
+Mano Izquierda - General;ARM-271;Karrog's Shard;Raro;11.11;3467.34;false
+Mano Izquierda - General;ARM-272;Merciless Gladiator's Reprieve;Épico;1.24;94304.05;true
+Mano Izquierda - Tomo;ARM-273;High Warlord's Battletome;Raro;12.4;3274.54;false
+Mano Izquierda - Tomo;ARM-274;Grand Marshal's Battletome;Raro;13.39;3728.02;false
+Mano Izquierda - Orbe;ARM-275;Draenei Crystal Rod;Poco Común;20.94;660.91;false
+Mano Izquierda - General;ARM-276;Gladiator's Reprieve;Épico;1.3;82519.9;true
+Mano Izquierda - General;ARM-277;Tears of Heaven;Épico;6.74;19176.13;false
+Mano Izquierda - General;ARM-278;Khadgar's Knapsack;Épico;6.38;18515.27;false
+Mano Izquierda - General;ARM-279;Faol's Signet of Cleansing;Raro;13.05;3872.66;false
+Mano Izquierda - Orbe;ARM-280;Windcaller's Orb;Épico;6.81;15345.6;false
+Mano Izquierda - Orbe;ARM-281;Crystal Orb of Enlightenment;Épico;4.65;16813.0;false
+Mano Izquierda - Orbe;ARM-282;Manaforged Sphere;Raro;12.71;3073.76;false
+Mano Izquierda - Orbe;ARM-283;Demon-Skull Orb;Poco Común;19.93;744.71;false
+Mano Izquierda - Linterna;ARM-284;Tuurik Torch;Poco Común;16.16;679.26;false
+Mano Izquierda - Linterna;ARM-285;Star-Heart Lamp;Raro;10.49;3867.7;false
+Mano Izquierda - Tomo;ARM-286;Manual of the Nethermancer;Raro;8.38;3480.04;false
+Mano Izquierda - General;ARM-287;Northern Star;Poco Común;18.71;736.15;false
+Mano Izquierda - Orbe;ARM-288;Astralaan Orb;Poco Común;17.52;802.72;false
+Mano Izquierda - General;ARM-289;Elementalist Star;Poco Común;17.5;700.77;false
+Mano Izquierda - Orbe;ARM-290;Icy Orb;Poco Común;17.67;753.35;false
+Mano Izquierda - Orbe;ARM-291;Archmage Orb;Poco Común;23.67;779.16;false
+Mano Izquierda - Cetro;ARM-292;Eldr'naan Scepter;Poco Común;20.16;684.87;false
+Mano Izquierda - Orbe;ARM-293;Shadow Council Orb;Poco Común;24.17;792.72;false
+Mano Izquierda - Orbe;ARM-294;Consortium Crystal;Poco Común;23.34;693.81;false
+Mano Izquierda - Linterna;ARM-295;Mistyreed Torch;Poco Común;23.05;724.68;false
+Mano Izquierda - Cetro;ARM-296;Slavehandler Rod;Poco Común;16.0;648.98;false
+Mano Izquierda - Cetro;ARM-297;Royal Scepter of Vek'lor;Épico;5.43;16543.6;false
+Mano Izquierda - Orbe;ARM-298;Sapphiron's Left Eye;Épico;0.7;203084.81;true
+Mano Izquierda - Orbe;ARM-299;Sapphiron's Right Eye;Épico;0.46;210416.28;true
+Mano Izquierda - Orbe;ARM-300;Master Dragonslayer's Orb;Épico;6.28;14889.49;false
+Mano Izquierda - General;ARM-301;Noth's Frigid Heart;Épico;0.68;168903.25;true
+Mano Izquierda - Tomo;ARM-302;Book of Clever Tricks;Raro;13.16;4750.42;false
+Mano Izquierda - Cetro;ARM-303;Supplicant's Rod;Poco Común;22.48;734.98;false
+Mano Izquierda - Orbe;ARM-304;Gem of Nerubis;Épico;0.57;216724.88;true
+Mano Izquierda - General;ARM-305;Digested Hand of Power;Épico;0.58;202404.28;true
+Mano Izquierda - Tomo;ARM-306;Hellfire Tome;Raro;11.53;3069.92;false
+Mano Izquierda - Tomo;ARM-307;Ancient Cornerstone Grimoire;Épico;3.49;18934.6;false
+Mano Izquierda - Tomo;ARM-308;Fire Runed Grimoire;Épico;6.29;16795.04;false
+Mano Izquierda - Tomo;ARM-309;Tome of Shadow Force;Épico;5.68;17755.07;false
+Mano Izquierda - Tomo;ARM-310;Tome of the Ice Lord;Épico;4.38;16266.53;false
+Mano Izquierda - General;ARM-311;Jin'do's Bag of Whammies;Épico;0.54;203787.33;true
+Mano Izquierda - Cetro;ARM-312;Master's Rod;Poco Común;17.69;582.54;false
+Mano Izquierda - General;ARM-313;Sartura's Might;Épico;5.79;15992.26;false
+Mano Izquierda - General;ARM-314;Talon of Furious Concentration;Épico;5.39;14429.56;false
+Mano Izquierda - Tomo;ARM-315;High Warlord's Tome of Destruction;Épico;6.39;18757.26;false
+Mano Izquierda - Tomo;ARM-316;Replica High Warlord's Tome of Destruction;Épico;5.64;18022.96;false
+Mano Izquierda - General;ARM-317;Trance Stone;Épico;6.01;16945.29;false
+Mano Izquierda - Tomo;ARM-318;Grand Marshal's Tome of Power;Épico;5.22;18222.4;false
+Mano Izquierda - Tomo;ARM-319;Replica Grand Marshal's Tome of Restoration;Épico;5.11;15504.77;false
+Mano Izquierda - Tomo;ARM-320;High Warlord's Tome of Mending;Épico;5.98;14951.2;false
+Mano Izquierda - Cetro;ARM-321;Eternal Rod;Poco Común;18.03;614.23;false
+Mano Izquierda - Tomo;ARM-322;Replica Grand Marshal's Tome of Power;Épico;4.2;14662.02;false
+Mano Izquierda - Tomo;ARM-323;Grand Marshal's Tome of Restoration;Épico;5.93;15727.42;false
+Mano Izquierda - Tomo;ARM-324;Replica High Warlord's Tome of Mending;Épico;4.73;18766.39;false
+Mano Izquierda - General;ARM-325;Arlokk's Hoodoo Stick;Raro;9.79;3521.24;false
+Mano Izquierda - General;ARM-326;Lei of the Lifegiver;Épico;4.25;15636.47;false
+Mano Izquierda - Tomo;ARM-327;Tome of Fiery Arcana;Épico;4.58;14979.16;false
+Mano Izquierda - General;ARM-328;Therazane's Touch;Épico;6.03;15544.43;false
+Mano Izquierda - Tomo;ARM-329;Tome of Arcane Domination;Épico;4.31;18474.4;false
+Mano Izquierda - Orbe;ARM-330;Laughing Skull Orb;Poco Común;24.49;678.32;false
+Mano Izquierda - Orbe;ARM-331;Elunarian Sphere;Poco Común;17.11;623.77;false
+Mano Izquierda - Cetro;ARM-332;High Councillor's Scepter;Poco Común;15.89;578.06;false
+Mano Izquierda - Orbe;ARM-333;Bleeding Eye;Poco Común;24.18;564.92;false
+Mano Izquierda - Orbe;ARM-334;Resplendent Orb;Poco Común;21.11;605.13;false
+Mano Izquierda - Cetro;ARM-335;Scepter of Interminable Focus;Raro;12.92;3369.85;false
+Mano Izquierda - General;ARM-336;Dreamseeker Dandelion;Poco Común;16.43;652.94;false
+Mano Izquierda - Cetro;ARM-337;Elegant Scepter;Poco Común;23.98;609.62;false
+Mano Izquierda - General;ARM-338;Blackwood's Thigh;Raro;8.47;2837.04;false
+Mano Izquierda - Cetro;ARM-339;Arcane Star;Poco Común;20.69;699.25;false
+Mano Izquierda - Orbe;ARM-340;Astral Orb;Poco Común;21.98;726.18;false
+Mano Izquierda - Orbe;ARM-341;Glowing Black Orb;Poco Común;25.69;605.56;false
+Mano Izquierda - Orbe;ARM-342;Globe of D'sak;Raro;8.54;3158.68;false
+Mano Izquierda - Tomo;ARM-343;Tome of the Lost;Raro;10.82;3067.77;false
+Mano Izquierda - Tomo;ARM-344;Tome of Divine Right;Raro;9.93;2915.79;false
+Mano Izquierda - General;ARM-345;Bonecaster's Star;Poco Común;25.07;564.96;false
+Mano Izquierda - General;ARM-346;Lapidis Tankard of Tidesippe;Raro;10.67;4156.24;false
+Mano Izquierda - General;ARM-347;Highborne Star;Poco Común;21.95;650.89;false
+Mano Izquierda - General;ARM-348;Elemental Ember;Poco Común;16.91;680.87;false
+Mano Izquierda - Cetro;ARM-349;Councillor's Scepter;Poco Común;21.53;591.32;false
+Mano Izquierda - Orbe;ARM-350;Mystical Orb;Poco Común;18.19;686.48;false
+Mano Izquierda - Cetro;ARM-351;Arachnidian Branch;Poco Común;19.29;545.7;false
+Mano Izquierda - Cetro;ARM-352;Thaurissan's Royal Scepter;Raro;11.98;2678.06;false
+Mano Izquierda - General;ARM-353;Magmus Stone;Raro;9.32;2620.68;false
+Mano Izquierda - Cetro;ARM-354;Opulent Scepter;Poco Común;16.42;557.89;false
+Mano Izquierda - Cetro;ARM-355;Imperial Red Scepter;Poco Común;24.99;634.81;false
+Mano Izquierda - General;ARM-356;Drakestone;Raro;10.39;2977.38;false
+Mano Izquierda - Tomo;ARM-357;Stormbound Tome;Raro;8.89;4431.92;false
+Mano Izquierda - Tomo;ARM-358;Manual of Clouds;Raro;12.1;4589.85;false
+Mano Izquierda - Cetro;ARM-359;Duskwoven Branch;Poco Común;23.39;638.93;false
+Mano Izquierda - Orbe;ARM-360;Venomshroud Orb;Poco Común;17.56;545.64;false
+Mano Izquierda - Reliquia;ARM-361;Skull of Burning Shadows;Raro;11.06;2954.77;false
+Mano Izquierda - Orbe;ARM-362;Abjurer's Crystal;Poco Común;18.66;511.15;false
+Mano Izquierda - Orbe;ARM-363;Enthralled Sphere;Raro;8.27;2893.07;false
+Mano Izquierda - Cetro;ARM-364;Gaea's Scepter;Poco Común;26.45;657.83;false
+Mano Izquierda - Cetro;ARM-365;Bloodwoven Rod;Poco Común;19.67;495.15;false
+Mano Izquierda - General;ARM-366;Basilisk Bone;Raro;11.42;3032.41;false
+Mano Izquierda - Orbe;ARM-367;Hibernal Sphere;Poco Común;25.87;564.74;false
+Mano Izquierda - General;ARM-368;Furbolg Medicine Pouch;Poco Común;23.63;1007.97;false
+Mano Izquierda - Cetro;ARM-369;Gossamer Rod;Poco Común;26.87;551.57;false
+Mano Izquierda - Cetro;ARM-370;Desertwalker Cane;Raro;9.93;2820.16;false
+Mano Izquierda - General;ARM-371;Kreeg's Mug;Raro;12.51;3166.97;false
+Mano Izquierda - General;ARM-372;Brightly Glowing Stone;Raro;9.8;2762.67;false
+Mano Izquierda - Orbe;ARM-373;Windchaser Orb;Poco Común;17.0;578.99;false
+Mano Izquierda - Cetro;ARM-374;Royal Scepter;Poco Común;24.32;567.46;false
+Mano Izquierda - Tomo;ARM-375;Book of the Dead;Épico;6.22;13921.05;false
+Mano Izquierda - Tomo;ARM-376;Tome of Knowledge;Raro;13.22;2805.92;false
+Mano Izquierda - Orbe;ARM-377;Lunar Sphere;Poco Común;28.06;494.13;false
+Mano Izquierda - Cetro;ARM-378;Lord Sakrasis' Scepter;Poco Común;19.78;602.15;false
+Mano Izquierda - Cetro;ARM-379;Mistscape Stave;Poco Común;19.09;582.84;false
+Mano Izquierda - Orbe;ARM-380;Darkmist Orb;Poco Común;24.95;487.09;false
+Mano Izquierda - General;ARM-381;Fire Eater's Guide;Raro;10.72;4457.75;false
+Mano Izquierda - General;ARM-382;Mordresh's Lifeless Skull;Raro;11.62;2603.35;false
+Mano Izquierda - Tomo;ARM-383;Spellbound Tome;Raro;13.26;2662.1;false
+Mano Izquierda - General;ARM-384;Regal Star;Poco Común;25.76;525.31;false
+Mano Izquierda - Tomo;ARM-385;Book of Stars;Raro;12.09;4371.23;false
+Mano Izquierda - General;ARM-386;Silksand Star;Poco Común;20.68;572.37;false
+Mano Izquierda - Orbe;ARM-387;Umbral Crystal;Raro;13.07;2701.9;false
+Mano Izquierda - Orbe;ARM-388;Sorcerer Sphere;Poco Común;20.58;485.82;false
+Mano Izquierda - Cetro;ARM-389;Flamecloth Stave;Poco Común;21.93;577.97;false
+Mano Izquierda - Cetro;ARM-390;Geomancer's Rod;Poco Común;23.92;476.63;false
+Mano Izquierda - Orbe;ARM-391;Aurora Sphere;Poco Común;27.04;544.88;false
+Mano Izquierda - Linterna;ARM-392;Beacon of Hope;Raro;12.11;2237.59;false
+Mano Izquierda - Orbe;ARM-393;Twilight Orb;Poco Común;19.31;506.14;false
+Mano Izquierda - General;ARM-394;Cloud Stone;Raro;10.42;2625.79;false
+Mano Izquierda - Cetro;ARM-395;Stonecloth Branch;Poco Común;22.01;461.42;false
+Mano Izquierda - Orbe;ARM-396;Conjurer's Sphere;Poco Común;19.45;487.41;false
+Mano Izquierda - General;ARM-397;Swampchill Fetish;Raro;12.2;2333.21;false
+Mano Izquierda - Orbe;ARM-398;Nightsky Orb;Poco Común;26.12;446.88;false
+Mano Izquierda - Orbe;ARM-399;Vital Orb;Poco Común;26.81;538.0;false
+Mano Izquierda - Cetro;ARM-400;Thistlefur Branch;Poco Común;23.01;458.07;false
+Mano Izquierda - Tomo;ARM-401;Tome of Kings;Raro;9.57;4034.85;false
+Mano Izquierda - Cetro;ARM-402;Elder's Amber Stave;Poco Común;25.76;478.96;false
+Mano Izquierda - Cetro;ARM-403;Rod of Molten Fire;Raro;11.39;2315.79;false
+Mano Izquierda - General;ARM-404;Royal Guide of Escape Routes;Raro;8.52;3556.46;false
+Mano Izquierda - Cetro;ARM-405;Durable Rod;Poco Común;21.62;500.07;false
+Mano Izquierda - Cetro;ARM-406;Satyr's Rod;Poco Común;19.01;454.48;false
+Mano Izquierda - Cetro;ARM-407;Sage's Stave;Poco Común;22.01;473.62;false
+Mano Izquierda - Cetro;ARM-408;Silver-Thread Rod;Poco Común;25.08;421.32;false
+Mano Izquierda - Cetro;ARM-409;Raincaller Scepter;Poco Común;18.43;428.79;false
+Mano Izquierda - Orbe;ARM-410;Cursed Eye of Paleth;Poco Común;23.15;385.14;false
+Mano Izquierda - Orbe;ARM-411;Orb of the Forgotten Seer;Raro;10.03;2467.18;false
+Mano Izquierda - General;ARM-412;Watcher's Star;Poco Común;20.06;469.89;false
+Mano Izquierda - General;ARM-413;Strength of Will;Poco Común;18.39;512.57;false
+Mano Izquierda - General;ARM-414;Stitches' Femur;Común;0.8;1268.73;true
+Mano Izquierda - Orbe;ARM-415;Ivy Orb;Poco Común;29.57;397.55;false
+Mano Izquierda - Orbe;ARM-416;Orb of Mistmantle;Raro;12.41;2362.04;false
+Mano Izquierda - General;ARM-417;Sanguine Star;Poco Común;23.71;368.83;false
+Mano Izquierda - Orbe;ARM-418;Fireproof Orb;Poco Común;19.78;464.01;false
+Mano Izquierda - Cetro;ARM-419;Greenweave Branch;Poco Común;25.85;370.08;false
+Mano Izquierda - Orbe;ARM-420;Bright Sphere;Poco Común;23.76;473.84;false
+Mano Izquierda - Orbe;ARM-421;Orb of Power;Poco Común;28.8;375.42;false
+Mano Izquierda - Cetro;ARM-422;Pagan Rod;Poco Común;27.28;464.02;false
+Mano Izquierda - Tomo;ARM-423;Book of Survival;Raro;10.37;2172.09;false
+Mano Izquierda - Tomo;ARM-424;Venomous Tome;Poco Común;28.76;447.35;false
+Mano Izquierda - Tomo;ARM-425;Tome of the Dawn;Raro;8.25;1887.27;false
+Mano Izquierda - Cetro;ARM-426;Shimmering Stave;Poco Común;26.77;385.3;false
+Mano Izquierda - General;ARM-427;Ritual Stein;Poco Común;19.73;420.36;false
+Mano Izquierda - Orbe;ARM-428;Mystic's Sphere;Poco Común;21.28;379.7;false
+Mano Izquierda - Orbe;ARM-429;Buccaneer's Orb;Poco Común;28.45;361.28;false
+Mano Izquierda - Cetro;ARM-430;Antipodean Rod;Raro;8.75;2052.58;false
+Mano Izquierda - Linterna;ARM-431;Eerie Stable Lantern;Raro;11.65;2266.54;false
+Mano Izquierda - General;ARM-432;Seer's Fine Stein;Poco Común;25.68;359.64;false
+Mano Izquierda - General;ARM-433;Pulsating Hydra Heart;Raro;8.65;1853.01;false
+Mano Izquierda - Cetro;ARM-434;Aboriginal Rod;Poco Común;29.49;433.95;false
+Mano Izquierda - Tomo;ARM-435;Mystic Tome;Raro;10.54;1780.03;false
+Mano Izquierda - Cetro;ARM-436;Willow Branch;Poco Común;22.72;405.42;false
+Mano Izquierda - Cetro;ARM-437;Runic Cane;Poco Común;26.8;394.33;false
+Mano Izquierda - Orbe;ARM-438;Spellbinder Orb;Poco Común;24.36;315.5;false
+Mano Izquierda - Cetro;ARM-439;Simple Branch;Poco Común;19.88;330.42;false
+Mano Izquierda - Cetro;ARM-440;Native Branch;Poco Común;23.16;344.61;false
+Mano Izquierda - General;ARM-441;Disciple's Stein;Poco Común;19.14;316.2;false
+Mano Izquierda - Orbe;ARM-442;Ancestral Orb;Poco Común;19.17;329.32;false
+Mano Izquierda - Cetro;ARM-443;Journeyman's Stave;Poco Común;21.47;342.62;false
+Mano Izquierda - Orbe;ARM-444;Beaded Orb;Poco Común;30.59;345.96;false
+Mano Izquierda - Tomo;ARM-445;Musty Tome of the Lost;Reliquia;3.0;18433.42;false
+Mano Izquierda - Linterna;ARM-446;Abyssal Beacon;Poco Común;21.56;697.9;false
+Mano Izquierda - Linterna;ARM-447;Crow's Nest Spotlight;Poco Común;23.91;752.36;false
+Mano Izquierda - General;ARM-448;Drust-Speaker's Pathfinder;Poco Común;28.37;693.24;false
+Mano Izquierda - Linterna;ARM-449;Alluring Glowfly Lantern;Poco Común;28.84;641.14;false
+Mano Izquierda - General;ARM-450;Ghoulish Blood Idol;Poco Común;25.67;745.53;false
+Mano Izquierda - Linterna;ARM-451;Wickerwood Torch;Poco Común;24.16;685.16;false
+Mano Izquierda - Linterna;ARM-452;First-Watcher's Lantern;Poco Común;28.73;666.24;false
+Mano Izquierda - General;ARM-453;Jambani Hex Focus;Poco Común;18.15;674.62;false
+Mano Izquierda - Linterna;ARM-454;Ai'twen's Light;Poco Común;20.03;742.24;false
+Mano Izquierda - Linterna;ARM-455;Fort Daelin Lantern;Poco Común;23.54;702.1;false
+Mano Izquierda - General;ARM-456;Faithless Skyrider's Focus;Poco Común;20.71;795.93;false
+Mano Izquierda - Linterna;ARM-457;Southport Searchlight;Poco Común;17.65;639.97;false
+Mano Izquierda - Linterna;ARM-458;Tortollan Traveling Lantern;Poco Común;21.29;784.46;false
+Mano Izquierda - General;ARM-459;Jambani Voodoo Focus;Poco Común;20.53;713.6;false
+Mano Izquierda - Linterna;ARM-460;Blue Flame Spelltorch;Poco Común;18.78;639.36;false
+Mano Izquierda - Linterna;ARM-461;Salvage-Hunter's Torch;Poco Común;19.96;831.62;false
+Mano Izquierda - Cetro;ARM-462;Deserted Divining Rod;Poco Común;18.58;773.46;false
+Mano Izquierda - Cetro;ARM-463;Plainshunter Dowsing Rod;Poco Común;24.44;679.81;false
+Mano Izquierda - Cetro;ARM-464;Teroclaw Nest Branch;Raro;8.42;2183.95;false
+Mano Izquierda - Reliquia;ARM-465;Steamscar Vessel;Poco Común;29.11;597.75;false
+Mano Izquierda - Tomo;ARM-466;Karabor Arcanist Tome;Poco Común;21.55;526.32;false
+Mano Izquierda - Cetro;ARM-467;Frostwolf Wind-Talker Rod;Poco Común;23.16;579.73;false
+Mano Izquierda - Linterna;ARM-468;Wakener's Light;Poco Común;23.44;640.37;false
+Mano Izquierda - General;ARM-469;Chronicle of a Hundred Wars;Poco Común;23.73;693.47;false
+Mano Izquierda - Ornamento;ARM-470;Shomi's Fan;Poco Común;24.49;669.0;false
+Mano Izquierda - Ornamento;ARM-471;Mayor's Hand Fan;Poco Común;27.62;661.14;false
+Mano Izquierda - Tomo;ARM-472;Bureaucrat's Handbook;Poco Común;28.43;522.27;false
+Mano Izquierda - General;ARM-473;Shomi's Crane;Poco Común;27.05;558.23;false
+Mano Izquierda - Linterna;ARM-474;Lantern of Hope;Poco Común;21.14;590.2;false
+Mano Izquierda - Linterna;ARM-475;Air Raid Beacon;Raro;12.96;2623.19;false
+Mano Izquierda - Linterna;ARM-476;Skyflight Beacon;Raro;10.13;2154.24;false
+Mano Izquierda - Linterna;ARM-477;Safari Lantern;Poco Común;24.32;618.3;false
+Mano Izquierda - Cetro;ARM-478;Red Crane Scepter;Poco Común;19.8;663.24;false
+Mano Izquierda - Tomo;ARM-479;Safari Journal;Poco Común;22.7;688.93;false
+Mano Izquierda - Orbe;ARM-480;Shining Scorpid Eye;Poco Común;27.8;595.71;false
+Mano Izquierda - General;ARM-481;Broken Emergency Brake;Poco Común;26.78;535.49;false
+Mano Izquierda - Cetro;ARM-482;Claw of Corroded Hope;Poco Común;26.87;567.18;false
+Mano Izquierda - Reliquia;ARM-483;Bottled Neurons;Raro;10.75;2137.55;false
+Mano Izquierda - General;ARM-484;Bonecaster's Endgame;Raro;11.6;2568.34;false
+Mano Izquierda - Linterna;ARM-485;Lantern of Enchanted Flame;Poco Común;26.48;654.14;false
+Mano Izquierda - Tomo;ARM-486;The Witching Grimoire;Raro;10.97;2237.26;false
+Mano Izquierda - Tomo;ARM-487;Vile Tome of Tenets;Poco Común;24.78;634.17;false
+Mano Izquierda - Orbe;ARM-488;Glowing Voodoo Orb;Poco Común;24.69;521.75;false
+Mano Izquierda - Cetro;ARM-489;Branch of Insightful Dreams;Poco Común;28.9;553.47;false
+Mano Izquierda - Cetro;ARM-490;Scepter of Passionate Reprisal;Poco Común;26.38;621.8;false
+Mano Izquierda - General;ARM-491;Hypergizmatic Energy Booster;Poco Común;18.06;508.3;false
+Mano Izquierda - General;ARM-492;Greatmother's Talisman of Cleansing;Poco Común;17.88;471.77;false
+Mano Izquierda - Tomo;ARM-493;Manual of the Tides;Poco Común;26.39;478.86;false
+Mano Izquierda - Tomo;ARM-494;Tome of Alacrity;Poco Común;20.75;572.0;false
+Mano Izquierda - Tomo;ARM-495;Tome of the Violet Tower;Poco Común;25.09;530.83;false
+Mano Izquierda - General;ARM-496;Medicine Stick;Poco Común;29.36;550.8;false
+Mano Izquierda - General;ARM-497;Life Binder Talisman;Poco Común;24.03;488.0;false
+Mano Izquierda - Ornamento;ARM-498;Suntouched Flowers;Poco Común;18.5;520.91;false
+Mano Izquierda - General;ARM-499;The Saga of Terokk;Raro;12.27;2496.47;false
+Mano Izquierda - General;ARM-500;Netherwing Spiritualist's Charm;Raro;10.96;2168.84;false
+Mano Izquierda - Orbe;ARM-501;Imbued Draenethyst Crystal;Poco Común;24.44;598.51;false
+Mano Izquierda - General;ARM-502;Netherwing Sorceror's Charm;Raro;9.52;2603.37;false
+Mano Izquierda - Tomo;ARM-503;Book of Many Blessings;Poco Común;22.37;577.17;false
+Mano Izquierda - Orbe;ARM-504;Unearthed Orb;Poco Común;20.22;552.21;false
+Mano Izquierda - General;ARM-505;Mekeda's Gift;Poco Común;28.25;463.69;false
+Mano Izquierda - Linterna;ARM-506;Deep Core Lantern;Poco Común;20.88;496.3;false
+Mano Izquierda - General;ARM-507;Demoniac Soul Prison;Poco Común;21.91;456.01;false
+Mano Izquierda - General;ARM-508;Nilminer's Notes;Poco Común;25.61;523.34;false
+Mano Izquierda - Orbe;ARM-509;Cracked Orb of Dominion;Raro;13.52;2500.73;false
+Mano Izquierda - General;ARM-510;Thermotastic Egg Timer;Poco Común;28.46;477.11;false
+Mano Izquierda - Orbe;ARM-511;Orb of Kel'theril;Poco Común;28.79;523.58;false
+Mano Izquierda - Orbe;ARM-512;Emerald Orb;Poco Común;20.26;495.97;false
+Mano Izquierda - General;ARM-513;Dud Bomb;Poco Común;20.55;472.55;false
+Mano Izquierda - Orbe;ARM-514;Oilfist Globe;Poco Común;19.72;548.39;false
+Mano Izquierda - Linterna;ARM-515;Light-Imbued Lantern;Poco Común;25.53;525.77;false
+Mano Izquierda - Reliquia;ARM-516;Mok'Morokk's Grog Bottle;Poco Común;25.66;502.83;false
+Mano Izquierda - Tomo;ARM-517;Book of the Adept;Poco Común;26.09;503.53;false
+Mano Izquierda - General;ARM-518;Star of Stranglethorn;Raro;13.68;2476.69;false
+Mano Izquierda - General;ARM-519;Tranquility of Furien;Raro;12.11;2169.93;false
+Mano Izquierda - General;ARM-520;Rageroar Trophy;Poco Común;25.48;446.82;false
+Mano Izquierda - General;ARM-521;Strategy Guide;Poco Común;28.72;501.07;false
+Mano Izquierda - Ornamento;ARM-522;Blossom of the Earthen Ring;Poco Común;29.07;518.84;false
+Mano Izquierda - Orbe;ARM-523;Tarren Orb;Raro;11.14;2198.83;false
+Mano Izquierda - Linterna;ARM-524;Accountant's Lantern;Poco Común;21.34;511.78;false
+Mano Izquierda - Cetro;ARM-525;Consecrated Scepter;Poco Común;22.77;410.88;false
+Mano Izquierda - Linterna;ARM-526;Grayson's Torch;Poco Común;27.68;449.1;false
+Mano Izquierda - General;ARM-527;Daggerspine Ball;Poco Común;26.37;423.18;false
+Mano Izquierda - Orbe;ARM-528;Sunwell Orb;Poco Común;27.94;1112.49;false
+Mano Izquierda - General;ARM-529;Unidentified Cooking Utensil;Poco Común;28.16;387.51;false
+Mano Izquierda - Orbe;ARM-530;Carved Crystalline Orb;Poco Común;28.63;446.64;false
+Mano Izquierda - Orbe;ARM-531;Divining Crystal;Poco Común;19.92;419.5;false
+Mano Izquierda - General;ARM-532;Forsaken Ball;Poco Común;23.19;489.08;false
+Mano Izquierda - Reliquia;ARM-533;Vial of Chloroform;Poco Común;26.55;384.64;false
+Mano Izquierda - General;ARM-534;Spring Gadget;Poco Común;21.61;471.59;false
+Mano Izquierda - Orbe;ARM-535;Glowing Murloc Eye;Poco Común;25.11;389.88;false
+Mano Izquierda - General;ARM-536;Flesh and Bone;Poco Común;29.0;428.83;false
+Mano Izquierda - Orbe;ARM-537;Ley Orb;Poco Común;28.45;958.82;false
+Mano Izquierda - Tomo;ARM-538;Out-of-Date Manual;Poco Común;22.69;409.92;false
+Mano Izquierda - General;ARM-539;Mori's Compass;Poco Común;20.35;401.66;false
+Mano Izquierda - Linterna;ARM-540;Kobold Candle;Poco Común;19.17;421.83;false
+Mano Izquierda - General;ARM-541;Egg Basket;Poco Común;19.76;936.45;false
+Mano Izquierda - Ornamento;ARM-542;Bouquet of Scarlet Begonias;Común;27.06;83.79;false
