@@ -20,7 +20,7 @@ public class MotorEconomía {
         if(sumaBase == 0){
             return 0.0;
         }
-        return tasaInflacion = ((valorMercado-sumaBase)/sumaBase)*AMORTIGUADOR_INFLACION;
+        return ((valorMercado-sumaBase)/sumaBase)*AMORTIGUADOR_INFLACION;
 
     }
 
