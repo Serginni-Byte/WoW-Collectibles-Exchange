@@ -9,15 +9,12 @@ public class ArmaduraArmas extends Coleccionables{
 
     @Override
     public double calcularValorMercado(){
-        return
+        //Valor 0.0 solo para pruebas
+        return 0.0;
     }
 
     public String getTipoArmadura() {
         return tipoArmadura;
-    }
-
-    public boolean isRemovidoDelJuego(){
-        return this.removidoDelJuego;
     }
 
     public void equiparVisualmente(){

@@ -12,7 +12,7 @@ public class Mascotas extends Coleccionables{
     public double calcularValorMercado(){
         /*Hacer un random con nivelActual, donde el precio varie
         * cierto rango con el nivelActual*/
-        return
+        return 0.0;
     }
 
     public int getNivelActual() {
@@ -28,6 +28,7 @@ public class Mascotas extends Coleccionables{
     }
 
     public boolean simularDuelo(Mascotas rival){
-        return
+        //Valor de prueba false
+        return false;
     }
 }

@@ -10,11 +10,11 @@ public class Monturas extends Coleccionables{
 
     @Override
     public double calcularValorMercado(){
-        return
+        return 0.0;
     }
 
     public boolean isTCG(){
-        return
+        return false;
     }
 
     public int getVelocidad(){

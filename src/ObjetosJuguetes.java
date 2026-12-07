@@ -10,7 +10,7 @@ public class ObjetosJuguetes extends Coleccionables{
 
     @Override
     public double calcularValorMercado(){
-        return
+        return 0.0;
     }
 
     public void usarJuguete(){
