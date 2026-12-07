@@ -2,6 +2,10 @@ public abstract class ActorMercado {
     private double oroDisponible = 0.0;
     private Inventario inventarioPersonal;
 
+    public ActorMercado() {
+        this.inventarioPersonal = new Inventario();
+    }
+
     public double getOroDisponible() {
         return oroDisponible;
     }
@@ -13,8 +17,7 @@ public abstract class ActorMercado {
 
     }
     public Coleccionables venderObjeto(String idObjeto){
-
-        return //aqui retorna un objeto Coleccionable
+        return null;//aqui retorna un objeto Coleccionable
     }
 
     public double calcularValorTotalColeccion(){
@@ -27,6 +30,14 @@ public abstract class ActorMercado {
     }
 
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
-        return //retorna booleano
+        return false;//Valor false de prueba
+    }
+
+    public Inventario getInventarioPersonal() {
+        return inventarioPersonal;
+    }
+
+    public void setInventarioPersonal(Inventario inventarioPersonal) {
+        this.inventarioPersonal = inventarioPersonal;
     }
 }
