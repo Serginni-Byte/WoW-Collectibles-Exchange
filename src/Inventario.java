@@ -17,11 +17,18 @@ public class Inventario {
         return listaObjetos;
     }
 
+    //Constructor para inicializar el inventario
+    //Aunque podríamos inicializarlo directamente en el atributo
+    //Ya hemos de verificar eso, tomemoslo en cuenta.
+    public Inventario() {
+        this.listaObjetos = new ArrayList<>();
+    }
+
     public Coleccionables removerItem(String idObjeto){
         Coleccionables itemEncontrado = obtenerItem(idObjeto);
         for(Coleccionables item: listaObjetos){
             if(item.getIdObjeto().equalsIgnoreCase(idObjeto)){
-                listaObjetos.remove(item); //Borramos el item de la lista o inventario
+                listaObjetos.remove(itemEncontrado); //Borramos el item de la lista o inventario
             }
         }
         return itemEncontrado;//Guardamos ese mismo item en otra variable y lo retornamos
@@ -58,6 +65,22 @@ public class Inventario {
             suma +=object.calcularValorMercado();
         }
         return suma;
+    }
+
+    public String generarResumen() {
+        if (listaObjetos.isEmpty()) {
+            return "  (Inventario vacío)\n";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < listaObjetos.size(); i++) {
+            Coleccionables item = listaObjetos.get(i);
+            sb.append(String.format("%d. [%s] %s%n", i + 1, item.getIdObjeto(), item.getNombre()));
+        }
+        sb.append(String.format("Total: %d ítems | Valor colección: %.2f oro",
+                getCantidadItems(), calcularValorTotal()));
+
+        return sb.toString();
     }
 
 }
