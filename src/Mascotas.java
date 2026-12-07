@@ -10,6 +10,8 @@ public class Mascotas extends Coleccionables{
 
     @Override
     public double calcularValorMercado(){
+        /*Hacer un random con nivelActual, donde el precio varie
+        * cierto rango con el nivelActual*/
         return
     }
 
