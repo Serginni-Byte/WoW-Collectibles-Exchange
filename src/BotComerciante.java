@@ -4,7 +4,8 @@ public class BotComerciante extends ActorMercado{
 
     @Override
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
-        return //retorna booleano
+        //Valor de prueba false
+        return false;//retorna booleano
     }
 
     public void generarOferta(){
