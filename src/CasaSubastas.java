@@ -1,10 +1,10 @@
 public class CasaSubastas implements INegociable{
 
     private Coleccionables itemSubastado;
-    private String vendedor;
+    private ActorMercado vendedor;
     private double precioInicial = 0.0;
     private double pujaActual = 0.0;
-    private String mejorPostor;
+    private ActorMercado mejorPostor;
     private int tiempoRestante = 0;
     private boolean activa = false;
 
