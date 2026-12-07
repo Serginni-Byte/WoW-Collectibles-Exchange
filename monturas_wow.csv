@@ -1,0 +1,166 @@
+esTCG;velocidad;idObjeto;nombre;rareza;tasaDrop;precioBase;descatalogado
+false;310;MNT-50818;Riendas de Invencible;Legendario;1.3;1011397.36;false
+false;150;MNT-32458;Cenizas de Al'ar;Épico;0.02;368915.6;false
+false;310;MNT-45693;Cabeza de Mimiron;Épico;1.0;217528.76;false
+false;280;MNT-87773;Riendas del dragón nimbo ónice celestial;Épico;0.05;432662.91;false
+false;280;MNT-152789;Brutosaurio de caravana poderoso;Épico;0.25;4711891.91;true
+false;310;MNT-166518;Maremoto glacial;Épico;1.0;243868.98;false
+false;280;MNT-121815;Garra del Vacío de la Estrella Oscura;Épico;100.0;139817.91;false
+false;150;MNT-37012;Riendas del jinete decapitado;Épico;0.4;6906.04;false
+false;280;MNT-44164;Riendas del protodraco apestado;Épico;0.25;417487.43;true
+false;280;MNT-133543;Riendas del tejedor del tiempo infinito;Épico;0.03;364014.99;false
+false;280;MNT-168830;Planeador silencioso;Épico;1.02;237452.52;false
+false;280;MNT-94290;Riendas del raptor primigenio blanco hueso;Épico;100.0;10119.94;false
+true;150;MNT-25596;Silbato de Peep;Legendario;0.15;613171.62;true
+false;60;MNT-21176;Cristal resonador negro qiraji;Legendario;100.0;1965479.09;true
+false;280;MNT-39303;Swift Flying Carpet;Épico;100.0;33620.49;false
+false;280;MNT-41508;Meca-jarly;Épico;100.0;33455.28;false
+false;280;MNT-44413;Chopper de mekigeniero;Épico;100.0;34124.93;false
+false;280;MNT-46109;Tortuga marina;Raro;0.01;385375.11;false
+false;150;MNT-33809;Oso de guerra Amani;Épico;100.0;374806.25;true
+false;100;MNT-23193;Riendas de destrero de la muerte de Naxxramas;Épico;1.0;168813.14;false
+false;100;MNT-40777;Arnés de oso polar;Épico;1.0;5496.62;false
+false;100;MNT-46101;Caballo de guerra esquelético azul;Épico;100.0;6018.57;false
+true;100;MNT-46778;Huevo de gallo mágico;Épico;0.15;738884.91;true
+false;60;MNT-8586;Silbato del raptor rojo jaspeado;Épico;100.0;2394.42;false
+false;60;MNT-12302;Riendas del sable de hielo anciano;Épico;100.0;2719.16;false
+false;60;MNT-12303;Riendas del sable de la noche;Épico;100.0;2632.16;false
+false;60;MNT-12330;Cuerno del lobo rojo;Épico;100.0;2544.43;false
+false;60;MNT-12351;Cuerno del lobo ártico;Épico;100.0;2352.04;false
+false;60;MNT-12353;Brida de semental blanco;Épico;100.0;2433.7;false
+false;60;MNT-12354;Brida de Palomino;Épico;100.0;2276.44;false
+false;60;MNT-13086;Riendas del sable de hielo de Cuna del Invierno;Épico;100.0;13948.7;false
+false;60;MNT-13317;Silbato del raptor marfil;Épico;100.0;2543.08;false
+false;60;MNT-13326;Mecazancudo blanco modelo B;Épico;100.0;2226.31;false
+false;60;MNT-13327;Mecazancudo azul hielo modelo A;Épico;100.0;2376.21;false
+false;60;MNT-13328;Carnero negro;Épico;100.0;2436.68;false
+false;60;MNT-13329;Carnero de escarcha;Épico;100.0;2286.09;false
+false;60;MNT-13334;Caballo de guerra esquelético verde;Épico;100.0;2557.13;false
+false;60;MNT-13335;Riendas de destrero de la muerte;Épico;0.51;143377.68;false
+false;60;MNT-15292;Kodo verde;Épico;100.0;2485.74;false
+false;60;MNT-15293;Kodo azulado;Épico;100.0;2626.16;false
+false;60;MNT-18241;Brida de corcel de guerra negro;Épico;100.0;2413.88;false
+false;60;MNT-18242;Riendas del tigre de guerra negro;Épico;100.0;2566.41;false
+false;60;MNT-18243;Zancudo de batalla negro;Épico;100.0;2779.59;false
+false;60;MNT-18244;Carnero de guerra negro;Épico;100.0;2351.13;false
+false;60;MNT-18245;Cuerno de lobo de guerra negro;Épico;100.0;2682.23;false
+false;60;MNT-18246;Silbato del raptor de guerra negro;Épico;100.0;2250.76;false
+false;60;MNT-18247;Kodo de guerra negro;Épico;100.0;2666.38;false
+false;60;MNT-18248;Caballo de guerra esquelético rojo;Épico;100.0;2303.14;false
+false;60;MNT-18766;Riendas del sable de hielo presto;Épico;100.0;2377.69;false
+false;60;MNT-18767;Riendas del sable de la niebla presto;Épico;100.0;2583.29;false
+false;60;MNT-18768;Riendas del sable del alba presto;Épico;100.0;2317.24;false
+false;60;MNT-18772;Mecazancudo verde presto;Épico;100.0;2452.02;false
+false;60;MNT-18773;Mecazancudo blanco presto;Épico;100.0;2676.93;false
+false;60;MNT-18774;Mecazancudo amarillo presto;Épico;100.0;2773.64;false
+false;60;MNT-18776;Palomino presto;Épico;100.0;2425.06;false
+false;60;MNT-18777;Corcel marrón presto;Épico;100.0;2627.86;false
+false;60;MNT-18778;Corcel blanco presto;Épico;100.0;2778.26;false
+false;60;MNT-18785;Carnero blanco presto;Épico;100.0;2322.49;false
+false;60;MNT-18786;Carnero marrón presto;Épico;100.0;2296.02;false
+false;60;MNT-18787;Carnero gris presto;Épico;100.0;2789.27;false
+false;60;MNT-18788;Raptor azul presto;Épico;100.0;2475.78;false
+false;60;MNT-18789;Raptor oliva presto;Épico;100.0;2227.75;false
+false;60;MNT-18790;Raptor naranja presto;Épico;100.0;2370.42;false
+false;60;MNT-18791;Caballo de guerra esquelético morado;Épico;100.0;2482.47;false
+false;60;MNT-18793;Gran kodo blanco;Épico;100.0;2215.23;false
+false;60;MNT-18794;Gran kodo marrón;Épico;100.0;2627.13;false
+false;60;MNT-18795;Gran kodo gris;Épico;100.0;2669.81;false
+false;60;MNT-18796;Cuerno de lobo marrón presto;Épico;100.0;2295.69;false
+false;60;MNT-18797;Cuerno del lobo gris presto;Épico;100.0;2276.38;false
+false;60;MNT-18798;Cuerno del lobo grisáceo presto;Épico;100.0;2773.84;false
+false;60;MNT-18902;Riendas del sable de la tempestad presto;Épico;100.0;2375.76;false
+false;60;MNT-19029;Cuerno del aullador Lobo Gélido;Épico;100.0;2446.4;false
+false;60;MNT-19030;Carnero de batalla Pico Tormenta;Épico;100.0;2276.15;false
+false;60;MNT-19872;Raptor Razzashi presto;Épico;0.74;164509.44;false
+false;60;MNT-19902;Tigre Zulian presto;Épico;0.9;176673.27;false
+false;60;MNT-28482;Gran elekk de élite;Épico;100.0;2455.82;false
+false;60;MNT-28915;Riendas del talbuk de montar oscuro;Épico;100.0;2453.08;false
+false;60;MNT-28936;Halcón zancudo rosa presto;Épico;100.0;2763.09;false
+false;60;MNT-29102;Riendas del talbuk de guerra cobalto;Épico;100.0;12266.06;false
+false;60;MNT-29103;Riendas del talbuk de guerra blanco;Épico;100.0;14198.76;false
+false;60;MNT-29104;Riendas del talbuk de guerra plateado;Épico;100.0;12079.63;false
+false;60;MNT-29105;Riendas del talbuk de guerra canela;Épico;100.0;14243.58;false
+false;60;MNT-29223;Halcón zancudo verde presto;Épico;100.0;2508.65;false
+false;60;MNT-29224;Halcón zancudo morado presto;Épico;100.0;2505.28;false
+false;60;MNT-29227;Riendas del talbuk de guerra cobalto;Épico;100.0;13012.98;false
+false;60;MNT-29228;Riendas del talbuk de guerra oscuro;Épico;100.0;2292.14;false
+false;60;MNT-29229;Riendas del talbuk de guerra plateado;Épico;100.0;12962.46;false
+false;60;MNT-29230;Riendas del talbuk de guerra canela;Épico;100.0;14215.17;false
+false;60;MNT-29231;Riendas del talbuk de guerra blanco;Épico;100.0;14710.35;false
+false;60;MNT-29465;Zancudo de batalla negro;Épico;100.0;2204.14;false
+false;60;MNT-29466;Kodo de guerra negro;Épico;100.0;2761.21;false
+false;60;MNT-29467;Carnero de guerra negro;Épico;100.0;2630.32;false
+false;60;MNT-29468;Brida de corcel de guerra negro;Épico;100.0;2269.72;false
+false;60;MNT-29469;Cuerno de lobo de guerra negro;Épico;100.0;2785.35;false
+false;60;MNT-29470;Caballo de guerra esquelético rojo;Épico;100.0;2647.79;false
+false;60;MNT-29471;Riendas del tigre de guerra negro;Épico;100.0;2483.51;false
+false;60;MNT-29472;Silbato del raptor de guerra negro;Épico;100.0;2267.52;false
+false;60;MNT-29745;Gran elekk azul;Épico;100.0;2768.76;false
+false;60;MNT-29746;Gran elekk verde;Épico;100.0;2378.99;false
+false;60;MNT-29747;Gran elekk morado;Épico;100.0;2305.44;false
+false;60;MNT-30480;Riendas de caballo de guerra ígneo;Épico;0.85;168561.83;false
+false;60;MNT-31829;Riendas del talbuk de montar cobalto;Épico;100.0;14517.94;false
+false;60;MNT-31830;Riendas del talbuk de montar cobalto;Épico;100.0;11892.56;false
+false;60;MNT-31831;Riendas del talbuk de montar plateado;Épico;100.0;12229.28;false
+false;60;MNT-31832;Riendas del talbuk de montar plateado;Épico;100.0;12687.99;false
+false;60;MNT-31833;Riendas del talbuk de montar canela;Épico;100.0;14027.72;false
+false;60;MNT-31834;Riendas del talbuk de montar canela;Épico;100.0;12031.96;false
+false;60;MNT-31835;Riendas del talbuk de montar blanco;Épico;100.0;14077.29;false
+false;60;MNT-31836;Riendas del talbuk de montar blanco;Épico;100.0;11857.49;false
+false;60;MNT-32768;Riendas del Lord Cuervo;Épico;1.0;174932.94;false
+true;60;MNT-33225;Riendas del tigre espectral presto;Épico;0.15;2329069.15;true
+false;60;MNT-33977;Carnero de la Fiesta de la cerveza presto;Épico;3.0;2667.47;false
+false;60;MNT-34129;Zancudo de guerra presto;Épico;100.0;2302.79;false
+false;60;MNT-35513;Halcón zancudo blanco presto;Épico;3.4;2301.28;false
+false;60;MNT-35906;Riendas del elekk de guerra negro;Épico;100.0;2381.87;false
+false;60;MNT-37719;Zhebra presta;Épico;2.0;2489.59;false
+false;60;MNT-37828;Gran kodo de la Fiesta de la cerveza;Épico;3.0;2522.14;false
+false;60;MNT-38576;Oso de batalla grande;Épico;100.0;2536.56;false
+false;60;MNT-43956;Riendas del mamut de guerra negro;Épico;100.0;2578.54;false
+false;60;MNT-43958;Riendas del mamut de hielo;Épico;100.0;13445.68;false
+false;60;MNT-43959;Riendas del gran mamut de guerra negro;Épico;1.0;170048.5;false
+false;60;MNT-43961;Riendas del gran mamut de hielo;Épico;100.0;14219.37;false
+false;60;MNT-43962;Riendas del oso polar blanco;Épico;1.0;2741.86;false
+false;60;MNT-43963;Riendas del oso polar marrón;Épico;100.0;2694.69;false
+false;60;MNT-43964;Riendas del oso polar negro;Épico;100.0;2698.65;false
+false;60;MNT-44077;Riendas del mamut de guerra negro;Épico;100.0;2698.88;false
+false;60;MNT-44080;Riendas del mamut de hielo;Épico;100.0;14251.05;false
+false;60;MNT-44083;Riendas del gran mamut de guerra negro;Épico;1.0;148164.62;false
+false;60;MNT-44086;Riendas del gran mamut de hielo;Épico;100.0;12775.06;false
+false;60;MNT-44223;Riendas del oso de guerra negro;Épico;100.0;2558.16;false
+false;60;MNT-44224;Riendas del oso de guerra negro;Épico;100.0;2543.55;false
+false;60;MNT-44225;Riendas del oso marrón acorazado;Épico;100.0;2670.15;false
+false;60;MNT-44226;Riendas del oso marrón acorazado;Épico;100.0;2452.17;false
+false;60;MNT-44230;Riendas del mamut lanudo;Épico;100.0;2584.3;false
+false;60;MNT-44231;Riendas del mamut lanudo;Épico;100.0;2242.11;false
+false;60;MNT-44234;Riendas del mamut de tundra de viajero;Épico;100.0;2303.39;false
+false;60;MNT-44235;Riendas del mamut de tundra de viajero;Épico;100.0;2657.98;false
+false;60;MNT-45125;Corcel de Ventormenta;Épico;100.0;2325.82;false
+false;60;MNT-45586;Carnero de Forjaz;Épico;100.0;2459.99;false
+false;60;MNT-45589;Mecazancudo de Gnomeregan;Épico;100.0;2651.34;false
+false;60;MNT-45590;Elekk de El Exodar;Épico;100.0;2714.18;false
+false;60;MNT-45591;Sable de la noche darnassiano;Épico;100.0;2740.3;false
+false;60;MNT-45592;Kodo de Cima del Trueno;Épico;100.0;2641.91;false
+false;60;MNT-45593;Raptor Lanza Negra;Épico;100.0;2403.49;false
+false;60;MNT-45595;Lobo de Orgrimmar;Épico;100.0;2553.13;false
+false;60;MNT-45596;Halcón zancudo de Lunargenta;Épico;100.0;2209.49;false
+false;60;MNT-45597;Caballo de guerra Renegado;Épico;100.0;2347.86;false
+false;60;MNT-46102;Silbato del ravasaurio Pellejo Venenoso;Épico;100.0;12742.49;false
+false;60;MNT-46743;Raptor morado presto;Épico;100.0;2390.82;false
+false;60;MNT-46744;Sable de la luna presto;Épico;100.0;2222.19;false
+false;60;MNT-46745;Gran elekk rojo;Épico;100.0;2265.61;false
+false;60;MNT-46746;Caballo de guerra esquelético blanco;Épico;100.0;2639.19;false
+false;60;MNT-46747;Turbozancudo;Épico;100.0;2560.71;false
+false;60;MNT-46748;Carnero violeta presto;Épico;100.0;2428.11;false
+false;60;MNT-46749;Lobo burdeos presto;Épico;100.0;2502.46;false
+false;60;MNT-46750;Gran kodo dorado;Épico;100.0;2778.16;false
+false;60;MNT-46751;Halcón zancudo rojo presto;Épico;100.0;2649.98;false
+false;60;MNT-46752;Corcel gris presto;Épico;100.0;2365.53;false
+false;60;MNT-46755;Gran kodo dorado;Épico;100.0;14857.28;false
+false;60;MNT-46756;Gran elekk rojo;Épico;100.0;12289.34;false
+false;60;MNT-46757;Lobo burdeos presto;Épico;100.0;13871.58;false
+false;60;MNT-46758;Corcel gris presto;Épico;100.0;11871.07;false
+false;60;MNT-46759;Sable de la luna presto;Épico;100.0;11798.75;false
+false;60;MNT-46760;Raptor morado presto;Épico;100.0;11726.02;false
+false;60;MNT-46761;Halcón zancudo rojo presto;Épico;100.0;13214.18;false
