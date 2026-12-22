@@ -36,8 +36,16 @@ public abstract class ActorMercado {
             throw new IllegalArgumentException("Precio inválido");
         }
         if (oroDisponible < precioFinal){
-            throw
+            throw new IllegalArgumentException("Fondo insuficiente");
         }
+        if (inventarioPersonal.obtenerItem(item.getIdObjeto()) != null){
+            throw new IllegalArgumentException("El objeto ya está en el inventario");
+        }
+        if (oroDisponible < precioFinal){
+            throw new IllegalArgumentException("Oro insuficiente");
+        }
+        actualizarOro(precioFinal, false);
+        inventarioPersonal.agregarItem(item);
     }
     public Coleccionables venderObjeto(String idObjeto){
         return null;//aqui retorna un objeto Coleccionable
