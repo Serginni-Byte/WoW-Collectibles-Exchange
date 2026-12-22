@@ -29,7 +29,15 @@ public abstract class ActorMercado {
         }
     }
     public void comprarObjeto(Coleccionables item, double  precioFinal){
-
+        if(item == null){
+            throw new IllegalArgumentException("El objeto no existe");
+        }
+        if (Double.isFinite(precioFinal) || precioFinal <= 0){
+            throw new IllegalArgumentException("Precio inválido");
+        }
+        if (oroDisponible < precioFinal){
+            throw
+        }
     }
     public Coleccionables venderObjeto(String idObjeto){
         return null;//aqui retorna un objeto Coleccionable
@@ -44,9 +52,7 @@ public abstract class ActorMercado {
         return this.inventarioPersonal.calcularValorTotal();
     }
 
-    public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
-        return false;//Valor false de prueba
-    }
+    public abstract boolean ofertarPorItem(INegociable item, double ofertaMaxima);
 
     public Inventario getInventarioPersonal() {
         return inventarioPersonal;
