@@ -4,12 +4,16 @@ HACE FALTA:
 - Realizar validaciones
 - Hacer pruebas*/
 public class Inventario {
-    private ArrayList<Coleccionables> listaObjetos;
+    private ArrayList<Coleccionables> listaObjetos= new ArrayList<>();
 
     public void agregarItem(Coleccionables item){
         /*Tomar en consideración validaciones, que pasa si el item no existe
         * o que pasa si ya está agregado, por el momento esta es la lógica
-        * principal para agregarlo*/
+        * principal para agregarlo
+        * Recuerda validar que el item exista durante las acciones del usuario*/
+        if (item == null) {
+            return;
+        }
         listaObjetos.add(item);
     }
 
