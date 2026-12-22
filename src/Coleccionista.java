@@ -8,11 +8,11 @@ public class Coleccionista extends ActorMercado{
 
     @Override
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
-        return false;//Valor false por defecto
+        return //retorna booleano
     }
 
     public boolean verificarIdentidad(){
-        return false;//Valor false por defecto
+        return
     }
 
     public void crearUsuario(){
@@ -28,8 +28,7 @@ public class Coleccionista extends ActorMercado{
     }
 
     public String imprimirInventarioPersonal(){
-        return "=== INVENTARIO DE " + this.usuario + " ===\n"
-                    + getInventarioPersonal().generarResumen();
+        return
     }
 
     public String getUsuario() {
