@@ -48,7 +48,15 @@ public abstract class ActorMercado {
         inventarioPersonal.agregarItem(item);
     }
     public Coleccionables venderObjeto(String idObjeto){
-        return null;//aqui retorna un objeto Coleccionable
+        //aquí retorna un objeto Coleccionable
+        Coleccionables item = inventarioPersonal.obtenerItem(idObjeto);
+        if (item != null){
+            return inventarioPersonal.obtenerItem(idObjeto);
+            //remover Item en Casa Subastas
+        } else{
+            System.out.println("El objeto no existe");
+            return null;
+        }
     }
 
     public double calcularValorTotalColeccion(){
