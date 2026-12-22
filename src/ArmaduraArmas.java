@@ -9,7 +9,7 @@ public class ArmaduraArmas extends Coleccionables{
 
     @Override
     public double calcularValorMercado(){
-        //Valor 0.0 solo para pruebas
+        //Valor 0.0 solo para pruebas, pendiente para el paso 2
         return 0.0;
     }
 
@@ -17,7 +17,10 @@ public class ArmaduraArmas extends Coleccionables{
         return tipoArmadura;
     }
 
-    public void equiparVisualmente(){
+    public boolean isRemovidoDelJuego() {
+        return this.descatalogado;
+    }
 
+    public void equiparVisualmente() {
     }
 }
