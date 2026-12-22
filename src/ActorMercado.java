@@ -11,7 +11,22 @@ public abstract class ActorMercado {
     }
 
     public void actualizarOro(Double cantidad, boolean esIngreso){
+        if (cantidad == null || !Double.isFinite(cantidad) || cantidad < 0){
+            throw new IllegalArgumentException("Cantidad inválida");
+        }
 
+        if (esIngreso){
+            if(!Double.isFinite(this.oroDisponible + cantidad)){
+                throw new IllegalArgumentException("Saldo inválido");
+            }
+            this.oroDisponible += cantidad;
+        } else{
+            if (this.oroDisponible >= cantidad){
+                this.oroDisponible -= cantidad;
+            } else {
+                throw new IllegalArgumentException("Oro insuficiente");
+            }
+        }
     }
     public void comprarObjeto(Coleccionables item, double  precioFinal){
 
