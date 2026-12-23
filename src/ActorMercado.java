@@ -68,6 +68,10 @@ public abstract class ActorMercado {
         return this.inventarioPersonal.calcularValorTotal();
     }
 
+    public Coleccionables removerItemColeccion(String id){
+        return this.inventarioPersonal.removerItem(id);
+    }
+
     public abstract boolean ofertarPorItem(INegociable item, double ofertaMaxima);
 
     public Inventario getInventarioPersonal() {
