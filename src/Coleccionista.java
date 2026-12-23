@@ -28,7 +28,7 @@ public class Coleccionista extends ActorMercado{
     }
 
     public String imprimirInventarioPersonal(){
-        return
+        return getInventarioPersonal().generarResumen();
     }
 
     public String getUsuario() {
