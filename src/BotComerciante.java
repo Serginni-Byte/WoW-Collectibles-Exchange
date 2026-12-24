@@ -1,11 +1,31 @@
 public class BotComerciante extends ActorMercado{
 
-    private float agresividadOferta = 0;
+    private double agresividadOferta = 0.10;
 
     @Override
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
-        //Valor de prueba false
-        return false;//retorna booleano
+        if (item == null || !Double.isFinite(ofertaMaxima) || ofertaMaxima <= 0){
+            return false;
+        }
+        if (!(item instanceof CasaSubastas)){
+            return false;
+        }
+
+        CasaSubastas subasta = (CasaSubastas) item;
+
+        if (subasta.getVendedor() == this){
+            return false;
+        }
+
+        double ofertaBot = ofertaMaxima * (1 + agresividadOferta);
+
+        if (ofertaBot > getOroDisponible()){
+            System.out.println("El bot no tiene suficiente oro");
+            return false;
+        }
+
+        return subasta.recibirPuja(this, ofertaBot);
+        //retorna booleano
     }
 
     public void generarOferta(){
