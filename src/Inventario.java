@@ -30,10 +30,8 @@ public class Inventario {
 
     public Coleccionables removerItem(String idObjeto){
         Coleccionables itemEncontrado = obtenerItem(idObjeto);
-        for(Coleccionables item: listaObjetos){
-            if(item.getIdObjeto().equalsIgnoreCase(idObjeto)){
-                listaObjetos.remove(itemEncontrado); //Borramos el item de la lista o inventario
-            }
+        if (itemEncontrado != null) {
+            listaObjetos.remove(itemEncontrado);
         }
         return itemEncontrado;//Guardamos ese mismo item en otra variable y lo retornamos
         //Esto porque el removerItem debe funcionar como una transferencia, por lo que
