@@ -32,7 +32,7 @@ public abstract class ActorMercado {
         if(item == null){
             throw new IllegalArgumentException("El objeto no existe");
         }
-        if (Double.isFinite(precioFinal) || precioFinal <= 0){
+        if (!Double.isFinite(precioFinal) || precioFinal <= 0){
             throw new IllegalArgumentException("Precio inválido");
         }
         if (oroDisponible < precioFinal){
