@@ -8,6 +8,10 @@ public class MotorEconomía {
     private Inventario catalogoGlobal;
     public static final double AMORTIGUADOR_INFLACION = 0.1;
 
+    public MotorEconomía(Inventario catalogoGlobal){
+        this.catalogoGlobal = catalogoGlobal;
+    }
+
     public double calcularInflacion(){
         /*Aqui se aplicó una formulita matematica que es inflacion por brecha
         de mercado, es decir que se compara el precio del inventario con el precio
