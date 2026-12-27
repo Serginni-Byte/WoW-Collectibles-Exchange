@@ -33,7 +33,7 @@ public class Main {
         }
 
         BotComerciante bot = new BotComerciante(new MotorEconomía(catalogoGlobal));
-        bot.actualizarOro(5000.0, true);
+        bot.actualizarOro(5000000.0, true);
 
         String[] idsIniciales = {"MNT-50818", "ARM-001", "PET-2540", "MNT-32458"};
         for (String id : idsIniciales) {

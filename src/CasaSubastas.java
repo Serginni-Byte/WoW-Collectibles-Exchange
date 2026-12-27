@@ -53,7 +53,7 @@ public class CasaSubastas implements INegociable {
             return;
         }
 
-        Coleccionables itemTransferido = vendedor.venderObjeto(itemSubastado.getIdObjeto());
+        Coleccionables itemTransferido = vendedor.removerItemColeccion(itemSubastado.getIdObjeto());
         if (itemTransferido == null) {
             activa = false;
             throw new IllegalStateException("El vendedor ya no posee el ítem subastado.");
