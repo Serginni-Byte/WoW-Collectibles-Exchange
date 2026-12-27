@@ -32,26 +32,42 @@ public class CasaSubastas implements INegociable {
     }
 
     public boolean recibirPuja(ActorMercado postor, double montoOferta) {
-        if (evaluarOferta(montoOferta)) {
-            this.pujaActual = montoOferta;
-            this.mejorPostor = postor;
-            return true; // La GUI sabrá que debe actualizar el precio y el postor en pantalla
+        if (postor == null || postor == this.vendedor) {
+            return false;
         }
-        return false; // La GUI sabrá que la oferta fue rechazada
+        if (!Double.isFinite(montoOferta) || postor.getOroDisponible() < montoOferta) {
+            return false;
+        }
+        if (!evaluarOferta(montoOferta)) {
+            return false;
+        }
+        this.pujaActual = montoOferta;
+        this.mejorPostor = postor;
+        return true;
     }
 
     @Override
     public void procesarIntercambio() {
-        if (mejorPostor != null) {
-            // 1. El vendedor entrega el ítem y recibe el oro
-            Coleccionables itemTransferido = vendedor.venderObjeto(itemSubastado.getIdObjeto());
-            vendedor.actualizarOro(pujaActual, true);
-
-            // 2. El mejor postor paga el oro y recibe el ítem en su inventario
-            mejorPostor.comprarObjeto(itemTransferido, pujaActual);
-            vendedor.removerItemColeccion(itemSubastado.getIdObjeto());
+        if (!activa || mejorPostor == null || vendedor == null || itemSubastado == null) {
+            activa = false;
+            return;
         }
-        this.activa = false;
+
+        Coleccionables itemTransferido = vendedor.venderObjeto(itemSubastado.getIdObjeto());
+        if (itemTransferido == null) {
+            activa = false;
+            throw new IllegalStateException("El vendedor ya no posee el ítem subastado.");
+        }
+
+        vendedor.actualizarOro(pujaActual, true);
+        try {
+            mejorPostor.comprarObjeto(itemTransferido, pujaActual);
+            activa = false;
+        } catch (RuntimeException ex) {
+            vendedor.actualizarOro(pujaActual, false);
+            vendedor.getInventarioPersonal().agregarItem(itemTransferido);
+            throw ex;
+        }
     }
 
     public void cerrarSubasta() {

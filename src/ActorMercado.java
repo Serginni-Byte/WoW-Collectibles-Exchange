@@ -28,6 +28,7 @@ public abstract class ActorMercado {
             }
         }
     }
+
     public void comprarObjeto(Coleccionables item, double  precioFinal){
         if(item == null){
             throw new IllegalArgumentException("El objeto no existe");
