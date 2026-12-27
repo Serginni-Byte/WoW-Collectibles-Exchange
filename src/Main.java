@@ -1,17 +1,10 @@
-import javax.imageio.IIOException;
 import java.io.IOException;
 import java.util.Scanner;
 
-/*NOTA:
-ESTE MAIN SOLO ES UNA PRUEBA PARA FUNCIONES BÁSICAS,
-YA QUE HAY METODOS EN OTRAS CLASES QUE RETORNAN VALORES POR DEFECTO COMO:
-0.0 - false - null, etc. Y no funcionará si quieren hacer pruebas del sistema
-de economía en sí, todavía falta desarrollar esa lógica.*/
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // 1. Cargar los 3 CSV en el inventario global del servidor
         Inventario catalogoGlobal = new Inventario();
         CargadorCatalogo cargador = new CargadorCatalogo();
 
@@ -25,25 +18,23 @@ public class Main {
             System.out.println("Catálogo cargado: " + catalogoGlobal.getCantidadItems() + " ítems disponibles.");
         } catch (IOException e) {
             System.err.println("Error al leer los archivos CSV: " + e.getMessage());
+            sc.close();
             return;
         }
 
-        // 2. Registrar al coleccionista (su Inventario personal ya nace inicializado)
         Coleccionista jugador = new Coleccionista();
         jugador.crearUsuario();
         BotComerciante bot = new BotComerciante(new MotorEconomía(catalogoGlobal));
         bot.actualizarOro(5000000.0, true);
 
-        // 3. Asignar algunos ítems iniciales desde el catálogo global a su inventario personal
         String[] idsIniciales = {"MNT-50818", "ARM-001", "PET-2540", "MNT-32458"};
         for (String id : idsIniciales) {
             Coleccionables item = catalogoGlobal.obtenerItem(id);
-            if (item != null) {
+            if (item != null && jugador.getInventarioPersonal().obtenerItem(id) == null) {
                 jugador.getInventarioPersonal().agregarItem(item);
             }
         }
 
-        // 4. Menú de pruebas de inventario
         int opcion;
         do {
             System.out.println("\n========= MENÚ DE PRUEBAS =========");
@@ -53,8 +44,7 @@ public class Main {
             System.out.println("4. Ver catálogo global completo (" + catalogoGlobal.getCantidadItems() + " ítems)");
             System.out.println("5. Subastar un objeto con ID");
             System.out.println("0. Salir");
-            System.out.print("Elige una opción: ");
-            opcion = Integer.parseInt(sc.nextLine().trim());
+            opcion = leerEntero(sc, "Elige una opción: ", -1);
 
             switch (opcion) {
                 case 1:
@@ -64,11 +54,13 @@ public class Main {
                     System.out.print("Ingresa el ID del catálogo (ej. ARM-002, PET-1646): ");
                     String idAgregar = sc.nextLine().trim();
                     Coleccionables encontrado = catalogoGlobal.obtenerItem(idAgregar);
-                    if (encontrado != null) {
+                    if (encontrado == null) {
+                        System.out.println("No existe ese ID en el catálogo.");
+                    } else if (jugador.getInventarioPersonal().obtenerItem(idAgregar) != null) {
+                        System.out.println("Ese ítem ya está en tu inventario.");
+                    } else {
                         jugador.getInventarioPersonal().agregarItem(encontrado);
                         System.out.println("Agregado: " + encontrado.getNombre());
-                    } else {
-                        System.out.println("No existe ese ID en el catálogo.");
                     }
                     break;
                 case 3:
@@ -97,30 +89,29 @@ public class Main {
                         break;
                     }
 
-                    System.out.printf("Precio base de referencia: %.2f oro%n", itemSubastar.getPrecioBase());
-                    System.out.print("Ingresa el precio inicial de la subasta: ");
-                    double precioInicial = Double.parseDouble(sc.nextLine().trim());
+                    System.out.printf("Precio base: %.2f oro | Valor estimado: %.2f oro%n",
+                            itemSubastar.getPrecioBase(), itemSubastar.calcularValorMercado());
+                    double precioInicial = leerDouble(sc, "Ingresa el precio inicial de la subasta: ", -1.0);
+                    if (precioInicial < 0) {
+                        System.out.println("Precio inicial inválido.");
+                        break;
+                    }
 
-                    // 1. Abrir la subasta (duración de prueba: 60 segundos)
                     CasaSubastas subasta = new CasaSubastas(itemSubastar, jugador, precioInicial, 60);
-
                     System.out.printf("%nSubasta abierta: %s | Precio inicial: %.2f oro%n",
                             itemSubastar.getNombre(), subasta.getPrecioInicial());
                     System.out.printf("Saldos ANTES -> %s: %.2f oro | BotComerciante: %.2f oro%n",
                             jugador.getUsuario(), jugador.getOroDisponible(), bot.getOroDisponible());
 
-                    // 2. El bot evalúa la subasta y realiza su oferta (tope de prueba: 1.5x del precio inicial)
-                    double ofertaMaximaBot = precioInicial * 1.5;
+                    double ofertaMaximaBot = Math.max(precioInicial, itemSubastar.calcularValorMercado()) * 1.15;
                     boolean ofertaAceptada = bot.ofertarPorItem(subasta, ofertaMaximaBot);
-
                     if (ofertaAceptada) {
                         System.out.printf("El BotComerciante ofertó %.2f oro y lidera la subasta.%n",
                                 subasta.getPujaActual());
                     } else {
-                        System.out.println("El BotComerciante no realizó oferta (sin fondos o fuera de rango).");
+                        System.out.println("El BotComerciante no realizó oferta.");
                     }
 
-                    // 3. Cerrar la subasta y ejecutar la transferencia de ítem y oro
                     try {
                         subasta.cerrarSubasta();
                         if (subasta.getMejorPostor() != null) {
@@ -134,7 +125,7 @@ public class Main {
                         } else {
                             System.out.println("\nSubasta cerrada sin ofertas. El ítem sigue en tu mochila.");
                         }
-                    } catch (IllegalArgumentException e) {
+                    } catch (IllegalArgumentException | IllegalStateException e) {
                         System.out.println("Error al procesar el intercambio: " + e.getMessage());
                     }
                     break;
@@ -146,7 +137,26 @@ public class Main {
             }
         } while (opcion != 0);
 
+        sc.close();
+    }
+
+    private static int leerEntero(Scanner sc, String prompt, int fallback) {
+        System.out.print(prompt);
+        String raw = sc.nextLine().trim();
+        try {
+            return Integer.parseInt(raw);
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+
+    private static double leerDouble(Scanner sc, String prompt, double fallback) {
+        System.out.print(prompt);
+        String raw = sc.nextLine().trim().replace(',', '.');
+        try {
+            return Double.parseDouble(raw);
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 }
-
-
