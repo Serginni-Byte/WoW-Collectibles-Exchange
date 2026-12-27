@@ -3,7 +3,17 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+
+
         Scanner sc = new Scanner(System.in);
+
+        GestorAutenticacion auth = new GestorAutenticacion();
+        Coleccionista jugador = MenuAcceso.mostrar(sc, auth);
+        if (jugador == null) {
+            System.out.println("Saliendo...");
+            sc.close();
+            return;
+        }
 
         Inventario catalogoGlobal = new Inventario();
         CargadorCatalogo cargador = new CargadorCatalogo();
@@ -22,7 +32,6 @@ public class Main {
             return;
         }
 
-        Coleccionista jugador = new Coleccionista();
         jugador.crearUsuario();
         BotComerciante bot = new BotComerciante(new MotorEconomía(catalogoGlobal));
         bot.actualizarOro(5000000.0, true);

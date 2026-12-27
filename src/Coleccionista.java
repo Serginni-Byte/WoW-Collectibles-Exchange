@@ -3,7 +3,7 @@ import java.util.*;
 public class Coleccionista extends ActorMercado{
 
     private String usuario;
-    private String constraseña;
+    private String constrasena;
     Scanner scan = new Scanner(System.in);
 
     @Override
@@ -19,7 +19,7 @@ public class Coleccionista extends ActorMercado{
         System.out.println("Por favor ingrese un nombre para su usuario: ");
         this.usuario = scan.nextLine();
         System.out.println("Por favor, ingrese una contraseña para su usuario: ");
-        this.constraseña = scan.nextLine();
+        this.constrasena = scan.nextLine();
         System.out.println("====== REGISTRO EXISTOSO ======");
         System.out.println("Bienvenido "+this.usuario+" a WoW Collectible Exchange");
         /*NOTA: Aquí hace falta hacer validaciones como por ejemplo, no puede existir
@@ -39,11 +39,11 @@ public class Coleccionista extends ActorMercado{
         this.usuario = usuario;
     }
 
-    public String getConstraseña() {
-        return constraseña;
+    public String getConstrasena() {
+        return constrasena;
     }
 
-    public void setConstraseña(String constraseña) {
-        this.constraseña = constraseña;
+    public void setConstrasena(String constrasena) {
+        this.constrasena = constrasena;
     }
 }
