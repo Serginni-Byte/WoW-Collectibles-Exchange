@@ -49,6 +49,7 @@ public class CasaSubastas implements INegociable {
 
             // 2. El mejor postor paga el oro y recibe el ítem en su inventario
             mejorPostor.comprarObjeto(itemTransferido, pujaActual);
+            vendedor.removerItemColeccion(itemSubastado.getIdObjeto());
         }
         this.activa = false;
     }
