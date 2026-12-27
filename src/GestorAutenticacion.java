@@ -41,4 +41,10 @@ public class GestorAutenticacion {
         }
         return usuariosPorNombre.containsKey(usuario.trim().toLowerCase());
     }
+
+
+    //Getter para exponer a GestorPersistencia
+    public Map<String, Coleccionista> getUsuariosPorNombre() {
+        return usuariosPorNombre;
+    }
 }
