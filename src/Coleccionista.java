@@ -3,7 +3,7 @@ import java.util.*;
 public class Coleccionista extends ActorMercado{
 
     private String usuario;
-    private String constrasena;
+    private String contrasena;
     Scanner scan = new Scanner(System.in);
 
     @Override
@@ -11,7 +11,7 @@ public class Coleccionista extends ActorMercado{
         return false;//retorna booleano
     }
 
-    public String imprimirInventarioPersonal(){
+    public String imprimirInventarioPersonal() {
         return getInventarioPersonal().generarResumen();
     }
 
@@ -23,11 +23,11 @@ public class Coleccionista extends ActorMercado{
         this.usuario = usuario;
     }
 
-    public String getConstrasena() {
-        return constrasena;
+    public String getContrasena() {
+        return contrasena;
     }
 
-    public void setConstrasena(String constrasena) {
-        this.constrasena = constrasena;
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
     }
 }

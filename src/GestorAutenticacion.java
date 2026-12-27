@@ -15,7 +15,7 @@ public class GestorAutenticacion {
 
         Coleccionista nuevo = new Coleccionista();
         nuevo.setUsuario(usuario.trim());
-        nuevo.setConstrasena(contrasena);
+        nuevo.setContrasena(contrasena);
         if (oroInicial > 0) {
             nuevo.actualizarOro(oroInicial, true);
         }
@@ -29,7 +29,7 @@ public class GestorAutenticacion {
             return null;
         }
         Coleccionista cuenta = usuariosPorNombre.get(usuario.trim().toLowerCase());
-        if (cuenta != null && contrasena.equals(cuenta.getConstrasena())) {
+        if (cuenta != null && contrasena.equals(cuenta.getContrasena())) {
             return cuenta;
         }
         return null;

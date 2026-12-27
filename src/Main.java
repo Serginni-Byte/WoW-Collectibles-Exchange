@@ -18,6 +18,8 @@ public class Main {
         Inventario catalogoGlobal = new Inventario();
         CargadorCatalogo cargador = new CargadorCatalogo();
 
+
+
         try {
             cargador.cargarTodo(
                     "mascotas_wow.csv",
@@ -31,6 +33,11 @@ public class Main {
             sc.close();
             return;
         }
+
+        //Objetos despues intentar cargar los csv
+        GestorPersistencia persistencia = new GestorPersistencia();
+        persistencia.cargarUsuarios(auth.getUsuariosPorNombre());
+        persistencia.cargarInventarios(auth.getUsuariosPorNombre(), catalogoGlobal);
 
         BotComerciante bot = new BotComerciante(new MotorEconomía(catalogoGlobal));
         bot.actualizarOro(5000000.0, true);
@@ -136,6 +143,18 @@ public class Main {
                     } catch (IllegalArgumentException | IllegalStateException e) {
                         System.out.println("Error al procesar el intercambio: " + e.getMessage());
                     }
+
+                    String comprador = (subasta.getMejorPostor() instanceof Coleccionista c)
+                            ? c.getUsuario()
+                            : "BotComerciante";
+                    persistencia.registrarSubasta(
+                            itemSubastar.getIdObjeto(),
+                            jugador.getUsuario(),
+                            comprador,
+                            subasta.getPujaActual()
+                    );
+                    persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
+                    persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
                     break;
                 case 0:
                     System.out.println("Cerrando sesión...");
@@ -144,7 +163,8 @@ public class Main {
                     System.out.println("Opción no válida.");
             }
         } while (opcion != 0);
-
+        persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
+        persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
         sc.close();
     }
 
