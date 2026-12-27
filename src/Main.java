@@ -3,23 +3,23 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-
+        System.out.println("DIR: " + new java.io.File("data").getAbsolutePath());
+        //Objetos
+        GestorAutenticacion auth = new GestorAutenticacion();
+        GestorPersistencia persistencia = new GestorPersistencia();
+        persistencia.cargarUsuarios(auth.getUsuariosPorNombre());
 
         Scanner sc = new Scanner(System.in);
 
-        GestorAutenticacion auth = new GestorAutenticacion();
-        Coleccionista jugador = MenuAcceso.mostrar(sc, auth);
+
+        Coleccionista jugador = MenuAcceso.mostrar(sc, auth, persistencia);
         if (jugador == null) {
             System.out.println("Saliendo...");
             sc.close();
             return;
         }
-
         Inventario catalogoGlobal = new Inventario();
         CargadorCatalogo cargador = new CargadorCatalogo();
-
-
-
         try {
             cargador.cargarTodo(
                     "mascotas_wow.csv",
@@ -34,10 +34,8 @@ public class Main {
             return;
         }
 
-        //Objetos despues intentar cargar los csv
-        GestorPersistencia persistencia = new GestorPersistencia();
-        persistencia.cargarUsuarios(auth.getUsuariosPorNombre());
         persistencia.cargarInventarios(auth.getUsuariosPorNombre(), catalogoGlobal);
+
 
         BotComerciante bot = new BotComerciante(new MotorEconomía(catalogoGlobal));
         bot.actualizarOro(5000000.0, true);

@@ -4,7 +4,7 @@ public class MenuAcceso {
 
     private static final double ORO_INICIAL_REGISTRO = 50000.0;
 
-    public static Coleccionista mostrar(Scanner sc, GestorAutenticacion auth) {
+    public static Coleccionista mostrar(Scanner sc, GestorAutenticacion auth, GestorPersistencia persistencia) {
         while (true) {
             System.out.println("\n=== WOW COLLECTIBLES EXCHANGE ===");
             System.out.println("1. Ingresar");
@@ -37,6 +37,9 @@ public class MenuAcceso {
 
                     boolean creado = auth.registrar(usuario, contrasena, ORO_INICIAL_REGISTRO);
                     if (creado) {
+                        if (persistencia != null) {
+                            persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
+                        }
                         System.out.println("Cuenta registrada con " + ORO_INICIAL_REGISTRO + " de oro inicial. Ahora puedes ingresar.");
                     } else {
                         System.out.println("No se pudo registrar (campos vacíos o usuario ya existente).");
