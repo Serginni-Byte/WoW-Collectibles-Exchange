@@ -37,9 +37,24 @@ public class MotorEconomía {
 
     public void actualizarPrecios(){
         double tasInflacion = calcularInflacion();
+        //Aquí sumamos 1 a la tasa de inflacion para que sea el 100% más la inflación
+        double factor = 1 + tasInflacion;
+
+        if (!Double.isFinite(factor) || factor <= 0) {
+            throw new IllegalStateException("Factor de inflación inválido");
+        }
+        // Verificar los nuevos precios
         for(Coleccionables item: catalogoGlobal.getListaObjetos()){
-            //Aqui sumamos 1 a la tasa de inflacion para que sea el 100% mas la inflacion
-            item.setPrecioBase(item.getPrecioBase()*(1+tasInflacion));
+            double nuevoPrecio = item.getPrecioBase() * factor;
+
+            if (!Double.isFinite(nuevoPrecio) || nuevoPrecio <= 0) {
+                throw new IllegalStateException("Precio actualizado inválido");
+            }
+        }
+        // Actualizar los precios
+        for (Coleccionables item : catalogoGlobal.getListaObjetos()) {
+
+            item.setPrecioBase(item.getPrecioBase() * factor);
         }
 
     }
