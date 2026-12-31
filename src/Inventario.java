@@ -24,7 +24,8 @@ public class Inventario {
     }
 
     public ArrayList<Coleccionables> getListaObjetos() {
-        return listaObjetos;
+        // Cambié el return listaObjetos por esto para que devuelva una copia de la lista y no la lista original, para así evitar modificaciones
+        return new ArrayList<>(listaObjetos);
     }
 
     //Constructor para inicializar el inventario
