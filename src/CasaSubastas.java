@@ -66,27 +66,53 @@ public class CasaSubastas implements INegociable {
 
     @Override
     public void procesarIntercambio() {
-        if (!activa || mejorPostor == null || vendedor == null || itemSubastado == null) {
-            activa = false;
+
+        if (!activa) {
             return;
         }
 
-        Coleccionables itemTransferido = vendedor.removerItemColeccion(itemSubastado.getIdObjeto());
-        if (itemTransferido == null) {
-            activa = false;
-            throw new IllegalStateException("El vendedor ya no posee el ítem subastado.");
-        }
-
-        vendedor.actualizarOro(pujaActual, true);
         try {
-            mejorPostor.comprarObjeto(itemTransferido, pujaActual);
+
+            if (mejorPostor == null) {
+                return;
+            }
+
+            String id = itemSubastado.getIdObjeto();
+
+            if (vendedor.getInventarioPersonal().obtenerItem(id)
+                    != itemSubastado) {
+                throw new IllegalStateException("El vendedor ya no posee el objeto");
+            }
+
+            if (mejorPostor.getOroDisponible() < pujaActual) {
+                throw new IllegalStateException("El comprador no tiene suficiente oro");
+            }
+
+            if (mejorPostor.getInventarioPersonal().obtenerItem(id) != null) {
+                throw new IllegalStateException("El comprador ya posee el objeto");
+            }
+
+            if (!Double.isFinite(vendedor.getOroDisponible() + pujaActual)) {
+                throw new IllegalStateException("Saldo del vendedor inválido");
+            }
+
+            Coleccionables itemTransferido = vendedor.removerItemColeccion(id);
+
+            try {
+                mejorPostor.comprarObjeto(itemTransferido, pujaActual);
+            } catch (RuntimeException ex) {
+                vendedor.getInventarioPersonal().agregarItem(itemTransferido);
+                throw ex;
+            }
+
+            vendedor.actualizarOro(pujaActual, true);
+
+        } finally {
             activa = false;
-        } catch (RuntimeException ex) {
-            vendedor.actualizarOro(pujaActual, false);
-            vendedor.getInventarioPersonal().agregarItem(itemTransferido);
-            throw ex;
+            tiempoRestante = 0;
         }
     }
+
 
     public void cerrarSubasta() {
         if (activa) {
