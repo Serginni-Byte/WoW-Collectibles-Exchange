@@ -3,7 +3,7 @@ import java.util.ArrayList;
 HACE FALTA:
 - Hacer pruebas*/
 public class Inventario {
-    private ArrayList<Coleccionables> listaObjetos= new ArrayList<>();
+    private ArrayList<Coleccionables> listaObjetos;
 
     public void agregarItem(Coleccionables item){
         /*Tomar en consideración validaciones, que pasa si el item no existe
