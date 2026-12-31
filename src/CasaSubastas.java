@@ -34,7 +34,7 @@ public class CasaSubastas implements INegociable {
 
     @Override
     public boolean evaluarOferta(double oferta) {
-        if (!activa) {
+        if (!activa || !Double.isFinite(oferta) || oferta <= 0) {
             return false;
         }
         // Si nadie ha pujado, basta con igualar o superar el precio inicial.
