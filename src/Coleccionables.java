@@ -7,24 +7,33 @@ public abstract class Coleccionables {
     protected boolean descatalogado = false;
 
     public Coleccionables(String idObjeto, String nombre, String rareza, float tasaDrop, double precioBase, boolean descatalogado){
-        this.idObjeto = idObjeto;
-        this.nombre = nombre;
-        this.rareza = rareza;
-        this.tasaDrop = tasaDrop;
-        this.precioBase = precioBase;
+        setIdObjeto(idObjeto);
+        setNombre(nombre);
+        setRareza(rareza);
+        setTasaDrop(tasaDrop);
+        setPrecioBase(precioBase);
         this.descatalogado = descatalogado;
     }
 
     public void setIdObjeto(String idObjeto) {
-        this.idObjeto = idObjeto;
+        if (idObjeto == null || idObjeto.isBlank()){
+            throw new IllegalArgumentException("ID inválido");
+        }
+        this.idObjeto = idObjeto.trim();
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.isBlank()){
+            throw  new IllegalArgumentException("Nombre inválido");
+        }
+        this.nombre = nombre.trim();
     }
 
     public void setRareza(String rareza) {
-        this.rareza = rareza;
+        if (rareza == null || rareza.isBlank()){
+            throw new IllegalArgumentException("Rareza inválida");
+        }
+        this.rareza = rareza.trim();
     }
 
     public void setTasaDrop(float tasaDrop) {
