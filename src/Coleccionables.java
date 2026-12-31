@@ -69,6 +69,10 @@ public abstract class Coleccionables {
     }
 
     public void setPrecioBase(double precioBase) {
+        if (!Double.isFinite(precioBase) || precioBase <= 0) {
+            throw new IllegalArgumentException("Precio base inválido");
+        }
+
         this.precioBase = precioBase;
     }
 
