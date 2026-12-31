@@ -122,6 +122,9 @@ public class CasaSubastas implements INegociable {
 
     // Método útil para conectar con un Timer en la GUI
     public void reducirTiempo(int segundos) {
+        if (!activa || segundos <= 0){
+            return;
+        }
         this.tiempoRestante -= segundos;
         if (this.tiempoRestante <= 0) {
             this.tiempoRestante = 0;
