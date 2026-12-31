@@ -19,12 +19,16 @@ public class MotorEconomía {
         /*Aqui se aplicó una formulita matematica que es inflacion por brecha
         de mercado, es decir que se compara el precio del inventario con el precio
          del mercado y pues suelen haber brechas, entonces hay inflacion*/
+        if (catalogoGlobal.getCantidadItems() == 0) {
+            return 0.0;
+        }
+
         double valorMercado = catalogoGlobal.calcularValorTotal();
         double sumaBase = 0.0;
         for(Coleccionables item: catalogoGlobal.getListaObjetos()){
             sumaBase+=item.getPrecioBase();
         }
-        if(sumaBase == 0){
+        if (!Double.isFinite(sumaBase) || sumaBase <= 0 || !Double.isFinite(valorMercado) || valorMercado < 0) {
             return 0.0;
         }
         return ((valorMercado-sumaBase)/sumaBase)*AMORTIGUADOR_INFLACION;
