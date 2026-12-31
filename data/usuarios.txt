@@ -1,0 +1,8 @@
+usuario;contrasena;oroDisponible
+liadrin_138_5;wow6278;104474.52
+anduin_376_3;wow4183;116149.19
+voljin_946_4;wow4547;63145.93
+liadrin_986_0;wow4789;91941.52
+Sergio;Sergio;95317.75214999999
+tyrande_238_1;wow7272;66570.78
+voljin_789_2;wow3307;128110.85

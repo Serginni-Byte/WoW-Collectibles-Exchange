@@ -1,0 +1,1197 @@
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
+
+public class InterfazPrincipal extends JFrame {
+
+    // Índices del vector de ventanas/pestañas
+    public static final int VISTA_ACCESO = 0;
+    public static final int VISTA_INICIO = 1;
+    public static final int VISTA_INVENTARIO = 2;
+    public static final int VISTA_CATALOGO = 3;
+    public static final int VISTA_SUBASTAS = 4;
+    public static final int VISTA_BOT_ECONOMIA = 5;
+
+    private static final String[] NOMBRES_VISTAS = {
+            "Acceso", "Inicio", "Inventario", "Catálogo", "Subastas", "Bot y Economía"
+    };
+    private static final String[] IDS_INICIALES = {"MNT-50818", "ARM-001", "PET-2540", "MNT-32458"};
+    private static final double ORO_INICIAL_REGISTRO = 5000000.0;
+
+    // Modelo de negocio existente
+    private final GestorAutenticacion auth;
+    private final Inventario catalogoGlobal;
+    private final MotorEconomía motorEconomia;
+    private final BotComerciante bot;
+    private final Set<String> cuentasInicializadas = new HashSet<>();
+    private Coleccionista jugadorActual;
+    private CasaSubastas subastaActiva;
+    private Timer timerSubasta;
+
+    // Vector donde cada elemento es una ventana/pestaña
+    private final JPanel[] vistas = new JPanel[6];
+    private final JButton[] botonesNav = new JButton[6];
+    private final CardLayout cardLayout = new CardLayout();
+    private final JPanel panelContenedor = new JPanel(cardLayout);
+    private JPanel barraNavegacion;
+
+    // Controles - Vista Acceso
+    private JTextField txtLoginUsuario;
+    private JPasswordField txtLoginContrasena;
+    private JLabel lblMensajeAcceso;
+
+    // Controles - Vista Inicio
+    private JLabel lblBienvenida;
+    private JLabel lblResumenOro;
+    private JLabel lblResumenColeccion;
+
+    // Controles - Vista Inventario
+    private DefaultTableModel modeloInventario;
+    private JTable tablaInventario;
+    private JLabel lblInvInfo;
+    private JTextField txtInvIdRemover;
+    private JTextArea txtInvDetalle;
+    private PanelImagen imgInvItem;
+    private JButton btnEntrenarMascota;
+    private JButton btnEquiparArmadura;
+
+    // Controles - Vista Catálogo
+    private DefaultTableModel modeloCatalogo;
+    private JTable tablaCatalogo;
+    private JTextField txtCatBuscar;
+    private JComboBox<String> cmbCatTipo;
+    private JTextField txtCatIdAgregar;
+    private JLabel lblCatContador;
+    private JTextArea txtCatDetalle;
+    private PanelImagen imgCatItem;
+
+    // Controles - Vista Subastas
+    private JComboBox<ItemCombo> cmbSubastaItem;
+    private JLabel lblSubastaBase;
+    private JLabel lblSubastaValor;
+    private JTextField txtSubastaPrecioInicial;
+    private JSpinner spnSubastaTiempo;
+    private JButton btnAbrirSubasta;
+    private JButton btnBotOfertar;
+    private JButton btnCerrarSubasta;
+    private PanelImagen imgSubasta;
+    private JLabel lblSubEstado;
+    private JLabel lblSubPujaActual;
+    private JLabel lblSubMejorPostor;
+    private JLabel lblSubTiempo;
+    private JLabel lblSubSaldos;
+    private JTextArea txtSubLog;
+
+    // Controles - Vista Bot y Economía
+    private DefaultTableModel modeloBot;
+    private JTable tablaBot;
+    private JLabel lblBotOro;
+    private JLabel lblBotCantidad;
+    private JLabel lblInflacionActual;
+    private JTextArea txtBotDetalle;
+    private PanelImagen imgBotItem;
+
+    public InterfazPrincipal(
+            GestorAutenticacion auth,
+            Inventario catalogoGlobal,
+            MotorEconomía motorEconomia,
+            BotComerciante bot
+    ) {
+        this.auth = auth;
+        this.catalogoGlobal = catalogoGlobal;
+        this.motorEconomia = motorEconomia;
+        this.bot = bot;
+
+        setTitle("WoW Collectibles Exchange");
+        setSize(980, 620);
+        setMinimumSize(new Dimension(860, 540));
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        barraNavegacion = crearBarraNavegacion();
+        add(barraNavegacion, BorderLayout.NORTH);
+
+        // Poblar el vector con cada ventana/pestaña
+        vistas[VISTA_ACCESO] = crearVistaAcceso();
+        vistas[VISTA_INICIO] = crearVistaInicio();
+        vistas[VISTA_INVENTARIO] = crearVistaInventario();
+        vistas[VISTA_CATALOGO] = crearVistaCatalogo();
+        vistas[VISTA_SUBASTAS] = crearVistaSubastas();
+        vistas[VISTA_BOT_ECONOMIA] = crearVistaBotEconomia();
+
+        for (int i = 0; i < vistas.length; i++) {
+            panelContenedor.add(vistas[i], String.valueOf(i));
+        }
+        add(panelContenedor, BorderLayout.CENTER);
+
+        timerSubasta = new Timer(1000, e -> tickSubasta());
+
+        mostrarVista(VISTA_ACCESO);
+    }
+
+    @Override
+    public void dispose() {
+        detenerTimerSubasta();
+        super.dispose();
+    }
+
+    public JPanel[] getVistas() {
+        return vistas;
+    }
+
+    public void mostrarVista(int indice) {
+        if (indice < 0 || indice >= vistas.length) {
+            return;
+        }
+        barraNavegacion.setVisible(indice != VISTA_ACCESO);
+
+        for (int i = 1; i < botonesNav.length; i++) {
+            if (botonesNav[i] != null) {
+                boolean esActual = (i == indice);
+                botonesNav[i].setEnabled(!esActual);
+                botonesNav[i].setFont(botonesNav[i].getFont().deriveFont(esActual ? Font.BOLD : Font.PLAIN));
+            }
+        }
+
+        if (jugadorActual != null) {
+            switch (indice) {
+                case VISTA_INICIO:
+                    refrescarInicio();
+                    break;
+                case VISTA_INVENTARIO:
+                    refrescarInventario(null);
+                    break;
+                case VISTA_CATALOGO:
+                    refrescarCatalogo();
+                    break;
+                case VISTA_SUBASTAS:
+                    refrescarVistaSubastas();
+                    break;
+                case VISTA_BOT_ECONOMIA:
+                    refrescarVistaBot();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        cardLayout.show(panelContenedor, String.valueOf(indice));
+        setTitle("WoW Collectibles Exchange - " + NOMBRES_VISTAS[indice]);
+    }
+
+    private JPanel crearBarraNavegacion() {
+        JPanel barra = new JPanel(new BorderLayout());
+        barra.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(190, 190, 190)));
+
+        JPanel izquierda = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 5));
+        for (int i = 1; i < vistas.length; i++) {
+            final int destino = i;
+            JButton btn = new JButton(NOMBRES_VISTAS[i]);
+            btn.addActionListener(e -> mostrarVista(destino));
+            botonesNav[i] = btn;
+            izquierda.add(btn);
+        }
+
+        JPanel derecha = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 5));
+        JButton btnSalirSesion = new JButton("Cerrar sesión");
+        btnSalirSesion.addActionListener(e -> cerrarSesion());
+        derecha.add(btnSalirSesion);
+
+        barra.add(izquierda, BorderLayout.CENTER);
+        barra.add(derecha, BorderLayout.EAST);
+        return barra;
+    }
+
+    // ==================== VISTA 0: ACCESO ====================
+    private JPanel crearVistaAcceso() {
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        JPanel tarjeta = new JPanel(new GridBagLayout());
+        tarjeta.setBorder(BorderFactory.createTitledBorder("Acceso de Coleccionista"));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(6, 10, 6, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        PanelImagen imgLogo = new PanelImagen(260, 80, "[ Espacio para logo ]");
+        imgLogo.mostrarImagen("imagenes/logo.png", "[ Espacio para logo ]");
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        tarjeta.add(imgLogo, gbc);
+
+        gbc.gridwidth = 1;
+        gbc.gridy = 1;
+        gbc.gridx = 0;
+        tarjeta.add(new JLabel("Usuario:"), gbc);
+
+        txtLoginUsuario = new JTextField(18);
+        gbc.gridx = 1;
+        tarjeta.add(txtLoginUsuario, gbc);
+
+        gbc.gridy = 2;
+        gbc.gridx = 0;
+        tarjeta.add(new JLabel("Contraseña:"), gbc);
+
+        txtLoginContrasena = new JPasswordField(18);
+        gbc.gridx = 1;
+        tarjeta.add(txtLoginContrasena, gbc);
+
+        JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
+        JButton btnIngresar = new JButton("Ingresar");
+        JButton btnRegistrar = new JButton("Registrarse");
+        JButton btnSalir = new JButton("Salir");
+        panelBotones.add(btnIngresar);
+        panelBotones.add(btnRegistrar);
+        panelBotones.add(btnSalir);
+
+        gbc.gridy = 3;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        tarjeta.add(panelBotones, gbc);
+
+        lblMensajeAcceso = new JLabel("Registra una cuenta nueva o inicia sesión.", SwingConstants.CENTER);
+        lblMensajeAcceso.setForeground(new Color(80, 80, 80));
+        gbc.gridy = 4;
+        tarjeta.add(lblMensajeAcceso, gbc);
+
+        btnIngresar.addActionListener(e -> ejecutarLogin());
+        btnRegistrar.addActionListener(e -> ejecutarRegistro());
+        btnSalir.addActionListener(e -> dispose());
+        txtLoginContrasena.addActionListener(e -> ejecutarLogin());
+
+        panel.add(tarjeta);
+        return panel;
+    }
+
+    private void ejecutarLogin() {
+        String usuario = txtLoginUsuario.getText().trim();
+        String contrasena = new String(txtLoginContrasena.getPassword());
+
+        Coleccionista sesion = auth.login(usuario, contrasena);
+        txtLoginContrasena.setText("");
+
+        if (sesion == null) {
+            lblMensajeAcceso.setText("Usuario o contraseña incorrectos.");
+            lblMensajeAcceso.setForeground(new Color(165, 35, 35));
+            return;
+        }
+
+        jugadorActual = sesion;
+        String clave = sesion.getUsuario().trim().toLowerCase(Locale.ROOT);
+        if (cuentasInicializadas.add(clave)) {
+            for (String id : IDS_INICIALES) {
+                Coleccionables item = catalogoGlobal.obtenerItem(id);
+                if (item != null && jugadorActual.getInventarioPersonal().obtenerItem(id) == null) {
+                    jugadorActual.getInventarioPersonal().agregarItem(item);
+                }
+            }
+        }
+        lblMensajeAcceso.setText("Sesión iniciada.");
+        lblMensajeAcceso.setForeground(new Color(40, 110, 40));
+        mostrarVista(VISTA_INICIO);
+    }
+
+    private void ejecutarRegistro() {
+        String usuario = txtLoginUsuario.getText().trim();
+        String contrasena = new String(txtLoginContrasena.getPassword());
+
+        boolean creado = auth.registrar(usuario, contrasena, ORO_INICIAL_REGISTRO);
+        txtLoginContrasena.setText("");
+
+        if (creado) {
+            lblMensajeAcceso.setText(String.format(Locale.US,
+                    "Cuenta creada con %.2f oro. Ahora pulsa Ingresar.", ORO_INICIAL_REGISTRO));
+            lblMensajeAcceso.setForeground(new Color(40, 110, 40));
+        } else {
+            lblMensajeAcceso.setText("No se pudo registrar (campos vacíos o usuario existente).");
+            lblMensajeAcceso.setForeground(new Color(165, 35, 35));
+        }
+    }
+
+    private void cerrarSesion() {
+        if (subastaActiva != null && subastaActiva.estaActiva()) {
+            int resp = JOptionPane.showConfirmDialog(
+                    this,
+                    "Hay una subasta activa. Si cierras sesión se cancelará la cuenta regresiva.\n¿Deseas continuar?",
+                    "Confirmar cierre de sesión",
+                    JOptionPane.YES_NO_OPTION
+            );
+            if (resp != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        detenerTimerSubasta();
+        subastaActiva = null;
+        jugadorActual = null;
+        txtLoginContrasena.setText("");
+        lblMensajeAcceso.setText("Sesión cerrada.");
+        lblMensajeAcceso.setForeground(new Color(80, 80, 80));
+        mostrarVista(VISTA_ACCESO);
+    }
+
+    // ==================== VISTA 1: MENÚ DE INICIO ====================
+    private JPanel crearVistaInicio() {
+        JPanel panel = new JPanel(new BorderLayout(12, 12));
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 14, 14, 14));
+
+        JPanel cabecera = new JPanel(new BorderLayout(12, 8));
+        cabecera.setBorder(BorderFactory.createTitledBorder("Resumen de Cuenta"));
+
+        JPanel datosCuenta = new JPanel();
+        datosCuenta.setLayout(new BoxLayout(datosCuenta, BoxLayout.Y_AXIS));
+        lblBienvenida = new JLabel("Bienvenido");
+        lblBienvenida.setFont(new Font("SansSerif", Font.BOLD, 18));
+        lblResumenOro = new JLabel("Oro disponible: 0.00 oro");
+        lblResumenColeccion = new JLabel("Colección: 0 ítems | Valor estimado: 0.00 oro");
+        datosCuenta.add(lblBienvenida);
+        datosCuenta.add(Box.createVerticalStrut(6));
+        datosCuenta.add(lblResumenOro);
+        datosCuenta.add(Box.createVerticalStrut(3));
+        datosCuenta.add(lblResumenColeccion);
+
+        PanelImagen imgBanner = new PanelImagen(280, 85, "[ Espacio para banner ]");
+        imgBanner.mostrarImagen("imagenes/banner.png", "[ Espacio para banner ]");
+
+        cabecera.add(datosCuenta, BorderLayout.CENTER);
+        cabecera.add(imgBanner, BorderLayout.EAST);
+
+        JPanel cuadricula = new JPanel(new GridLayout(2, 2, 12, 12));
+        cuadricula.setBorder(BorderFactory.createTitledBorder("Módulos del Sistema"));
+
+        JButton btnIrInv = crearBotonMenu("Mi Inventario", "Ver, remover, entrenar mascotas y equipar armaduras");
+        btnIrInv.addActionListener(e -> mostrarVista(VISTA_INVENTARIO));
+
+        JButton btnIrCat = crearBotonMenu("Catálogo Global", "Explorar los ítems cargados y agregar por ID");
+        btnIrCat.addActionListener(e -> mostrarVista(VISTA_CATALOGO));
+
+        JButton btnIrSub = crearBotonMenu("Casa de Subastas", "Abrir subastas, temporizador y pujas del Bot");
+        btnIrSub.addActionListener(e -> mostrarVista(VISTA_SUBASTAS));
+
+        JButton btnIrBot = crearBotonMenu("Bot y Economía", "Revisar al BotComerciante e inflación del mercado");
+        btnIrBot.addActionListener(e -> mostrarVista(VISTA_BOT_ECONOMIA));
+
+        cuadricula.add(btnIrInv);
+        cuadricula.add(btnIrCat);
+        cuadricula.add(btnIrSub);
+        cuadricula.add(btnIrBot);
+
+        JPanel pie = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        JButton btnCerrar = new JButton("Cerrar sesión");
+        btnCerrar.addActionListener(e -> cerrarSesion());
+        JButton btnSalir = new JButton("Salir");
+        btnSalir.addActionListener(e -> dispose());
+        pie.add(btnCerrar);
+        pie.add(btnSalir);
+
+        panel.add(cabecera, BorderLayout.NORTH);
+        panel.add(cuadricula, BorderLayout.CENTER);
+        panel.add(pie, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    private JButton crearBotonMenu(String titulo, String subtitulo) {
+        JButton btn = new JButton("<html><center><b>" + titulo + "</b><br><font size='3'>"
+                + subtitulo + "</font></center></html>");
+        btn.setFocusPainted(false);
+        return btn;
+    }
+
+    private void refrescarInicio() {
+        lblBienvenida.setText("Bienvenido, " + jugadorActual.getUsuario());
+        lblResumenOro.setText(String.format(Locale.US,
+                "Oro disponible: %.2f oro", jugadorActual.getOroDisponible()));
+        lblResumenColeccion.setText(String.format(Locale.US,
+                "Colección: %d ítems | Valor estimado: %.2f oro | Catálogo global: %d ítems",
+                jugadorActual.getInventarioPersonal().getCantidadItems(),
+                jugadorActual.calcularValorTotalColeccion(),
+                catalogoGlobal.getCantidadItems()));
+    }
+
+    // ==================== VISTA 2: INVENTARIO ====================
+    private JPanel crearVistaInventario() {
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JPanel superior = new JPanel(new BorderLayout(8, 4));
+        lblInvInfo = new JLabel("Inventario: 0 ítems");
+        JPanel barraRemover = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        barraRemover.add(new JLabel("Remover ID:"));
+        txtInvIdRemover = new JTextField(10);
+        JButton btnRemoverId = new JButton("Remover por ID");
+        btnRemoverId.addActionListener(e -> removerItemInventario(txtInvIdRemover.getText().trim()));
+        barraRemover.add(txtInvIdRemover);
+        barraRemover.add(btnRemoverId);
+        superior.add(lblInvInfo, BorderLayout.WEST);
+        superior.add(barraRemover, BorderLayout.EAST);
+
+        modeloInventario = crearModeloTabla();
+        tablaInventario = new JTable(modeloInventario);
+        tablaInventario.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tablaInventario.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizarDetalleInventario();
+            }
+        });
+
+        JPanel panelDetalle = crearPanelLateralDetalle(
+                imgInvItem = new PanelImagen(190, 155, "[ Sin selección ]"),
+                txtInvDetalle = crearAreaDetalle()
+        );
+
+        JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        JButton btnRemoverSel = new JButton("Remover seleccionado");
+        btnEntrenarMascota = new JButton("Entrenar mascota (+100 XP)");
+        btnEquiparArmadura = new JButton("Equipar visualmente");
+        JButton btnSubastarSel = new JButton("Subastar seleccionado");
+        JButton btnRefrescar = new JButton("Actualizar");
+
+        btnEntrenarMascota.setEnabled(false);
+        btnEquiparArmadura.setEnabled(false);
+
+        btnRemoverSel.addActionListener(e -> {
+            String id = obtenerIdSeleccionado(tablaInventario);
+            if (id == null) {
+                JOptionPane.showMessageDialog(this, "Selecciona un ítem de la tabla.");
+                return;
+            }
+            removerItemInventario(id);
+        });
+        btnEntrenarMascota.addActionListener(e -> entrenarMascotaSeleccionada());
+        btnEquiparArmadura.addActionListener(e -> equiparArmaduraSeleccionada());
+        btnSubastarSel.addActionListener(e -> enviarSeleccionASubasta());
+        btnRefrescar.addActionListener(e -> refrescarInventario(obtenerIdSeleccionado(tablaInventario)));
+
+        acciones.add(btnRemoverSel);
+        acciones.add(btnEntrenarMascota);
+        acciones.add(btnEquiparArmadura);
+        acciones.add(btnSubastarSel);
+        acciones.add(btnRefrescar);
+
+        panel.add(superior, BorderLayout.NORTH);
+        panel.add(new JScrollPane(tablaInventario), BorderLayout.CENTER);
+        panel.add(panelDetalle, BorderLayout.EAST);
+        panel.add(acciones, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    private void refrescarInventario(String idMantenerSeleccion) {
+        cargarFilasInventario(modeloInventario, jugadorActual.getInventarioPersonal(), "", "Todos");
+        lblInvInfo.setText(String.format(Locale.US,
+                "Ítems: %d | Valor colección: %.2f oro | Oro disponible: %.2f oro",
+                jugadorActual.getInventarioPersonal().getCantidadItems(),
+                jugadorActual.calcularValorTotalColeccion(),
+                jugadorActual.getOroDisponible()));
+
+        if (idMantenerSeleccion != null) {
+            seleccionarFilaPorId(tablaInventario, idMantenerSeleccion);
+        }
+        actualizarDetalleInventario();
+    }
+
+    private void actualizarDetalleInventario() {
+        String id = obtenerIdSeleccionado(tablaInventario);
+        if (id == null) {
+            imgInvItem.mostrarPlaceholder("[ Sin selección ]");
+            txtInvDetalle.setText("Selecciona un ítem para ver sus datos.");
+            btnEntrenarMascota.setEnabled(false);
+            btnEquiparArmadura.setEnabled(false);
+            return;
+        }
+        Coleccionables item = jugadorActual.getInventarioPersonal().obtenerItem(id);
+        if (item == null) {
+            imgInvItem.mostrarPlaceholder("[ Sin selección ]");
+            txtInvDetalle.setText("");
+            btnEntrenarMascota.setEnabled(false);
+            btnEquiparArmadura.setEnabled(false);
+            return;
+        }
+        imgInvItem.mostrarImagenPorId(item.getIdObjeto());
+        txtInvDetalle.setText(formatearDetalle(item));
+
+        if (item instanceof Mascotas) {
+            Mascotas m = (Mascotas) item;
+            btnEntrenarMascota.setEnabled(m.getNivelActual() < 25);
+        } else {
+            btnEntrenarMascota.setEnabled(false);
+        }
+
+        if (item instanceof ArmaduraArmas) {
+            ArmaduraArmas a = (ArmaduraArmas) item;
+            btnEquiparArmadura.setEnabled(!a.isEquipada());
+        } else {
+            btnEquiparArmadura.setEnabled(false);
+        }
+    }
+
+    private void removerItemInventario(String id) {
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingresa o selecciona un ID válido.");
+            return;
+        }
+        Coleccionables removido = jugadorActual.getInventarioPersonal().removerItem(id);
+        if (removido != null) {
+            txtInvIdRemover.setText("");
+            refrescarInventario(null);
+            JOptionPane.showMessageDialog(this, "Removido: " + removido.getNombre());
+        } else {
+            JOptionPane.showMessageDialog(this, "No tienes ese ID en tu inventario.");
+        }
+    }
+
+    private void entrenarMascotaSeleccionada() {
+        String id = obtenerIdSeleccionado(tablaInventario);
+        if (id == null) {
+            return;
+        }
+        Coleccionables item = jugadorActual.getInventarioPersonal().obtenerItem(id);
+        if (item instanceof Mascotas) {
+            Mascotas m = (Mascotas) item;
+            if (m.getNivelActual() >= 25) {
+                JOptionPane.showMessageDialog(this, "Esta mascota ya está en nivel máximo (25).");
+                return;
+            }
+            m.entrenar(100);
+            refrescarInventario(id);
+        }
+    }
+
+    private void equiparArmaduraSeleccionada() {
+        String id = obtenerIdSeleccionado(tablaInventario);
+        if (id == null) {
+            return;
+        }
+        Coleccionables item = jugadorActual.getInventarioPersonal().obtenerItem(id);
+        if (item instanceof ArmaduraArmas) {
+            ArmaduraArmas a = (ArmaduraArmas) item;
+            a.equiparVisualmente();
+            refrescarInventario(id);
+        }
+    }
+
+    private void enviarSeleccionASubasta() {
+        String id = obtenerIdSeleccionado(tablaInventario);
+        if (id == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona un ítem para subastar.");
+            return;
+        }
+        if (subastaActiva != null && subastaActiva.estaActiva()) {
+            JOptionPane.showMessageDialog(this, "Ya hay una subasta activa. Ciérrala antes de iniciar otra.");
+            return;
+        }
+        mostrarVista(VISTA_SUBASTAS);
+        for (int i = 0; i < cmbSubastaItem.getItemCount(); i++) {
+            ItemCombo ic = cmbSubastaItem.getItemAt(i);
+            if (ic.item.getIdObjeto().equalsIgnoreCase(id)) {
+                cmbSubastaItem.setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+
+    // ==================== VISTA 3: CATÁLOGO GLOBAL ====================
+    private JPanel crearVistaCatalogo() {
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JPanel superior = new JPanel(new BorderLayout(8, 4));
+        JPanel filtros = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        filtros.add(new JLabel("Buscar:"));
+        txtCatBuscar = new JTextField(14);
+        cmbCatTipo = new JComboBox<>(new String[]{"Todos", "Mascota", "Montura", "Equipo"});
+        JButton btnFiltrar = new JButton("Filtrar");
+        lblCatContador = new JLabel("0 ítems");
+
+        btnFiltrar.addActionListener(e -> refrescarCatalogo());
+        txtCatBuscar.addActionListener(e -> refrescarCatalogo());
+        cmbCatTipo.addActionListener(e -> refrescarCatalogo());
+
+        filtros.add(txtCatBuscar);
+        filtros.add(cmbCatTipo);
+        filtros.add(btnFiltrar);
+        filtros.add(lblCatContador);
+
+        JPanel agregarId = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        agregarId.add(new JLabel("Agregar ID:"));
+        txtCatIdAgregar = new JTextField(9);
+        JButton btnAgregarId = new JButton("Agregar");
+        btnAgregarId.addActionListener(e -> agregarDesdeCatalogo(txtCatIdAgregar.getText().trim()));
+        agregarId.add(txtCatIdAgregar);
+        agregarId.add(btnAgregarId);
+
+        superior.add(filtros, BorderLayout.WEST);
+        superior.add(agregarId, BorderLayout.EAST);
+
+        modeloCatalogo = crearModeloTabla();
+        tablaCatalogo = new JTable(modeloCatalogo);
+        tablaCatalogo.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tablaCatalogo.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizarDetalleCatalogo();
+            }
+        });
+
+        JPanel panelDetalle = crearPanelLateralDetalle(
+                imgCatItem = new PanelImagen(190, 155, "[ Sin selección ]"),
+                txtCatDetalle = crearAreaDetalle()
+        );
+
+        JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        JButton btnAgregarSel = new JButton("Agregar seleccionado a mi inventario");
+        JButton btnRefrescar = new JButton("Actualizar catálogo");
+
+        btnAgregarSel.addActionListener(e -> {
+            String id = obtenerIdSeleccionado(tablaCatalogo);
+            if (id == null) {
+                JOptionPane.showMessageDialog(this, "Selecciona un ítem del catálogo.");
+                return;
+            }
+            agregarDesdeCatalogo(id);
+        });
+        btnRefrescar.addActionListener(e -> refrescarCatalogo());
+
+        acciones.add(btnAgregarSel);
+        acciones.add(btnRefrescar);
+
+        panel.add(superior, BorderLayout.NORTH);
+        panel.add(new JScrollPane(tablaCatalogo), BorderLayout.CENTER);
+        panel.add(panelDetalle, BorderLayout.EAST);
+        panel.add(acciones, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    private void refrescarCatalogo() {
+        String texto = txtCatBuscar.getText().trim();
+        String tipo = (String) cmbCatTipo.getSelectedItem();
+        cargarFilasInventario(modeloCatalogo, catalogoGlobal, texto, tipo == null ? "Todos" : tipo);
+        lblCatContador.setText(modeloCatalogo.getRowCount() + " de " + catalogoGlobal.getCantidadItems() + " ítems");
+        actualizarDetalleCatalogo();
+    }
+
+    private void actualizarDetalleCatalogo() {
+        String id = obtenerIdSeleccionado(tablaCatalogo);
+        if (id == null) {
+            imgCatItem.mostrarPlaceholder("[ Sin selección ]");
+            txtCatDetalle.setText("Selecciona un ítem del catálogo.");
+            return;
+        }
+        Coleccionables item = catalogoGlobal.obtenerItem(id);
+        if (item == null) {
+            return;
+        }
+        imgCatItem.mostrarImagenPorId(item.getIdObjeto());
+        txtCatDetalle.setText(formatearDetalle(item));
+    }
+
+    private void agregarDesdeCatalogo(String id) {
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingresa un ID (ej. ARM-002, PET-1646).");
+            return;
+        }
+        Coleccionables encontrado = catalogoGlobal.obtenerItem(id);
+        if (encontrado == null) {
+            JOptionPane.showMessageDialog(this, "No existe ese ID en el catálogo.");
+        } else if (jugadorActual.getInventarioPersonal().obtenerItem(id) != null) {
+            JOptionPane.showMessageDialog(this, "Ese ítem ya está en tu inventario.");
+        } else {
+            jugadorActual.getInventarioPersonal().agregarItem(encontrado);
+            txtCatIdAgregar.setText("");
+            JOptionPane.showMessageDialog(this, "Agregado a tu inventario: " + encontrado.getNombre());
+        }
+    }
+
+    // ==================== VISTA 4: CASA DE SUBASTAS ====================
+    private JPanel crearVistaSubastas() {
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JPanel config = new JPanel(new GridBagLayout());
+        config.setBorder(BorderFactory.createTitledBorder("Configurar Subasta"));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(4, 6, 4, 6);
+        gbc.anchor = GridBagConstraints.WEST;
+
+        cmbSubastaItem = new JComboBox<>();
+        cmbSubastaItem.setPreferredSize(new Dimension(280, 26));
+        cmbSubastaItem.addActionListener(e -> actualizarPreviaSubasta());
+
+        lblSubastaBase = new JLabel("Precio base: -");
+        lblSubastaValor = new JLabel("Valor estimado: -");
+        txtSubastaPrecioInicial = new JTextField(10);
+        spnSubastaTiempo = new JSpinner(new SpinnerNumberModel(60, 5, 600, 5));
+
+        btnAbrirSubasta = new JButton("Abrir subasta");
+        btnBotOfertar = new JButton("Oferta de BotComerciante");
+        btnCerrarSubasta = new JButton("Cerrar subasta");
+        btnBotOfertar.setEnabled(false);
+        btnCerrarSubasta.setEnabled(false);
+
+        btnAbrirSubasta.addActionListener(e -> abrirSubasta());
+        btnBotOfertar.addActionListener(e -> ejecutarOfertaBot());
+        btnCerrarSubasta.addActionListener(e -> cerrarSubastaManual());
+
+        gbc.gridx = 0; gbc.gridy = 0;
+        config.add(new JLabel("Ítem:"), gbc);
+        gbc.gridx = 1; gbc.gridwidth = 3;
+        config.add(cmbSubastaItem, gbc);
+
+        gbc.gridwidth = 2; gbc.gridy = 1; gbc.gridx = 0;
+        config.add(lblSubastaBase, gbc);
+        gbc.gridx = 2;
+        config.add(lblSubastaValor, gbc);
+
+        gbc.gridwidth = 1; gbc.gridy = 2; gbc.gridx = 0;
+        config.add(new JLabel("Precio inicial:"), gbc);
+        gbc.gridx = 1;
+        config.add(txtSubastaPrecioInicial, gbc);
+        gbc.gridx = 2;
+        config.add(new JLabel("Tiempo (seg):"), gbc);
+        gbc.gridx = 3;
+        config.add(spnSubastaTiempo, gbc);
+
+        JPanel botonesSub = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        botonesSub.add(btnAbrirSubasta);
+        botonesSub.add(btnBotOfertar);
+        botonesSub.add(btnCerrarSubasta);
+        gbc.gridy = 3; gbc.gridx = 0; gbc.gridwidth = 4;
+        config.add(botonesSub, gbc);
+
+        JPanel centro = new JPanel(new BorderLayout(10, 8));
+        JPanel panelImg = new JPanel(new BorderLayout());
+        panelImg.setBorder(BorderFactory.createTitledBorder("Vista previa"));
+        imgSubasta = new PanelImagen(200, 180, "[ Sin ítem ]");
+        panelImg.add(imgSubasta, BorderLayout.NORTH);
+
+        JPanel panelEstado = new JPanel(new BorderLayout(6, 6));
+        panelEstado.setBorder(BorderFactory.createTitledBorder("Estado de la Subasta"));
+
+        JPanel etiquetasEstado = new JPanel(new GridLayout(5, 1, 2, 4));
+        lblSubEstado = new JLabel("Estado: Sin subasta activa");
+        lblSubPujaActual = new JLabel("Puja actual: 0.00 oro");
+        lblSubMejorPostor = new JLabel("Mejor postor: Ninguno");
+        lblSubTiempo = new JLabel("Tiempo restante: 0 s");
+        lblSubSaldos = new JLabel("Saldos -> Jugador: 0.00 | Bot: 0.00");
+        etiquetasEstado.add(lblSubEstado);
+        etiquetasEstado.add(lblSubPujaActual);
+        etiquetasEstado.add(lblSubMejorPostor);
+        etiquetasEstado.add(lblSubTiempo);
+        etiquetasEstado.add(lblSubSaldos);
+
+        txtSubLog = new JTextArea();
+        txtSubLog.setEditable(false);
+        txtSubLog.setLineWrap(true);
+        txtSubLog.setWrapStyleWord(true);
+        txtSubLog.setFont(new Font("Monospaced", Font.PLAIN, 12));
+
+        panelEstado.add(etiquetasEstado, BorderLayout.NORTH);
+        panelEstado.add(new JScrollPane(txtSubLog), BorderLayout.CENTER);
+
+        centro.add(panelImg, BorderLayout.WEST);
+        centro.add(panelEstado, BorderLayout.CENTER);
+
+        panel.add(config, BorderLayout.NORTH);
+        panel.add(centro, BorderLayout.CENTER);
+        return panel;
+    }
+
+    private void refrescarVistaSubastas() {
+        actualizarEtiquetaSaldos();
+        if (subastaActiva != null && subastaActiva.estaActiva()) {
+            return;
+        }
+        recargarComboSubasta();
+    }
+
+    private void recargarComboSubasta() {
+        cmbSubastaItem.removeAllItems();
+        if (jugadorActual != null) {
+            for (Coleccionables item : jugadorActual.getInventarioPersonal().getListaObjetos()) {
+                cmbSubastaItem.addItem(new ItemCombo(item));
+            }
+        }
+        boolean hayItems = cmbSubastaItem.getItemCount() > 0;
+        btnAbrirSubasta.setEnabled(hayItems);
+        actualizarPreviaSubasta();
+    }
+
+    private void actualizarPreviaSubasta() {
+        ItemCombo sel = (ItemCombo) cmbSubastaItem.getSelectedItem();
+        if (sel == null) {
+            lblSubastaBase.setText("Precio base: -");
+            lblSubastaValor.setText("Valor estimado: -");
+            imgSubasta.mostrarPlaceholder("[ Sin ítem ]");
+            return;
+        }
+        lblSubastaBase.setText(String.format(Locale.US, "Precio base: %.2f oro", sel.item.getPrecioBase()));
+        lblSubastaValor.setText(String.format(Locale.US, "Valor estimado: %.2f oro", sel.item.calcularValorMercado()));
+        imgSubasta.mostrarImagenPorId(sel.item.getIdObjeto());
+    }
+
+    private void abrirSubasta() {
+        ItemCombo sel = (ItemCombo) cmbSubastaItem.getSelectedItem();
+        if (sel == null) {
+            JOptionPane.showMessageDialog(this, "No tienes ítems disponibles para subastar.");
+            return;
+        }
+        String raw = txtSubastaPrecioInicial.getText().trim().replace(',', '.');
+        double precioInicial;
+        try {
+            precioInicial = Double.parseDouble(raw);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Ingresa un precio inicial numérico válido.");
+            return;
+        }
+        if (!Double.isFinite(precioInicial) || precioInicial <= 0) {
+            JOptionPane.showMessageDialog(this, "El precio inicial debe ser mayor que 0.");
+            return;
+        }
+
+        int segundos = (Integer) spnSubastaTiempo.getValue();
+        subastaActiva = new CasaSubastas(sel.item, jugadorActual, precioInicial, segundos);
+
+        cmbSubastaItem.setEnabled(false);
+        txtSubastaPrecioInicial.setEnabled(false);
+        spnSubastaTiempo.setEnabled(false);
+        btnAbrirSubasta.setEnabled(false);
+        btnBotOfertar.setEnabled(true);
+        btnCerrarSubasta.setEnabled(true);
+
+        lblSubEstado.setText("Estado: Subasta activa (" + sel.item.getNombre() + ")");
+        lblSubPujaActual.setText("Puja actual: 0.00 oro");
+        lblSubMejorPostor.setText("Mejor postor: Ninguno");
+        lblSubTiempo.setText("Tiempo restante: " + segundos + " s");
+        actualizarEtiquetaSaldos();
+
+        agregarLogSubasta(String.format(Locale.US,
+                "Subasta abierta: [%s] %s | Precio inicial: %.2f oro | Duración: %d s.",
+                sel.item.getIdObjeto(), sel.item.getNombre(), precioInicial, segundos));
+        timerSubasta.start();
+    }
+
+    private void ejecutarOfertaBot() {
+        if (subastaActiva == null || !subastaActiva.estaActiva()) {
+            return;
+        }
+        Coleccionables item = subastaActiva.getItemSubastado();
+        double ofertaMaximaBot = Math.max(subastaActiva.getPrecioInicial(), item.calcularValorMercado()) * 1.15;
+        boolean aceptada = bot.ofertarPorItem(subastaActiva, ofertaMaximaBot);
+
+        if (aceptada) {
+            lblSubPujaActual.setText(String.format(Locale.US, "Puja actual: %.2f oro", subastaActiva.getPujaActual()));
+            lblSubMejorPostor.setText("Mejor postor: BotComerciante");
+            agregarLogSubasta(String.format(Locale.US,
+                    "BotComerciante ofertó %.2f oro y lidera la subasta.", subastaActiva.getPujaActual()));
+        } else {
+            agregarLogSubasta("BotComerciante no realizó oferta (sin fondos suficientes o puja no válida).");
+        }
+    }
+
+    private void tickSubasta() {
+        if (subastaActiva == null || !subastaActiva.estaActiva()) {
+            detenerTimerSubasta();
+            return;
+        }
+        try {
+            subastaActiva.reducirTiempo(1);
+            lblSubTiempo.setText("Tiempo restante: " + subastaActiva.getTiempoRestante() + " s");
+            if (!subastaActiva.estaActiva()) {
+                detenerTimerSubasta();
+                finalizarVisualSubasta();
+            }
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            detenerTimerSubasta();
+            manejarErrorCierreSubasta(ex);
+        }
+    }
+
+    private void cerrarSubastaManual() {
+        if (subastaActiva == null) {
+            return;
+        }
+        detenerTimerSubasta();
+        try {
+            subastaActiva.cerrarSubasta();
+            finalizarVisualSubasta();
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            manejarErrorCierreSubasta(ex);
+        }
+    }
+
+    private void finalizarVisualSubasta() {
+        if (subastaActiva.getMejorPostor() != null) {
+            lblSubEstado.setText("Estado: Cerrada con venta");
+            agregarLogSubasta(String.format(Locale.US,
+                    "VENTA: %s vendido por %.2f oro.",
+                    subastaActiva.getItemSubastado().getNombre(), subastaActiva.getPujaActual()));
+        } else {
+            lblSubEstado.setText("Estado: Cerrada sin ofertas");
+            agregarLogSubasta("Subasta cerrada sin ofertas. El ítem sigue en tu inventario.");
+        }
+        liberarControlesSubasta();
+        actualizarEtiquetaSaldos();
+        recargarComboSubasta();
+    }
+
+    private void manejarErrorCierreSubasta(RuntimeException ex) {
+        lblSubEstado.setText("Estado: Error al cerrar");
+        agregarLogSubasta("Error al procesar el intercambio: " + ex.getMessage());
+        JOptionPane.showMessageDialog(this, "Error al procesar el intercambio:\n" + ex.getMessage());
+        liberarControlesSubasta();
+        actualizarEtiquetaSaldos();
+        recargarComboSubasta();
+    }
+
+    private void liberarControlesSubasta() {
+        cmbSubastaItem.setEnabled(true);
+        txtSubastaPrecioInicial.setEnabled(true);
+        spnSubastaTiempo.setEnabled(true);
+        btnBotOfertar.setEnabled(false);
+        btnCerrarSubasta.setEnabled(false);
+        btnAbrirSubasta.setEnabled(cmbSubastaItem.getItemCount() > 0);
+    }
+
+    private void actualizarEtiquetaSaldos() {
+        double oroJugador = (jugadorActual == null) ? 0.0 : jugadorActual.getOroDisponible();
+        lblSubSaldos.setText(String.format(Locale.US,
+                "Saldos -> %s: %.2f oro | BotComerciante: %.2f oro",
+                jugadorActual == null ? "-" : jugadorActual.getUsuario(),
+                oroJugador,
+                bot.getOroDisponible()));
+    }
+
+    private void agregarLogSubasta(String linea) {
+        txtSubLog.append(linea + "\n");
+        txtSubLog.setCaretPosition(txtSubLog.getDocument().getLength());
+    }
+
+    private void detenerTimerSubasta() {
+        if (timerSubasta != null && timerSubasta.isRunning()) {
+            timerSubasta.stop();
+        }
+    }
+
+    // ==================== VISTA 5: BOT Y ECONOMÍA ====================
+    private JPanel crearVistaBotEconomia() {
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JPanel superior = new JPanel(new GridLayout(2, 2, 10, 6));
+        superior.setBorder(BorderFactory.createTitledBorder("Estado del Bot y del Mercado"));
+        lblBotOro = new JLabel("Oro del Bot: 0.00 oro");
+        lblBotCantidad = new JLabel("Ítems adquiridos por el Bot: 0");
+        lblInflacionActual = new JLabel("Inflación calculada: 0.00%");
+        JButton btnActualizarPrecios = new JButton("Aplicar inflación (bot.generarOferta())");
+        btnActualizarPrecios.addActionListener(e -> aplicarInflacionMercado());
+
+        superior.add(lblBotOro);
+        superior.add(lblBotCantidad);
+        superior.add(lblInflacionActual);
+        superior.add(btnActualizarPrecios);
+
+        modeloBot = crearModeloTabla();
+        tablaBot = new JTable(modeloBot);
+        tablaBot.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tablaBot.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizarDetalleBot();
+            }
+        });
+
+        JPanel panelDetalle = crearPanelLateralDetalle(
+                imgBotItem = new PanelImagen(190, 155, "[ Sin selección ]"),
+                txtBotDetalle = crearAreaDetalle()
+        );
+
+        JPanel inferior = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        JButton btnRefrescar = new JButton("Actualizar");
+        btnRefrescar.addActionListener(e -> refrescarVistaBot());
+        inferior.add(btnRefrescar);
+
+        panel.add(superior, BorderLayout.NORTH);
+        panel.add(new JScrollPane(tablaBot), BorderLayout.CENTER);
+        panel.add(panelDetalle, BorderLayout.EAST);
+        panel.add(inferior, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    private void refrescarVistaBot() {
+        cargarFilasInventario(modeloBot, bot.getInventarioPersonal(), "", "Todos");
+        lblBotOro.setText(String.format(Locale.US, "Oro del Bot: %.2f oro", bot.getOroDisponible()));
+        lblBotCantidad.setText("Ítems adquiridos por el Bot: " + bot.getInventarioPersonal().getCantidadItems());
+        lblInflacionActual.setText(String.format(Locale.US,
+                "Inflación calculada: %.2f%%", motorEconomia.calcularInflacion() * 100.0));
+        actualizarDetalleBot();
+    }
+
+    private void actualizarDetalleBot() {
+        String id = obtenerIdSeleccionado(tablaBot);
+        if (id == null) {
+            imgBotItem.mostrarPlaceholder("[ Sin selección ]");
+            txtBotDetalle.setText("Ítems comprados por el BotComerciante.");
+            return;
+        }
+        Coleccionables item = bot.getInventarioPersonal().obtenerItem(id);
+        if (item == null) {
+            return;
+        }
+        imgBotItem.mostrarImagenPorId(item.getIdObjeto());
+        txtBotDetalle.setText(formatearDetalle(item));
+    }
+
+    private void aplicarInflacionMercado() {
+        double tasa = motorEconomia.calcularInflacion() * 100.0;
+        int resp = JOptionPane.showConfirmDialog(
+                this,
+                String.format(Locale.US,
+                        "Esto multiplicará todos los precios base del catálogo según la tasa actual (%.2f%%).\n¿Deseas continuar?",
+                        tasa),
+                "Actualizar precios",
+                JOptionPane.YES_NO_OPTION
+        );
+        if (resp != JOptionPane.YES_OPTION) {
+            return;
+        }
+        bot.generarOferta();
+        refrescarVistaBot();
+        JOptionPane.showMessageDialog(this, "Precios base actualizados mediante MotorEconomía.");
+    }
+
+    // ==================== UTILIDADES COMPARTIDAS ====================
+    private DefaultTableModel crearModeloTabla() {
+        String[] columnas = {"ID", "Nombre", "Tipo", "Rareza", "Precio Base", "Valor Mercado", "Detalle"};
+        return new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+    }
+
+    private JPanel crearPanelLateralDetalle(PanelImagen panelImg, JTextArea areaTexto) {
+        JPanel lateral = new JPanel(new BorderLayout(4, 6));
+        lateral.setBorder(BorderFactory.createTitledBorder("Detalle / Imagen"));
+        lateral.setPreferredSize(new Dimension(210, 0));
+        lateral.add(panelImg, BorderLayout.NORTH);
+        lateral.add(new JScrollPane(areaTexto), BorderLayout.CENTER);
+        return lateral;
+    }
+
+    private JTextArea crearAreaDetalle() {
+        JTextArea area = new JTextArea();
+        area.setEditable(false);
+        area.setLineWrap(true);
+        area.setWrapStyleWord(true);
+        area.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        return area;
+    }
+
+    private void cargarFilasInventario(
+            DefaultTableModel modelo, Inventario inv, String filtroTexto, String filtroTipo
+    ) {
+        modelo.setRowCount(0);
+        String q = (filtroTexto == null) ? "" : filtroTexto.toLowerCase(Locale.ROOT);
+        ArrayList<Coleccionables> lista = inv.getListaObjetos();
+
+        for (Coleccionables item : lista) {
+            String tipo;
+            String detalle;
+            if (item instanceof Mascotas) {
+                Mascotas m = (Mascotas) item;
+                tipo = "Mascota";
+                detalle = "Nv. " + m.getNivelActual() + " | " + m.getFamiliaAtaque();
+            } else if (item instanceof Monturas) {
+                Monturas mt = (Monturas) item;
+                tipo = "Montura";
+                detalle = "Vel. " + mt.getVelocidad() + (mt.isTCG() ? " | TCG" : "");
+            } else if (item instanceof ArmaduraArmas) {
+                ArmaduraArmas a = (ArmaduraArmas) item;
+                tipo = "Equipo";
+                detalle = a.getTipoArmadura() + (a.isEquipada() ? " (Equipada)" : "");
+            } else {
+                tipo = "Otro";
+                detalle = "";
+            }
+
+            if (!"Todos".equals(filtroTipo) && !filtroTipo.equals(tipo)) {
+                continue;
+            }
+            if (!q.isEmpty()) {
+                boolean coincide = item.getIdObjeto().toLowerCase(Locale.ROOT).contains(q)
+                        || item.getNombre().toLowerCase(Locale.ROOT).contains(q);
+                if (!coincide) {
+                    continue;
+                }
+            }
+
+            modelo.addRow(new Object[]{
+                    item.getIdObjeto(),
+                    item.getNombre(),
+                    tipo,
+                    item.getRareza(),
+                    String.format(Locale.US, "%.2f", item.getPrecioBase()),
+                    String.format(Locale.US, "%.2f", item.calcularValorMercado()),
+                    detalle
+            });
+        }
+    }
+
+    private String obtenerIdSeleccionado(JTable tabla) {
+        int fila = tabla.getSelectedRow();
+        if (fila < 0) {
+            return null;
+        }
+        return String.valueOf(tabla.getValueAt(fila, 0));
+    }
+
+    private void seleccionarFilaPorId(JTable tabla, String id) {
+        for (int i = 0; i < tabla.getRowCount(); i++) {
+            if (id.equalsIgnoreCase(String.valueOf(tabla.getValueAt(i, 0)))) {
+                tabla.setRowSelectionInterval(i, i);
+                return;
+            }
+        }
+    }
+
+    private String formatearDetalle(Coleccionables item) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("ID: ").append(item.getIdObjeto()).append("\n");
+        sb.append("Nombre: ").append(item.getNombre()).append("\n");
+        sb.append("Rareza: ").append(item.getRareza()).append("\n");
+        sb.append(String.format(Locale.US, "Precio base: %.2f oro\n", item.getPrecioBase()));
+        sb.append(String.format(Locale.US, "Valor mercado: %.2f oro\n", item.calcularValorMercado()));
+        sb.append(String.format(Locale.US, "Tasa drop: %.2f%%\n", item.getTasaDrop()));
+        sb.append("Descatalogado: ").append(item.isDescatalogado() ? "Sí" : "No").append("\n");
+
+        if (item instanceof Mascotas) {
+            Mascotas m = (Mascotas) item;
+            sb.append("Nivel actual: ").append(m.getNivelActual()).append("\n");
+            sb.append("Familia: ").append(m.getFamiliaAtaque()).append("\n");
+        } else if (item instanceof Monturas) {
+            Monturas mt = (Monturas) item;
+            sb.append("Velocidad: ").append(mt.getVelocidad()).append("\n");
+            sb.append("Es TCG: ").append(mt.isTCG() ? "Sí" : "No").append("\n");
+        } else if (item instanceof ArmaduraArmas) {
+            ArmaduraArmas a = (ArmaduraArmas) item;
+            sb.append("Tipo: ").append(a.getTipoArmadura()).append("\n");
+            sb.append("Equipada: ").append(a.isEquipada() ? "Sí" : "No").append("\n");
+        }
+        return sb.toString();
+    }
+
+    private static class ItemCombo {
+        final Coleccionables item;
+
+        ItemCombo(Coleccionables item) {
+            this.item = item;
+        }
+
+        @Override
+        public String toString() {
+            return "[" + item.getIdObjeto() + "] " + item.getNombre();
+        }
+    }
+}
