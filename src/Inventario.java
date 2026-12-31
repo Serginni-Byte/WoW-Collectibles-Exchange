@@ -49,7 +49,11 @@ public class Inventario {
         /*Se crea un for-each para recorrer item por y comparar sus idObjeto
         * se retorna si lo encontramos, si no, retorna vacío. importante usar
         * el ignoreCase, aunque queda a decisión si lo conservamos o cambiamos
-        * a un simple equals()*/
+        * a un simple equals(). JAEL: Para mí es mejor que dejemos el for-each*/
+        if (idObjeto == null || idObjeto.isBlank()){
+            return null;
+        }
+
         for(Coleccionables item: listaObjetos){
             if(item.getIdObjeto().equalsIgnoreCase(idObjeto)){
                 return item;
