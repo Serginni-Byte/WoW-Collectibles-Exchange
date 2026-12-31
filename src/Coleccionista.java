@@ -8,7 +8,28 @@ public class Coleccionista extends ActorMercado{
 
     @Override
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
-        return false;//retorna booleano
+        if (item == null || !Double.isFinite(ofertaMaxima) || ofertaMaxima <= 0){
+            return false;
+        }
+        if (!(item instanceof CasaSubastas)){
+            return false;
+        }
+
+        CasaSubastas subasta = (CasaSubastas) item;
+
+        if (subasta.getVendedor() == this){
+            return false;
+        }
+        if (ofertaMaxima > getOroDisponible()){
+            return false;
+        }
+
+        Coleccionables objeto = subasta.getItemSubastado();
+
+        if (objeto == null || getInventarioPersonal().obtenerItem(objeto.getIdObjeto()) != null){
+            return false;
+        }
+        return subasta.recibirPuja(this, ofertaMaxima);
     }
 
     public String imprimirInventarioPersonal() {
