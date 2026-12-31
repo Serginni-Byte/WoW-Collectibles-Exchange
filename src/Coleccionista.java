@@ -1,10 +1,7 @@
-import java.util.*;
-
 public class Coleccionista extends ActorMercado{
 
     private String usuario;
     private String contrasena;
-    Scanner scan = new Scanner(System.in);
 
     @Override
     public boolean ofertarPorItem(INegociable item, double ofertaMaxima){
