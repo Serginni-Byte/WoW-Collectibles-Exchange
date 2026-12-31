@@ -22,15 +22,31 @@ public class BotComerciante extends ActorMercado{
             return false;
         }
 
-        double ofertaBot = ofertaMaxima * (1 + agresividadOferta);
+        Coleccionables objeto = subasta.getItemSubastado();
+
+        if (objeto == null){
+            return false;
+        }
+        if (getInventarioPersonal().obtenerItem(objeto.getIdObjeto()) != null) {
+            return false;
+        }
+
+        double valorMercado = objeto.calcularValorMercado();
+
+        if (!Double.isFinite(valorMercado) || valorMercado <= 0){
+            return false;
+        }
+
+        double ofertaBot = valorMercado * (1 + agresividadOferta);
+
+        ofertaBot = Math.min(ofertaBot, ofertaMaxima);
 
         if (ofertaBot > getOroDisponible()){
-            System.out.println("El bot no tiene suficiente oro");
             return false;
         }
 
         return subasta.recibirPuja(this, ofertaBot);
-        //retorna booleano
+
     }
 
     public void generarOferta(){
