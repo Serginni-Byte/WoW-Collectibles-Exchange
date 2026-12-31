@@ -4,6 +4,11 @@ public class ArmaduraArmas extends Coleccionables {
 
     public ArmaduraArmas(String tipoArmadura, String idObjeto, String nombre, String rareza, float tasaDrop, double precioBase, boolean descatalogado) {
         super(idObjeto, nombre, rareza, tasaDrop, precioBase, descatalogado);
+
+        if (tipoArmadura == null || tipoArmadura.isBlank()){
+            throw new IllegalArgumentException("Tipo de armadura inválido");
+        }
+
         this.tipoArmadura = tipoArmadura;
     }
 
