@@ -55,6 +55,10 @@ public class CasaSubastas implements INegociable {
         if (!evaluarOferta(montoOferta)) {
             return false;
         }
+        if (postor.getInventarioPersonal().obtenerItem(itemSubastado.getIdObjeto()) != null){
+            return false;
+        }
+
         this.pujaActual = montoOferta;
         this.mejorPostor = postor;
         return true;
