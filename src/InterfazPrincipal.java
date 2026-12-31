@@ -2,6 +2,8 @@ import javax.swing.*;
 import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.*;
 
 public class InterfazPrincipal extends JFrame {
@@ -13,10 +15,15 @@ public class InterfazPrincipal extends JFrame {
     public static final int VISTA_CATALOGO = 3;
     public static final int VISTA_SUBASTAS = 4;
     public static final int VISTA_BOT_ECONOMIA = 5;
+    public static final int VISTA_TRADES = 6;
+    private int rondaTrade = 0;
+    private int rondaSubasta = 0;
+
 
     private static final String[] NOMBRES_VISTAS = {
-            "Acceso", "Inicio", "Inventario", "Catálogo", "Subastas", "Bot y Economía"
+            "Acceso", "Inicio", "Inventario", "Catálogo", "Subastas", "Bot y Economía", "Trades"
     };
+
     private static final String[] IDS_INICIALES = {"MNT-50818", "ARM-001", "PET-2540", "MNT-32458"};
     private static final double ORO_INICIAL_REGISTRO = 5000000.0;
 
@@ -32,8 +39,8 @@ public class InterfazPrincipal extends JFrame {
     private Timer timerSubasta;
 
     // Vector donde cada elemento es una ventana/pestaña
-    private final JPanel[] vistas = new JPanel[6];
-    private final JButton[] botonesNav = new JButton[6];
+    private final JPanel[] vistas = new JPanel[7];
+    private final JButton[] botonesNav = new JButton[7];
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel panelContenedor = new JPanel(cardLayout);
     private JPanel barraNavegacion;
@@ -94,6 +101,18 @@ public class InterfazPrincipal extends JFrame {
     private JTextArea txtBotDetalle;
     private PanelImagen imgBotItem;
 
+    // Controles - Vista Trades
+    private JComboBox<ItemCombo> cmbTradeItemJugador;
+    private JComboBox<ItemCombo> cmbTradeItemBot;
+    private PanelImagen imgTradeJugador;
+    private PanelImagen imgTradeBot;
+    private JLabel lblTradeRetratoJugador;
+    private JLabel lblTradeRetratoBot;
+    private JLabel lblTradeResumenJugador;
+    private JLabel lblTradeResumenBot;
+    private JLabel lblTradeEstado;
+    private JTextArea txtTradeLog;
+
     public InterfazPrincipal(
             GestorAutenticacion auth,
             Inventario catalogoGlobal,
@@ -110,8 +129,16 @@ public class InterfazPrincipal extends JFrame {
         setSize(1280, 760);
         setMinimumSize(new Dimension(1120, 680));
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLayout(new BorderLayout());
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                guardarEstado();
+                dispose();
+            }
+        });
 
         barraNavegacion = crearBarraNavegacion();
         TemaFantasia.aplicar(barraNavegacion);
@@ -124,6 +151,7 @@ public class InterfazPrincipal extends JFrame {
         vistas[VISTA_CATALOGO] = crearVistaCatalogo();
         vistas[VISTA_SUBASTAS] = crearVistaSubastas();
         vistas[VISTA_BOT_ECONOMIA] = crearVistaBotEconomia();
+        vistas[VISTA_TRADES] = crearVistaTrades();
 
         for (int i = 0; i < vistas.length; i++) {
             TemaFantasia.aplicar(vistas[i]);
@@ -139,7 +167,16 @@ public class InterfazPrincipal extends JFrame {
     @Override
     public void dispose() {
         detenerTimerSubasta();
+        guardarEstado();
         super.dispose();
+    }
+
+    private void guardarEstado() {
+        if (auth == null) {
+            return;
+        }
+        persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
+        persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
     }
 
     public JPanel[] getVistas() {
@@ -179,6 +216,9 @@ public class InterfazPrincipal extends JFrame {
                 case VISTA_BOT_ECONOMIA:
                     refrescarVistaBot();
                     break;
+                case VISTA_TRADES:
+                    refrescarVistaTrades(true);
+                    break;
                 default:
                     break;
             }
@@ -201,7 +241,11 @@ public class InterfazPrincipal extends JFrame {
         for (int i = 1; i < vistas.length; i++) {
             final int destino = i;
             JButton btn = TemaFantasia.boton(NOMBRES_VISTAS[i]);
-            btn.addActionListener(e -> { if (!Boolean.TRUE.equals(btn.getClientProperty("vistaActiva"))) mostrarVista(destino); });
+            btn.addActionListener(e -> {
+                if (!Boolean.TRUE.equals(btn.getClientProperty("vistaActiva"))) {
+                    mostrarVista(destino);
+                }
+            });
             botonesNav[i] = btn;
             izquierda.add(btn);
         }
@@ -273,7 +317,10 @@ public class InterfazPrincipal extends JFrame {
 
         btnIngresar.addActionListener(e -> ejecutarLogin());
         btnRegistrar.addActionListener(e -> ejecutarRegistro());
-        btnSalir.addActionListener(e -> dispose());
+        btnSalir.addActionListener(e -> {
+            guardarEstado();
+            dispose();
+        });
         txtLoginContrasena.addActionListener(e -> ejecutarLogin());
 
         panel.add(tarjeta);
@@ -294,7 +341,6 @@ public class InterfazPrincipal extends JFrame {
         }
 
         jugadorActual = sesion;
-        String clave = sesion.getUsuario().trim().toLowerCase(Locale.ROOT);
         lblMensajeAcceso.setText("Sesión iniciada.");
         lblMensajeAcceso.setForeground(TemaFantasia.EXITO);
         mostrarVista(VISTA_INICIO);
@@ -307,18 +353,18 @@ public class InterfazPrincipal extends JFrame {
         boolean creado = auth.registrar(usuario, contrasena, ORO_INICIAL_REGISTRO);
         txtLoginContrasena.setText("");
 
-        if (creado) {
-            persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
-            lblMensajeAcceso.setText(String.format(Locale.US,
-                    "Cuenta creada con %.2f oro. Ahora pulsa Ingresar.", ORO_INICIAL_REGISTRO));
-            lblMensajeAcceso.setForeground(TemaFantasia.EXITO);
-        } else {
+        if (!creado) {
             lblMensajeAcceso.setText("No se pudo registrar (campos vacíos o usuario existente).");
             lblMensajeAcceso.setForeground(TemaFantasia.ERROR);
+            return;
         }
 
         Coleccionista sesion = auth.login(usuario, contrasena);
-        txtLoginContrasena.setText("");
+        if (sesion == null) {
+            lblMensajeAcceso.setText("No se pudo abrir la sesión de la cuenta creada.");
+            lblMensajeAcceso.setForeground(TemaFantasia.ERROR);
+            return;
+        }
 
         jugadorActual = sesion;
         String clave = sesion.getUsuario().trim().toLowerCase(Locale.ROOT);
@@ -330,8 +376,13 @@ public class InterfazPrincipal extends JFrame {
                 }
             }
         }
+
+        persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
         persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
 
+        lblMensajeAcceso.setText(String.format(Locale.US,
+                "Cuenta creada con %.2f oro. Ahora pulsa Ingresar.", ORO_INICIAL_REGISTRO));
+        lblMensajeAcceso.setForeground(TemaFantasia.EXITO);
     }
 
     private void cerrarSesion() {
@@ -347,6 +398,7 @@ public class InterfazPrincipal extends JFrame {
             }
         }
         detenerTimerSubasta();
+        guardarEstado();
         subastaActiva = null;
         jugadorActual = null;
         txtLoginContrasena.setText("");
@@ -378,8 +430,6 @@ public class InterfazPrincipal extends JFrame {
         datosCuenta.add(Box.createVerticalStrut(3));
         datosCuenta.add(lblResumenColeccion);
 
-        
-
         cabecera.add(datosCuenta, BorderLayout.CENTER);
 
         JPanel cuadricula = new JPanel(new GridLayout(2, 2, 12, 12));
@@ -406,7 +456,10 @@ public class InterfazPrincipal extends JFrame {
         JButton btnCerrar = TemaFantasia.boton("Cerrar sesión");
         btnCerrar.addActionListener(e -> cerrarSesion());
         JButton btnSalir = TemaFantasia.boton("Salir");
-        btnSalir.addActionListener(e -> dispose());
+        btnSalir.addActionListener(e -> {
+            guardarEstado();
+            dispose();
+        });
         pie.add(btnCerrar);
         pie.add(btnSalir);
 
@@ -888,6 +941,8 @@ public class InterfazPrincipal extends JFrame {
         lblSubTiempo.setForeground(segundos <= 10 ? TemaFantasia.ERROR : TemaFantasia.ORO);
         actualizarEtiquetaSaldos();
 
+        rondaSubasta++;
+        bot.actualizarInventarioParaSubasta(catalogoGlobal, sel.item.getIdObjeto(), rondaSubasta);
         agregarLogSubasta(String.format(Locale.US,
                 "Subasta abierta: [%s] %s | Precio inicial: %.2f oro | Duración: %d s.",
                 sel.item.getIdObjeto(), sel.item.getNombre(), precioInicial, segundos));
@@ -950,6 +1005,15 @@ public class InterfazPrincipal extends JFrame {
             agregarLogSubasta(String.format(Locale.US,
                     "VENTA: %s vendido por %.2f oro.",
                     subastaActiva.getItemSubastado().getNombre(), subastaActiva.getPujaActual()));
+            String comprador = (subastaActiva.getMejorPostor() instanceof Coleccionista c)
+                    ? c.getUsuario()
+                    : "BotComerciante";
+            persistencia.registrarSubasta(
+                    subastaActiva.getItemSubastado().getIdObjeto(),
+                    jugadorActual.getUsuario(),
+                    comprador,
+                    subastaActiva.getPujaActual()
+            );
             persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
             persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
         } else {
@@ -1001,6 +1065,7 @@ public class InterfazPrincipal extends JFrame {
 
     // ==================== VISTA 5: BOT Y ECONOMÍA ====================
     private JPanel crearVistaBotEconomia() {
+
         JPanel panel = TemaFantasia.fondo(new BorderLayout(8, 8), null);
         panel.setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
 
@@ -1036,11 +1101,285 @@ public class InterfazPrincipal extends JFrame {
         btnRefrescar.addActionListener(e -> refrescarVistaBot());
         inferior.add(btnRefrescar);
 
+        JButton btnTradeBot = TemaFantasia.boton("Trade con bot");
+        btnTradeBot.addActionListener(e -> intercambiarConBot());
+        inferior.add(btnTradeBot);
+
         panel.add(superior, BorderLayout.NORTH);
         panel.add(new JScrollPane(tablaBot), BorderLayout.CENTER);
         panel.add(panelDetalle, BorderLayout.EAST);
         panel.add(inferior, BorderLayout.SOUTH);
         return panel;
+    }
+
+    // ==================== VISTA 6: TRADES  ====================
+    private JPanel crearVistaTrades() {
+        JPanel panel = TemaFantasia.fondo(new BorderLayout(10, 10), "imagenes/fondo-inicio.jpg");
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
+
+        JPanel superior = new JPanel(new BorderLayout(8, 4));
+        superior.setBorder(TemaFantasia.marco("Mesa de Trueque — WoW Style"));
+        JLabel subtitulo = new JLabel("Intercambio puro de coleccionables (sin oro). Al abrir o renovar se sortea el lote del bot.");
+        subtitulo.setForeground(TemaFantasia.SUAVE);
+        JButton btnRenovarLote = TemaFantasia.boton("Nuevo lote bot");
+        btnRenovarLote.addActionListener(e -> {
+            rondaTrade++;
+            bot.actualizarInventarioParaSubasta(catalogoGlobal, "TRADE-LOTE", rondaTrade);
+            refrescarVistaTrades(false);
+            agregarLogTrade("Lote del bot actualizado (ronda " + rondaTrade + ").");
+        });
+        superior.add(subtitulo, BorderLayout.WEST);
+        superior.add(btnRenovarLote, BorderLayout.EAST);
+
+        // Lado izquierdo: Jugador
+        JPanel colJugador = new JPanel(new BorderLayout(6, 6));
+        colJugador.setBorder(TemaFantasia.marco("Tu Oferta"));
+        lblTradeRetratoJugador = crearRetratoActor("imagenes/retrato-jugador.gif", "JUGADOR");
+        cmbTradeItemJugador = new JComboBox<>();
+        cmbTradeItemJugador.addActionListener(e -> actualizarPreviaTrade());
+        imgTradeJugador = new PanelImagen(190, 145, "[ Sin ítem ]");
+        lblTradeResumenJugador = new JLabel("Valor: 0.00 oro", SwingConstants.CENTER);
+        lblTradeResumenJugador.setForeground(TemaFantasia.ORO);
+
+        JPanel topJugador = new JPanel(new BorderLayout(4, 4));
+        topJugador.add(lblTradeRetratoJugador, BorderLayout.NORTH);
+        topJugador.add(cmbTradeItemJugador, BorderLayout.SOUTH);
+        colJugador.add(topJugador, BorderLayout.NORTH);
+        colJugador.add(imgTradeJugador, BorderLayout.CENTER);
+        colJugador.add(lblTradeResumenJugador, BorderLayout.SOUTH);
+
+        // Centro: Estado y acción
+        JPanel centro = new JPanel(new GridBagLayout());
+        centro.setBorder(TemaFantasia.marco("⇄"));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(6, 8, 6, 8);
+        gbc.gridx = 0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        lblTradeEstado = new JLabel("Selecciona ambos ítems", SwingConstants.CENTER);
+        lblTradeEstado.setFont(new Font("Serif", Font.BOLD, 16));
+        lblTradeEstado.setForeground(TemaFantasia.ORO);
+
+        JButton btnConfirmarTrade = TemaFantasia.boton("Confirmar trade");
+        btnConfirmarTrade.addActionListener(e -> ejecutarTradeVisual());
+
+        gbc.gridy = 0;
+        centro.add(lblTradeEstado, gbc);
+        gbc.gridy = 1;
+        centro.add(btnConfirmarTrade, gbc);
+
+        // Lado derecho: BotComerciante
+        JPanel colBot = new JPanel(new BorderLayout(6, 6));
+        colBot.setBorder(TemaFantasia.marco("Oferta del Bot"));
+        lblTradeRetratoBot = crearRetratoActor("imagenes/bot-comerciante.gif", "BOT");
+        cmbTradeItemBot = new JComboBox<>();
+        cmbTradeItemBot.addActionListener(e -> actualizarPreviaTrade());
+        imgTradeBot = new PanelImagen(190, 145, "[ Sin ítem ]");
+        lblTradeResumenBot = new JLabel("Valor: 0.00 oro", SwingConstants.CENTER);
+        lblTradeResumenBot.setForeground(TemaFantasia.ORO);
+
+        JPanel topBot = new JPanel(new BorderLayout(4, 4));
+        topBot.add(lblTradeRetratoBot, BorderLayout.NORTH);
+        topBot.add(cmbTradeItemBot, BorderLayout.SOUTH);
+        colBot.add(topBot, BorderLayout.NORTH);
+        colBot.add(imgTradeBot, BorderLayout.CENTER);
+        colBot.add(lblTradeResumenBot, BorderLayout.SOUTH);
+
+        JPanel mesa = new JPanel(new GridLayout(1, 3, 12, 0));
+        mesa.add(colJugador);
+        mesa.add(centro);
+        mesa.add(colBot);
+
+        txtTradeLog = new JTextArea(5, 40);
+        txtTradeLog.setEditable(false);
+        txtTradeLog.setFont(new Font("Monospaced", Font.PLAIN, 12));
+
+        panel.add(superior, BorderLayout.NORTH);
+        panel.add(mesa, BorderLayout.CENTER);
+        panel.add(new JScrollPane(txtTradeLog), BorderLayout.SOUTH);
+        return panel;
+    }
+
+    private JLabel crearRetratoActor(String rutaGif, String etiquetaFallback) {
+        JLabel lbl = new JLabel(etiquetaFallback, SwingConstants.CENTER);
+        lbl.setPreferredSize(new Dimension(190, 76));
+        lbl.setForeground(TemaFantasia.ORO);
+        java.io.File f = new java.io.File(rutaGif);
+        if (f.isFile()) {
+            ImageIcon icon = new ImageIcon(f.getAbsolutePath());
+            if (icon.getIconWidth() > 0) {
+                lbl.setText(null);
+                lbl.setIcon(icon);
+            }
+        }
+        return lbl;
+    }
+
+    private void refrescarVistaTrades(boolean generarSiVacio) {
+        if (jugadorActual == null) {
+            return;
+        }
+        if (generarSiVacio && bot.getInventarioPersonal().getCantidadItems() < BotComerciante.TAMANO_MINIMO_INVENTARIO) {
+            rondaTrade++;
+            bot.actualizarInventarioParaSubasta(catalogoGlobal, "TRADE-INIT", rondaTrade);
+        }
+
+        cmbTradeItemJugador.removeAllItems();
+        for (Coleccionables item : jugadorActual.getInventarioPersonal().getListaObjetos()) {
+            cmbTradeItemJugador.addItem(new ItemCombo(item));
+        }
+
+        cmbTradeItemBot.removeAllItems();
+        for (Coleccionables item : bot.getInventarioPersonal().getListaObjetos()) {
+            cmbTradeItemBot.addItem(new ItemCombo(item));
+        }
+        actualizarPreviaTrade();
+    }
+
+    private void actualizarPreviaTrade() {
+        ItemCombo selJ = (ItemCombo) cmbTradeItemJugador.getSelectedItem();
+        ItemCombo selB = (ItemCombo) cmbTradeItemBot.getSelectedItem();
+
+        if (selJ != null) {
+            imgTradeJugador.mostrarImagenPorId(selJ.item.getIdObjeto());
+            lblTradeResumenJugador.setText(String.format(Locale.US, "%s | %.2f oro", selJ.item.getRareza(), selJ.item.calcularValorMercado()));
+        } else {
+            imgTradeJugador.mostrarPlaceholder("[ Sin ítem ]");
+            lblTradeResumenJugador.setText("Sin ítems");
+        }
+
+        if (selB != null) {
+            imgTradeBot.mostrarImagenPorId(selB.item.getIdObjeto());
+            lblTradeResumenBot.setText(String.format(Locale.US, "%s | %.2f oro", selB.item.getRareza(), selB.item.calcularValorMercado()));
+        } else {
+            imgTradeBot.mostrarPlaceholder("[ Sin ítem ]");
+            lblTradeResumenBot.setText("Sin ítems");
+        }
+
+        if (selJ != null && selB != null) {
+            boolean ok = bot.aceptarIntercambio(selJ.item, selB.item);
+            lblTradeEstado.setText(ok ? "✓ Aceptable (≥ 85%)" : "✕ Valor insuficiente");
+            lblTradeEstado.setForeground(ok ? TemaFantasia.EXITO : TemaFantasia.ERROR);
+        } else {
+            lblTradeEstado.setText("Falta selección");
+            lblTradeEstado.setForeground(TemaFantasia.SUAVE);
+        }
+    }
+
+    private void ejecutarTradeVisual() {
+        ItemCombo selJ = (ItemCombo) cmbTradeItemJugador.getSelectedItem();
+        ItemCombo selB = (ItemCombo) cmbTradeItemBot.getSelectedItem();
+        if (jugadorActual == null || selJ == null || selB == null) {
+            return;
+        }
+        Coleccionables itemJugador = selJ.item;
+        Coleccionables itemBot = selB.item;
+
+        if (itemJugador.getIdObjeto().equalsIgnoreCase(itemBot.getIdObjeto())) {
+            JOptionPane.showMessageDialog(this, "No puedes intercambiar el mismo ID.");
+            return;
+        }
+        if (!bot.aceptarIntercambio(itemJugador, itemBot)) {
+            agregarLogTrade("Trade rechazado: " + itemJugador.getNombre() + " no cubre el 85% de " + itemBot.getNombre() + ".");
+            JOptionPane.showMessageDialog(this, "BotComerciante rechazó el trueque por valor de mercado.");
+            return;
+        }
+
+        jugadorActual.getInventarioPersonal().removerItem(itemJugador.getIdObjeto());
+        bot.getInventarioPersonal().removerItem(itemBot.getIdObjeto());
+        jugadorActual.getInventarioPersonal().agregarItem(itemBot);
+        bot.getInventarioPersonal().agregarItem(itemJugador);
+
+        if (bot.getInventarioPersonal().getCantidadItems() < BotComerciante.TAMANO_MINIMO_INVENTARIO) {
+            rondaTrade++;
+            bot.actualizarInventarioParaSubasta(catalogoGlobal, "TRADE-SWAP", rondaTrade);
+        }
+
+        persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
+        persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
+
+        agregarLogTrade("TRADE OK: recibiste [" + itemBot.getIdObjeto() + "] a cambio de [" + itemJugador.getIdObjeto() + "].");
+        refrescarVistaTrades(false);
+    }
+
+    private void agregarLogTrade(String linea) {
+        txtTradeLog.append(linea + "\n");
+        txtTradeLog.setCaretPosition(txtTradeLog.getDocument().getLength());
+    }
+
+    private void intercambiarConBot() {
+        if (jugadorActual == null) {
+            return;
+        }
+        String idBot = obtenerIdSeleccionado(tablaBot);
+        if (idBot == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona un ítem del bot para intercambiar.");
+            return;
+        }
+        Coleccionables itemBot = bot.getInventarioPersonal().obtenerItem(idBot);
+        if (itemBot == null) {
+            return;
+        }
+
+        java.util.List<ItemCombo> opciones = new java.util.ArrayList<>();
+        for (Coleccionables item : jugadorActual.getInventarioPersonal().getListaObjetos()) {
+            if (!item.getIdObjeto().equalsIgnoreCase(idBot)) {
+                opciones.add(new ItemCombo(item));
+            }
+        }
+        if (opciones.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No tienes ítems disponibles para ofrecer en trueque.");
+            return;
+        }
+
+        ItemCombo elegido = (ItemCombo) JOptionPane.showInputDialog(
+                this,
+                "Elige el ítem de tu inventario para ofrecer a cambio de " + itemBot.getNombre() + ":",
+                "Trueque con BotComerciante",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                opciones.toArray(),
+                opciones.get(0)
+        );
+        if (elegido == null) {
+            return;
+        }
+
+        Coleccionables itemJugador = elegido.item;
+        if (!bot.aceptarIntercambio(itemJugador, itemBot)) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "BotComerciante rechazó el trueque por diferencia de valor de mercado."
+            );
+            return;
+        }
+
+        // Intercambio atómico en memoria
+        jugadorActual.getInventarioPersonal().removerItem(itemJugador.getIdObjeto());
+        bot.getInventarioPersonal().removerItem(itemBot.getIdObjeto());
+        jugadorActual.getInventarioPersonal().agregarItem(itemBot);
+        bot.getInventarioPersonal().agregarItem(itemJugador);
+
+        // Garantizar mínimo de 5 ítems en el bot si el trueque lo dejó corto
+        if (bot.getInventarioPersonal().getCantidadItems() < BotComerciante.TAMANO_MINIMO_INVENTARIO) {
+            rondaSubasta++;
+            bot.actualizarInventarioParaSubasta(catalogoGlobal, "TRUEQUE-" + idBot, rondaSubasta);
+        }
+
+        persistencia.registrarSubasta(
+                itemBot.getIdObjeto() + "<->" + itemJugador.getIdObjeto(),
+                "BotComerciante",
+                jugadorActual.getUsuario(),
+                0.0
+        );
+        persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
+        persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
+
+        refrescarVistaBot();
+        JOptionPane.showMessageDialog(
+                this,
+                "Trueque completado: recibiste " + itemBot.getNombre() + " a cambio de " + itemJugador.getNombre() + "."
+        );
     }
 
     private void refrescarVistaBot() {
