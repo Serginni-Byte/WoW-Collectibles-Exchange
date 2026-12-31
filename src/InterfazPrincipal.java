@@ -125,6 +125,7 @@ public class InterfazPrincipal extends JFrame {
         this.bot = bot;
 
         TemaFantasia.instalar();
+        UIManager.put("OptionPane.messageForeground", Color.BLACK);
         setTitle("WoW Collectibles Exchange");
         setSize(1280, 760);
         setMinimumSize(new Dimension(1120, 680));

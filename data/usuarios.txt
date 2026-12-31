@@ -2,7 +2,7 @@ usuario;contrasena;oroDisponible
 liadrin_138_5;wow6278;104474.52
 Seee;Seee;5000000.0
 Kol;Kol;5000000.0
-Sergio;Sergio;95317.75214999999
+Sergio;Sergio;630738.70415
 tyrande_238_1;wow7272;66570.78
 voljin_789_2;wow3307;128110.85
 Fer;Fer;5000000.0

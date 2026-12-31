@@ -1,2 +1,3 @@
 fecha;idObjeto;vendedor;comprador;precioFinal
 2026-12-30 20:48:26;ARM-001;Sergio;BotComerciante;45317.75
+2026-12-31 17:56:41;PET-170;Sergio;BotComerciante;535420.95
