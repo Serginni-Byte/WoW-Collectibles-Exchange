@@ -9,6 +9,9 @@ public class MotorEconomía {
     public static final double AMORTIGUADOR_INFLACION = 0.1;
 
     public MotorEconomía(Inventario catalogoGlobal){
+        if (catalogoGlobal == null) {
+            throw new IllegalArgumentException("Catálogo inválido");
+        }
         this.catalogoGlobal = catalogoGlobal;
     }
 
