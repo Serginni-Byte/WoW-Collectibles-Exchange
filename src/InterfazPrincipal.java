@@ -717,6 +717,7 @@ public class InterfazPrincipal extends JFrame {
             jugadorActual.getInventarioPersonal().agregarItem(encontrado);
             txtCatIdAgregar.setText("");
             JOptionPane.showMessageDialog(this, "Agregado a tu inventario: " + encontrado.getNombre());
+            persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
         }
     }
 
