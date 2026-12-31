@@ -106,14 +106,16 @@ public class InterfazPrincipal extends JFrame {
         this.motorEconomia = motorEconomia;
         this.bot = bot;
 
+        TemaFantasia.instalar();
         setTitle("WoW Collectibles Exchange");
-        setSize(980, 620);
-        setMinimumSize(new Dimension(860, 540));
+        setSize(1280, 760);
+        setMinimumSize(new Dimension(1120, 680));
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
         barraNavegacion = crearBarraNavegacion();
+        TemaFantasia.aplicar(barraNavegacion);
         add(barraNavegacion, BorderLayout.NORTH);
 
         // Poblar el vector con cada ventana/pestaña
@@ -125,6 +127,7 @@ public class InterfazPrincipal extends JFrame {
         vistas[VISTA_BOT_ECONOMIA] = crearVistaBotEconomia();
 
         for (int i = 0; i < vistas.length; i++) {
+            TemaFantasia.aplicar(vistas[i]);
             panelContenedor.add(vistas[i], String.valueOf(i));
         }
         add(panelContenedor, BorderLayout.CENTER);
@@ -153,7 +156,9 @@ public class InterfazPrincipal extends JFrame {
         for (int i = 1; i < botonesNav.length; i++) {
             if (botonesNav[i] != null) {
                 boolean esActual = (i == indice);
-                botonesNav[i].setEnabled(!esActual);
+                botonesNav[i].putClientProperty("vistaActiva", esActual);
+                botonesNav[i].setEnabled(true);
+                botonesNav[i].repaint();
                 botonesNav[i].setFont(botonesNav[i].getFont().deriveFont(esActual ? Font.BOLD : Font.PLAIN));
             }
         }
@@ -186,19 +191,24 @@ public class InterfazPrincipal extends JFrame {
 
     private JPanel crearBarraNavegacion() {
         JPanel barra = new JPanel(new BorderLayout());
-        barra.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(190, 190, 190)));
+        barra.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, TemaFantasia.BORDE));
 
-        JPanel izquierda = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 5));
+        JPanel izquierda = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 9));
+        JLabel marca = new JLabel("COLLECTIBLES  /  EXCHANGE");
+        marca.setFont(new Font("Serif", Font.BOLD, 16));
+        marca.setForeground(TemaFantasia.ORO);
+        marca.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 12));
+        izquierda.add(marca);
         for (int i = 1; i < vistas.length; i++) {
             final int destino = i;
-            JButton btn = new JButton(NOMBRES_VISTAS[i]);
-            btn.addActionListener(e -> mostrarVista(destino));
+            JButton btn = TemaFantasia.boton(NOMBRES_VISTAS[i]);
+            btn.addActionListener(e -> { if (!Boolean.TRUE.equals(btn.getClientProperty("vistaActiva"))) mostrarVista(destino); });
             botonesNav[i] = btn;
             izquierda.add(btn);
         }
 
-        JPanel derecha = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 5));
-        JButton btnSalirSesion = new JButton("Cerrar sesión");
+        JPanel derecha = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 9));
+        JButton btnSalirSesion = TemaFantasia.boton("Cerrar sesión");
         btnSalirSesion.addActionListener(e -> cerrarSesion());
         derecha.add(btnSalirSesion);
 
@@ -209,20 +219,23 @@ public class InterfazPrincipal extends JFrame {
 
     // ==================== VISTA 0: ACCESO ====================
     private JPanel crearVistaAcceso() {
-        JPanel panel = new JPanel(new GridBagLayout());
+        JPanel panel = TemaFantasia.fondo(new GridBagLayout(), "imagenes/fondo-acceso.jpg");
 
         JPanel tarjeta = new JPanel(new GridBagLayout());
-        tarjeta.setBorder(BorderFactory.createTitledBorder("Acceso de Coleccionista"));
+        tarjeta.setBorder(BorderFactory.createCompoundBorder(
+                TemaFantasia.marco("Acceso de coleccionista"),
+                BorderFactory.createEmptyBorder(18, 20, 18, 20)));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(6, 10, 6, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        PanelImagen imgLogo = new PanelImagen(260, 80, "[ Espacio para logo ]");
-        imgLogo.mostrarImagen("imagenes/logo.png", "[ Espacio para logo ]");
+        JLabel tituloAcceso = new JLabel("COLLECTIBLES EXCHANGE", SwingConstants.CENTER);
+        tituloAcceso.setFont(new Font("Serif", Font.BOLD, 29));
+        tituloAcceso.setForeground(TemaFantasia.ORO);
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
-        tarjeta.add(imgLogo, gbc);
+        tarjeta.add(tituloAcceso, gbc);
 
         gbc.gridwidth = 1;
         gbc.gridy = 1;
@@ -242,9 +255,9 @@ public class InterfazPrincipal extends JFrame {
         tarjeta.add(txtLoginContrasena, gbc);
 
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
-        JButton btnIngresar = new JButton("Ingresar");
-        JButton btnRegistrar = new JButton("Registrarse");
-        JButton btnSalir = new JButton("Salir");
+        JButton btnIngresar = TemaFantasia.boton("Ingresar");
+        JButton btnRegistrar = TemaFantasia.boton("Registrarse");
+        JButton btnSalir = TemaFantasia.boton("Salir");
         panelBotones.add(btnIngresar);
         panelBotones.add(btnRegistrar);
         panelBotones.add(btnSalir);
@@ -255,7 +268,7 @@ public class InterfazPrincipal extends JFrame {
         tarjeta.add(panelBotones, gbc);
 
         lblMensajeAcceso = new JLabel("Registra una cuenta nueva o inicia sesión.", SwingConstants.CENTER);
-        lblMensajeAcceso.setForeground(new Color(80, 80, 80));
+        lblMensajeAcceso.setForeground(TemaFantasia.SUAVE);
         gbc.gridy = 4;
         tarjeta.add(lblMensajeAcceso, gbc);
 
@@ -277,7 +290,7 @@ public class InterfazPrincipal extends JFrame {
 
         if (sesion == null) {
             lblMensajeAcceso.setText("Usuario o contraseña incorrectos.");
-            lblMensajeAcceso.setForeground(new Color(165, 35, 35));
+            lblMensajeAcceso.setForeground(TemaFantasia.ERROR);
             return;
         }
 
@@ -292,7 +305,7 @@ public class InterfazPrincipal extends JFrame {
             }
         }
         lblMensajeAcceso.setText("Sesión iniciada.");
-        lblMensajeAcceso.setForeground(new Color(40, 110, 40));
+        lblMensajeAcceso.setForeground(TemaFantasia.EXITO);
         mostrarVista(VISTA_INICIO);
     }
 
@@ -306,10 +319,10 @@ public class InterfazPrincipal extends JFrame {
         if (creado) {
             lblMensajeAcceso.setText(String.format(Locale.US,
                     "Cuenta creada con %.2f oro. Ahora pulsa Ingresar.", ORO_INICIAL_REGISTRO));
-            lblMensajeAcceso.setForeground(new Color(40, 110, 40));
+            lblMensajeAcceso.setForeground(TemaFantasia.EXITO);
         } else {
             lblMensajeAcceso.setText("No se pudo registrar (campos vacíos o usuario existente).");
-            lblMensajeAcceso.setForeground(new Color(165, 35, 35));
+            lblMensajeAcceso.setForeground(TemaFantasia.ERROR);
         }
     }
 
@@ -330,23 +343,26 @@ public class InterfazPrincipal extends JFrame {
         jugadorActual = null;
         txtLoginContrasena.setText("");
         lblMensajeAcceso.setText("Sesión cerrada.");
-        lblMensajeAcceso.setForeground(new Color(80, 80, 80));
+        lblMensajeAcceso.setForeground(TemaFantasia.SUAVE);
         mostrarVista(VISTA_ACCESO);
     }
 
     // ==================== VISTA 1: MENÚ DE INICIO ====================
     private JPanel crearVistaInicio() {
-        JPanel panel = new JPanel(new BorderLayout(12, 12));
-        panel.setBorder(BorderFactory.createEmptyBorder(14, 14, 14, 14));
+        JPanel panel = TemaFantasia.fondo(new BorderLayout(12, 12), "imagenes/fondo-inicio.jpg");
+        panel.setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
 
         JPanel cabecera = new JPanel(new BorderLayout(12, 8));
-        cabecera.setBorder(BorderFactory.createTitledBorder("Resumen de Cuenta"));
+        cabecera.setBorder(TemaFantasia.marco("Resumen de Cuenta"));
 
         JPanel datosCuenta = new JPanel();
         datosCuenta.setLayout(new BoxLayout(datosCuenta, BoxLayout.Y_AXIS));
         lblBienvenida = new JLabel("Bienvenido");
-        lblBienvenida.setFont(new Font("SansSerif", Font.BOLD, 18));
+        lblBienvenida.setFont(TemaFantasia.TITULO);
+        lblBienvenida.setForeground(TemaFantasia.ORO);
         lblResumenOro = new JLabel("Oro disponible: 0.00 oro");
+        lblResumenOro.setForeground(TemaFantasia.ORO);
+        lblResumenOro.setFont(new Font("Serif", Font.BOLD, 20));
         lblResumenColeccion = new JLabel("Colección: 0 ítems | Valor estimado: 0.00 oro");
         datosCuenta.add(lblBienvenida);
         datosCuenta.add(Box.createVerticalStrut(6));
@@ -354,25 +370,23 @@ public class InterfazPrincipal extends JFrame {
         datosCuenta.add(Box.createVerticalStrut(3));
         datosCuenta.add(lblResumenColeccion);
 
-        PanelImagen imgBanner = new PanelImagen(280, 85, "[ Espacio para banner ]");
-        imgBanner.mostrarImagen("imagenes/banner.png", "[ Espacio para banner ]");
+        
 
         cabecera.add(datosCuenta, BorderLayout.CENTER);
-        cabecera.add(imgBanner, BorderLayout.EAST);
 
         JPanel cuadricula = new JPanel(new GridLayout(2, 2, 12, 12));
-        cuadricula.setBorder(BorderFactory.createTitledBorder("Módulos del Sistema"));
+        cuadricula.setBorder(BorderFactory.createEmptyBorder(4, 0, 4, 0));
 
-        JButton btnIrInv = crearBotonMenu("Mi Inventario", "Ver, remover, entrenar mascotas y equipar armaduras");
+        JButton btnIrInv = TemaFantasia.tarjeta("Mi inventario", "Colección, mascotas y equipamiento", "imagenes/menu-inventario.jpg", new Color(106, 85, 46));
         btnIrInv.addActionListener(e -> mostrarVista(VISTA_INVENTARIO));
 
-        JButton btnIrCat = crearBotonMenu("Catálogo Global", "Explorar los ítems cargados y agregar por ID");
+        JButton btnIrCat = TemaFantasia.tarjeta("Catálogo global", "Explora y añade coleccionables", "imagenes/menu-catalogo.jpg", new Color(55, 88, 84));
         btnIrCat.addActionListener(e -> mostrarVista(VISTA_CATALOGO));
 
-        JButton btnIrSub = crearBotonMenu("Casa de Subastas", "Abrir subastas, temporizador y pujas del Bot");
+        JButton btnIrSub = TemaFantasia.tarjeta("Casa de subastas", "Administra tus subastas y pujas", "imagenes/menu-subastas.jpg", new Color(118, 67, 39));
         btnIrSub.addActionListener(e -> mostrarVista(VISTA_SUBASTAS));
 
-        JButton btnIrBot = crearBotonMenu("Bot y Economía", "Revisar al BotComerciante e inflación del mercado");
+        JButton btnIrBot = TemaFantasia.tarjeta("Bot y economía", "Comerciante e inflación del mercado", "imagenes/menu-economia.jpg", new Color(78, 67, 100));
         btnIrBot.addActionListener(e -> mostrarVista(VISTA_BOT_ECONOMIA));
 
         cuadricula.add(btnIrInv);
@@ -381,9 +395,9 @@ public class InterfazPrincipal extends JFrame {
         cuadricula.add(btnIrBot);
 
         JPanel pie = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        JButton btnCerrar = new JButton("Cerrar sesión");
+        JButton btnCerrar = TemaFantasia.boton("Cerrar sesión");
         btnCerrar.addActionListener(e -> cerrarSesion());
-        JButton btnSalir = new JButton("Salir");
+        JButton btnSalir = TemaFantasia.boton("Salir");
         btnSalir.addActionListener(e -> dispose());
         pie.add(btnCerrar);
         pie.add(btnSalir);
@@ -392,13 +406,6 @@ public class InterfazPrincipal extends JFrame {
         panel.add(cuadricula, BorderLayout.CENTER);
         panel.add(pie, BorderLayout.SOUTH);
         return panel;
-    }
-
-    private JButton crearBotonMenu(String titulo, String subtitulo) {
-        JButton btn = new JButton("<html><center><b>" + titulo + "</b><br><font size='3'>"
-                + subtitulo + "</font></center></html>");
-        btn.setFocusPainted(false);
-        return btn;
     }
 
     private void refrescarInicio() {
@@ -414,15 +421,15 @@ public class InterfazPrincipal extends JFrame {
 
     // ==================== VISTA 2: INVENTARIO ====================
     private JPanel crearVistaInventario() {
-        JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JPanel panel = TemaFantasia.fondo(new BorderLayout(8, 8), null);
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
 
         JPanel superior = new JPanel(new BorderLayout(8, 4));
         lblInvInfo = new JLabel("Inventario: 0 ítems");
         JPanel barraRemover = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
         barraRemover.add(new JLabel("Remover ID:"));
         txtInvIdRemover = new JTextField(10);
-        JButton btnRemoverId = new JButton("Remover por ID");
+        JButton btnRemoverId = TemaFantasia.boton("Remover por ID");
         btnRemoverId.addActionListener(e -> removerItemInventario(txtInvIdRemover.getText().trim()));
         barraRemover.add(txtInvIdRemover);
         barraRemover.add(btnRemoverId);
@@ -444,11 +451,11 @@ public class InterfazPrincipal extends JFrame {
         );
 
         JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        JButton btnRemoverSel = new JButton("Remover seleccionado");
-        btnEntrenarMascota = new JButton("Entrenar mascota (+100 XP)");
-        btnEquiparArmadura = new JButton("Equipar visualmente");
-        JButton btnSubastarSel = new JButton("Subastar seleccionado");
-        JButton btnRefrescar = new JButton("Actualizar");
+        JButton btnRemoverSel = TemaFantasia.boton("Remover seleccionado");
+        btnEntrenarMascota = TemaFantasia.boton("Entrenar mascota (+100 XP)");
+        btnEquiparArmadura = TemaFantasia.boton("Equipar visualmente");
+        JButton btnSubastarSel = TemaFantasia.boton("Subastar seleccionado");
+        JButton btnRefrescar = TemaFantasia.boton("Actualizar");
 
         btnEntrenarMascota.setEnabled(false);
         btnEquiparArmadura.setEnabled(false);
@@ -595,15 +602,15 @@ public class InterfazPrincipal extends JFrame {
 
     // ==================== VISTA 3: CATÁLOGO GLOBAL ====================
     private JPanel crearVistaCatalogo() {
-        JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JPanel panel = TemaFantasia.fondo(new BorderLayout(8, 8), null);
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
 
         JPanel superior = new JPanel(new BorderLayout(8, 4));
         JPanel filtros = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         filtros.add(new JLabel("Buscar:"));
         txtCatBuscar = new JTextField(14);
         cmbCatTipo = new JComboBox<>(new String[]{"Todos", "Mascota", "Montura", "Equipo"});
-        JButton btnFiltrar = new JButton("Filtrar");
+        JButton btnFiltrar = TemaFantasia.boton("Filtrar");
         lblCatContador = new JLabel("0 ítems");
 
         btnFiltrar.addActionListener(e -> refrescarCatalogo());
@@ -618,7 +625,7 @@ public class InterfazPrincipal extends JFrame {
         JPanel agregarId = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
         agregarId.add(new JLabel("Agregar ID:"));
         txtCatIdAgregar = new JTextField(9);
-        JButton btnAgregarId = new JButton("Agregar");
+        JButton btnAgregarId = TemaFantasia.boton("Agregar");
         btnAgregarId.addActionListener(e -> agregarDesdeCatalogo(txtCatIdAgregar.getText().trim()));
         agregarId.add(txtCatIdAgregar);
         agregarId.add(btnAgregarId);
@@ -641,8 +648,8 @@ public class InterfazPrincipal extends JFrame {
         );
 
         JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        JButton btnAgregarSel = new JButton("Agregar seleccionado a mi inventario");
-        JButton btnRefrescar = new JButton("Actualizar catálogo");
+        JButton btnAgregarSel = TemaFantasia.boton("Agregar seleccionado a mi inventario");
+        JButton btnRefrescar = TemaFantasia.boton("Actualizar catálogo");
 
         btnAgregarSel.addActionListener(e -> {
             String id = obtenerIdSeleccionado(tablaCatalogo);
@@ -706,11 +713,11 @@ public class InterfazPrincipal extends JFrame {
 
     // ==================== VISTA 4: CASA DE SUBASTAS ====================
     private JPanel crearVistaSubastas() {
-        JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JPanel panel = TemaFantasia.fondo(new BorderLayout(8, 8), null);
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
 
         JPanel config = new JPanel(new GridBagLayout());
-        config.setBorder(BorderFactory.createTitledBorder("Configurar Subasta"));
+        config.setBorder(TemaFantasia.marco("Configurar Subasta"));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(4, 6, 4, 6);
         gbc.anchor = GridBagConstraints.WEST;
@@ -724,9 +731,9 @@ public class InterfazPrincipal extends JFrame {
         txtSubastaPrecioInicial = new JTextField(10);
         spnSubastaTiempo = new JSpinner(new SpinnerNumberModel(60, 5, 600, 5));
 
-        btnAbrirSubasta = new JButton("Abrir subasta");
-        btnBotOfertar = new JButton("Oferta de BotComerciante");
-        btnCerrarSubasta = new JButton("Cerrar subasta");
+        btnAbrirSubasta = TemaFantasia.boton("Abrir subasta");
+        btnBotOfertar = TemaFantasia.boton("Oferta de BotComerciante");
+        btnCerrarSubasta = TemaFantasia.boton("Cerrar subasta");
         btnBotOfertar.setEnabled(false);
         btnCerrarSubasta.setEnabled(false);
 
@@ -762,18 +769,22 @@ public class InterfazPrincipal extends JFrame {
 
         JPanel centro = new JPanel(new BorderLayout(10, 8));
         JPanel panelImg = new JPanel(new BorderLayout());
-        panelImg.setBorder(BorderFactory.createTitledBorder("Vista previa"));
+        panelImg.setBorder(TemaFantasia.marco("Vista previa"));
         imgSubasta = new PanelImagen(200, 180, "[ Sin ítem ]");
         panelImg.add(imgSubasta, BorderLayout.NORTH);
 
         JPanel panelEstado = new JPanel(new BorderLayout(6, 6));
-        panelEstado.setBorder(BorderFactory.createTitledBorder("Estado de la Subasta"));
+        panelEstado.setBorder(TemaFantasia.marco("Estado de la Subasta"));
 
-        JPanel etiquetasEstado = new JPanel(new GridLayout(5, 1, 2, 4));
+        JPanel etiquetasEstado = new JPanel(new GridLayout(5, 1, 2, 7));
         lblSubEstado = new JLabel("Estado: Sin subasta activa");
         lblSubPujaActual = new JLabel("Puja actual: 0.00 oro");
+        lblSubPujaActual.setFont(new Font("Serif", Font.BOLD, 20));
+        lblSubPujaActual.setForeground(TemaFantasia.ORO);
         lblSubMejorPostor = new JLabel("Mejor postor: Ninguno");
         lblSubTiempo = new JLabel("Tiempo restante: 0 s");
+        lblSubTiempo.setFont(new Font("Serif", Font.BOLD, 20));
+        lblSubTiempo.setForeground(TemaFantasia.ORO);
         lblSubSaldos = new JLabel("Saldos -> Jugador: 0.00 | Bot: 0.00");
         etiquetasEstado.add(lblSubEstado);
         etiquetasEstado.add(lblSubPujaActual);
@@ -864,6 +875,7 @@ public class InterfazPrincipal extends JFrame {
         lblSubPujaActual.setText("Puja actual: 0.00 oro");
         lblSubMejorPostor.setText("Mejor postor: Ninguno");
         lblSubTiempo.setText("Tiempo restante: " + segundos + " s");
+        lblSubTiempo.setForeground(segundos <= 10 ? TemaFantasia.ERROR : TemaFantasia.ORO);
         actualizarEtiquetaSaldos();
 
         agregarLogSubasta(String.format(Locale.US,
@@ -898,6 +910,7 @@ public class InterfazPrincipal extends JFrame {
         try {
             subastaActiva.reducirTiempo(1);
             lblSubTiempo.setText("Tiempo restante: " + subastaActiva.getTiempoRestante() + " s");
+            lblSubTiempo.setForeground(subastaActiva.getTiempoRestante() <= 10 ? TemaFantasia.ERROR : TemaFantasia.ORO);
             if (!subastaActiva.estaActiva()) {
                 detenerTimerSubasta();
                 finalizarVisualSubasta();
@@ -976,15 +989,15 @@ public class InterfazPrincipal extends JFrame {
 
     // ==================== VISTA 5: BOT Y ECONOMÍA ====================
     private JPanel crearVistaBotEconomia() {
-        JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JPanel panel = TemaFantasia.fondo(new BorderLayout(8, 8), null);
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 18, 14, 18));
 
         JPanel superior = new JPanel(new GridLayout(2, 2, 10, 6));
-        superior.setBorder(BorderFactory.createTitledBorder("Estado del Bot y del Mercado"));
+        superior.setBorder(TemaFantasia.marco("Estado del Bot y del Mercado"));
         lblBotOro = new JLabel("Oro del Bot: 0.00 oro");
         lblBotCantidad = new JLabel("Ítems adquiridos por el Bot: 0");
         lblInflacionActual = new JLabel("Inflación calculada: 0.00%");
-        JButton btnActualizarPrecios = new JButton("Aplicar inflación (bot.generarOferta())");
+        JButton btnActualizarPrecios = TemaFantasia.boton("Aplicar inflación (bot.generarOferta())");
         btnActualizarPrecios.addActionListener(e -> aplicarInflacionMercado());
 
         superior.add(lblBotOro);
@@ -1007,7 +1020,7 @@ public class InterfazPrincipal extends JFrame {
         );
 
         JPanel inferior = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        JButton btnRefrescar = new JButton("Actualizar");
+        JButton btnRefrescar = TemaFantasia.boton("Actualizar");
         btnRefrescar.addActionListener(e -> refrescarVistaBot());
         inferior.add(btnRefrescar);
 
@@ -1073,8 +1086,8 @@ public class InterfazPrincipal extends JFrame {
 
     private JPanel crearPanelLateralDetalle(PanelImagen panelImg, JTextArea areaTexto) {
         JPanel lateral = new JPanel(new BorderLayout(4, 6));
-        lateral.setBorder(BorderFactory.createTitledBorder("Detalle / Imagen"));
-        lateral.setPreferredSize(new Dimension(210, 0));
+        lateral.setBorder(TemaFantasia.marco("Detalle / Imagen"));
+        lateral.setPreferredSize(new Dimension(250, 0));
         lateral.add(panelImg, BorderLayout.NORTH);
         lateral.add(new JScrollPane(areaTexto), BorderLayout.CENTER);
         return lateral;
