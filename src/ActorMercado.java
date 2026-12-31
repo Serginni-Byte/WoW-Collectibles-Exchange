@@ -42,9 +42,7 @@ public abstract class ActorMercado {
         if (inventarioPersonal.obtenerItem(item.getIdObjeto()) != null){
             throw new IllegalArgumentException("El objeto ya está en el inventario");
         }
-        if (oroDisponible < precioFinal){
-            throw new IllegalArgumentException("Oro insuficiente");
-        }
+
         actualizarOro(precioFinal, false);
         inventarioPersonal.agregarItem(item);
     }
