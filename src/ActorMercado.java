@@ -78,6 +78,9 @@ public abstract class ActorMercado {
     }
 
     public void setInventarioPersonal(Inventario inventarioPersonal) {
+        if (inventarioPersonal == null){
+            throw new IllegalArgumentException("Inventario inválido");
+        }
         this.inventarioPersonal = inventarioPersonal;
     }
 }
