@@ -9,6 +9,20 @@ public class CasaSubastas implements INegociable {
     private boolean activa = false;
 
     public CasaSubastas(Coleccionables itemSubastado, ActorMercado vendedor, double precioInicial, int tiempoRestante) {
+
+        if (itemSubastado == null || vendedor == null){
+            throw new IllegalArgumentException("Objeto o vendedor inválido");
+        }
+        if (!Double.isFinite(precioInicial) || precioInicial <= 0){
+            throw new IllegalArgumentException("Precio inicial inválido");
+        }
+        if (tiempoRestante <= 0){
+            throw new IllegalArgumentException("Tiempo inválido");
+        }
+        if (vendedor.getInventarioPersonal().obtenerItem(itemSubastado.getIdObjeto()) != itemSubastado){
+            throw new IllegalArgumentException("El vendedor no posee el objeto");
+        }
+
         this.itemSubastado = itemSubastado;
         this.vendedor = vendedor;
         this.precioInicial = precioInicial;
