@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 /*LÓGICA PRINCIPAL IMPLEMENTADA
 HACE FALTA:
-- Realizar validaciones
 - Hacer pruebas*/
 public class Inventario {
     private ArrayList<Coleccionables> listaObjetos= new ArrayList<>();
@@ -12,7 +11,14 @@ public class Inventario {
         * principal para agregarlo
         * Recuerda validar que el item exista durante las acciones del usuario*/
         if (item == null) {
-            return;
+            throw new IllegalArgumentException("El objeto no existe");
+        }
+
+        if (item.getIdObjeto() == null || item.getIdObjeto().isBlank()){
+            throw new IllegalArgumentException("ID inválido");
+        }
+        if (obtenerItem(item.getIdObjeto()) != null){
+            throw new IllegalArgumentException("El objeto ya existe en el inventario");
         }
         listaObjetos.add(item);
     }
