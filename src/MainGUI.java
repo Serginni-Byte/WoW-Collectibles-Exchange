@@ -36,6 +36,9 @@ public class MainGUI {
         }
 
         GestorAutenticacion auth = new GestorAutenticacion();
+        GestorPersistencia persistencia = new GestorPersistencia();
+        persistencia.cargarUsuarios(auth.getUsuariosPorNombre());
+        persistencia.cargarInventarios(auth.getUsuariosPorNombre(), catalogoGlobal);
         MotorEconomía motor = new MotorEconomía(catalogoGlobal);
         BotComerciante bot = new BotComerciante(motor);
         bot.actualizarOro(ORO_INICIAL_BOT, true);

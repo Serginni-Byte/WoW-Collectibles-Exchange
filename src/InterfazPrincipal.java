@@ -1,10 +1,8 @@
 import javax.swing.*;
+import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Set;
+import java.util.*;
 
 public class InterfazPrincipal extends JFrame {
 
@@ -24,6 +22,7 @@ public class InterfazPrincipal extends JFrame {
 
     // Modelo de negocio existente
     private final GestorAutenticacion auth;
+    private final GestorPersistencia persistencia = new GestorPersistencia();
     private final Inventario catalogoGlobal;
     private final MotorEconomía motorEconomia;
     private final BotComerciante bot;
@@ -296,14 +295,6 @@ public class InterfazPrincipal extends JFrame {
 
         jugadorActual = sesion;
         String clave = sesion.getUsuario().trim().toLowerCase(Locale.ROOT);
-        if (cuentasInicializadas.add(clave)) {
-            for (String id : IDS_INICIALES) {
-                Coleccionables item = catalogoGlobal.obtenerItem(id);
-                if (item != null && jugadorActual.getInventarioPersonal().obtenerItem(id) == null) {
-                    jugadorActual.getInventarioPersonal().agregarItem(item);
-                }
-            }
-        }
         lblMensajeAcceso.setText("Sesión iniciada.");
         lblMensajeAcceso.setForeground(TemaFantasia.EXITO);
         mostrarVista(VISTA_INICIO);
@@ -317,6 +308,7 @@ public class InterfazPrincipal extends JFrame {
         txtLoginContrasena.setText("");
 
         if (creado) {
+            persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
             lblMensajeAcceso.setText(String.format(Locale.US,
                     "Cuenta creada con %.2f oro. Ahora pulsa Ingresar.", ORO_INICIAL_REGISTRO));
             lblMensajeAcceso.setForeground(TemaFantasia.EXITO);
@@ -324,6 +316,22 @@ public class InterfazPrincipal extends JFrame {
             lblMensajeAcceso.setText("No se pudo registrar (campos vacíos o usuario existente).");
             lblMensajeAcceso.setForeground(TemaFantasia.ERROR);
         }
+
+        Coleccionista sesion = auth.login(usuario, contrasena);
+        txtLoginContrasena.setText("");
+
+        jugadorActual = sesion;
+        String clave = sesion.getUsuario().trim().toLowerCase(Locale.ROOT);
+        if (cuentasInicializadas.add(clave)) {
+            for (String id : IDS_INICIALES) {
+                Coleccionables item = catalogoGlobal.obtenerItem(id);
+                if (item != null && jugadorActual.getInventarioPersonal().obtenerItem(id) == null) {
+                    jugadorActual.getInventarioPersonal().agregarItem(item);
+                }
+            }
+        }
+        persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
+
     }
 
     private void cerrarSesion() {
@@ -545,6 +553,7 @@ public class InterfazPrincipal extends JFrame {
             txtInvIdRemover.setText("");
             refrescarInventario(null);
             JOptionPane.showMessageDialog(this, "Removido: " + removido.getNombre());
+            persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
         } else {
             JOptionPane.showMessageDialog(this, "No tienes ese ID en tu inventario.");
         }
@@ -940,6 +949,8 @@ public class InterfazPrincipal extends JFrame {
             agregarLogSubasta(String.format(Locale.US,
                     "VENTA: %s vendido por %.2f oro.",
                     subastaActiva.getItemSubastado().getNombre(), subastaActiva.getPujaActual()));
+            persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
+            persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
         } else {
             lblSubEstado.setText("Estado: Cerrada sin ofertas");
             agregarLogSubasta("Subasta cerrada sin ofertas. El ítem sigue en tu inventario.");
