@@ -1,5 +1,8 @@
 import javax.swing.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
+import java.nio.file.Paths;
 
 public class MainGUI {
 
@@ -9,7 +12,7 @@ public class MainGUI {
     // Súbelo (ej. 2000000.0) si quieres que el bot pueda ofertar por los 4 ítems iniciales caros
     private static final double ORO_INICIAL_BOT = 50000000.0;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         try {
             for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -38,13 +41,37 @@ public class MainGUI {
         GestorAutenticacion auth = new GestorAutenticacion();
         GestorPersistencia persistencia = new GestorPersistencia();
         persistencia.cargarUsuarios(auth.getUsuariosPorNombre());
+
+        GeneradorUsuariosAleatorios generadorDB = new GeneradorUsuariosAleatorios();
+        int importados = generadorDB.importarInventariosDesdeBD(
+                Paths.get("data", "seed_inventarios.csv"),
+                catalogoGlobal,
+                auth,
+                persistencia
+        );
+        if (importados == 0 && auth.getUsuariosPorNombre().size() < 5) {
+            generadorDB.generarYGuardarUsuarios(
+                    6, 6, 12, 25000.0, 150000.0,
+                    catalogoGlobal, auth, persistencia
+            );
+        }
         persistencia.cargarInventarios(auth.getUsuariosPorNombre(), catalogoGlobal);
+
         MotorEconomía motor = new MotorEconomía(catalogoGlobal);
         BotComerciante bot = new BotComerciante(motor);
         bot.actualizarOro(ORO_INICIAL_BOT, true);
 
         SwingUtilities.invokeLater(() -> {
-            InterfazPrincipal ventana = new InterfazPrincipal(auth, catalogoGlobal, motor, bot);
+            final InterfazPrincipal ventana = new InterfazPrincipal(auth, catalogoGlobal, motor, bot);
+            ventana.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+            ventana.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
+                    persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
+                    ventana.dispose();
+                }
+            });
             ventana.setVisible(true);
         });
     }
