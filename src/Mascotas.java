@@ -1,9 +1,16 @@
 public class Mascotas extends Coleccionables{
-    private int nivelActual = 0;
+    private int nivelActual;
     private String familiaAtaque;
 
     public Mascotas(int nivelActual,String familiaAtaque, String idObjeto, String nombre, String rareza, float tasaDrop, double precioBase, boolean descatalogado) {
         super(idObjeto, nombre, rareza, tasaDrop, precioBase, descatalogado);
+        if (nivelActual < 1 || nivelActual > 25) {
+            throw new IllegalArgumentException("Nivel inválido");
+        }
+
+        if (familiaAtaque == null || familiaAtaque.isBlank()) {
+            throw new IllegalArgumentException("Familia de ataque inválida");
+        }
         this.familiaAtaque = familiaAtaque;
         this.nivelActual = nivelActual;
     }
