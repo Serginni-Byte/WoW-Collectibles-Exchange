@@ -36,6 +36,7 @@ public class BotComerciante extends ActorMercado {
     private int cupoObjetivoSubasta = 8;
     private long semillaBase = 20261231L;
     private String ultimaAuditoriaActualizacion = "Sin actualizaciones por subasta aún.";
+    private final Set<String> idsLoteGenerado = new HashSet<>();
 
     public BotComerciante(MotorEconomía motorEconomía) {
         this.motorEconomía = Objects.requireNonNull(motorEconomía);
@@ -71,6 +72,9 @@ public class BotComerciante extends ActorMercado {
         if (ruta != null && Files.isRegularFile(ruta)) {
             try {
                 for (String linea : Files.readAllLines(ruta, StandardCharsets.UTF_8)) {
+                    if (!linea.isEmpty() && linea.charAt(0) == '\uFEFF') {
+                        linea = linea.substring(1);
+                    }
                     String limpio = linea.trim();
                     if (limpio.isEmpty() || limpio.startsWith("#")) {
                         continue;
@@ -107,6 +111,16 @@ public class BotComerciante extends ActorMercado {
 
         long semillaSubasta = derivarSemilla(this.semillaBase, idSubasta, ronda);
         Random rng = new Random(semillaSubasta);
+        String idSubastaNorm = (idSubasta == null) ? "" : idSubasta.trim().toUpperCase(Locale.ROOT);
+
+        // Conservar todo ítem que NO provenga del lote rotativo anterior (compras y trueques)
+        Set<String> idsConservados = new HashSet<>();
+        for (Coleccionables actual : getInventarioPersonal().getListaObjetos()) {
+            String idNorm = actual.getIdObjeto().trim().toUpperCase(Locale.ROOT);
+            if (!idsLoteGenerado.contains(idNorm)) {
+                idsConservados.add(idNorm);
+            }
+        }
 
         Map<String, Coleccionables> diccionarioCatalogo = new HashMap<>();
         for (Coleccionables item : catalogoGlobal.getListaObjetos()) {
@@ -122,7 +136,7 @@ public class BotComerciante extends ActorMercado {
             for (String idRaw : idsPorCategoria.getOrDefault(cat, Collections.emptyList())) {
                 String id = idRaw.trim().toUpperCase(Locale.ROOT);
                 Coleccionables item = diccionarioCatalogo.get(id);
-                if (item != null && vistos.add(id)) {
+                if (item != null && !id.equals(idSubastaNorm) && !idsConservados.contains(id) && vistos.add(id)) {
                     itemsCat.add(item);
                 }
             }
@@ -155,7 +169,7 @@ public class BotComerciante extends ActorMercado {
             if (!candidatosCat.isEmpty()) {
                 Coleccionables elegido = seleccionarConRuleta(candidatosCat, rng, factorSuerte);
                 if (elegido != null) {
-                    seleccion.put(elegido.getIdObjeto().toUpperCase(Locale.ROOT), elegido);
+                    seleccion.put(elegido.getIdObjeto().trim().toUpperCase(Locale.ROOT), elegido);
                     categoriasCubiertas++;
                 }
             }
@@ -166,7 +180,7 @@ public class BotComerciante extends ActorMercado {
         Set<String> vistosCombinados = new HashSet<>();
         for (CategoriaTxt cat : CategoriaTxt.values()) {
             for (Coleccionables item : elegiblesPorCat.get(cat)) {
-                String clave = item.getIdObjeto().toUpperCase(Locale.ROOT);
+                String clave = item.getIdObjeto().trim().toUpperCase(Locale.ROOT);
                 if (!seleccion.containsKey(clave) && vistosCombinados.add(clave)) {
                     poolCombinado.add(item);
                 }
@@ -179,42 +193,62 @@ public class BotComerciante extends ActorMercado {
             if (elegido == null) {
                 break;
             }
-            String clave = elegido.getIdObjeto().toUpperCase(Locale.ROOT);
+            String clave = elegido.getIdObjeto().trim().toUpperCase(Locale.ROOT);
             poolCombinado.remove(elegido);
             seleccion.putIfAbsent(clave, elegido);
         }
 
-        // Regla dura: mínimo 5 ítems (relleno desde catálogo global si los TXT eran insuficientes)
+        // Regla dura: mínimo 5 ítems totales (respaldo ALEATORIO ponderado con rng)
         boolean usoRespaldoGlobal = false;
-        if (seleccion.size() < TAMANO_MINIMO_INVENTARIO) {
-            List<Coleccionables> respaldo = new ArrayList<>(diccionarioCatalogo.values());
-            respaldo.sort((a, b) -> Double.compare(
-                    calcularPeso(b, factorSuerte),
-                    calcularPeso(a, factorSuerte)
-            ));
-            for (Coleccionables item : respaldo) {
-                if (seleccion.size() >= TAMANO_MINIMO_INVENTARIO) {
+        int faltantes = Math.max(0, TAMANO_MINIMO_INVENTARIO - (idsConservados.size() + seleccion.size()));
+        if (faltantes > 0) {
+            List<Coleccionables> respaldo = new ArrayList<>();
+            for (Map.Entry<String, Coleccionables> entry : diccionarioCatalogo.entrySet()) {
+                String clave = entry.getKey();
+                if (!seleccion.containsKey(clave) && !idsConservados.contains(clave) && !clave.equals(idSubastaNorm)) {
+                    respaldo.add(entry.getValue());
+                }
+            }
+            while (faltantes > 0 && !respaldo.isEmpty()) {
+                Coleccionables elegido = seleccionarConRuleta(respaldo, rng, factorSuerte);
+                if (elegido == null) {
                     break;
                 }
-                String clave = item.getIdObjeto().toUpperCase(Locale.ROOT);
-                if (!seleccion.containsKey(clave)) {
-                    usoRespaldoGlobal = true;
-                    seleccion.put(clave, item);
-                }
+                respaldo.remove(elegido);
+                usoRespaldoGlobal = true;
+                seleccion.put(elegido.getIdObjeto().trim().toUpperCase(Locale.ROOT), elegido);
+                faltantes--;
             }
         }
 
-        reemplazarInventarioActivo(new ArrayList<>(seleccion.values()));
+        reemplazarLoteGenerado(new ArrayList<>(seleccion.values()));
         this.ultimaAuditoriaActualizacion = String.format(
                 Locale.US,
-                "seed=%d | umbral=%.2f (relajado=%s) | cats=%d/3 | items=%d | respaldoGlobal=%s",
+                "seed=%d | umbral=%.4f (relajado=%s) | cats=%d/3 | conservados=%d | lote=%d | total=%d | respaldoGlobal=%s",
                 semillaSubasta,
                 umbralProbabilidad,
                 relajoUmbral,
                 categoriasCubiertas,
+                idsConservados.size(),
+                idsLoteGenerado.size(),
                 getInventarioPersonal().getCantidadItems(),
                 usoRespaldoGlobal
         );
+    }
+
+    private void reemplazarLoteGenerado(List<Coleccionables> nuevosItems) {
+        Inventario inv = getInventarioPersonal();
+        for (String idViejo : idsLoteGenerado) {
+            inv.removerItem(idViejo);
+        }
+        idsLoteGenerado.clear();
+        for (Coleccionables item : nuevosItems) {
+            String idNorm = item.getIdObjeto().trim().toUpperCase(Locale.ROOT);
+            if (inv.obtenerItem(idNorm) == null) {
+                inv.agregarItem(item);
+                idsLoteGenerado.add(idNorm);
+            }
+        }
     }
 
     public String getUltimaAuditoriaActualizacion() {
@@ -317,7 +351,9 @@ public class BotComerciante extends ActorMercado {
             case "poco comun", "poco común", "uncommon" -> 0.65;
             case "rara", "raro", "rare" -> 0.38;
             case "epica", "épica", "epico", "épico", "epic" -> 0.18;
+            case "reliquia", "heirloom" -> 0.12;
             case "legendaria", "legendario", "legendary" -> 0.07;
+            case "artefacto", "artifact" -> 0.05;
             default -> 0.50;
         };
         double dropNorm = clamp(item.getTasaDrop() / 100.0, 0.0, 1.0);
@@ -380,6 +416,12 @@ public class BotComerciante extends ActorMercado {
         }
 
         return subasta.recibirPuja(this, ofertaBot);
+    }
+
+    @Override
+    public void comprarObjeto(Coleccionables item, double precioFinal) {
+        super.comprarObjeto(item, precioFinal);
+        idsLoteGenerado.remove(item.getIdObjeto().trim().toUpperCase(Locale.ROOT));
     }
 
     public void generarOferta() {
