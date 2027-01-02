@@ -63,8 +63,7 @@ public class InterfazPrincipal extends JFrame {
     private JTextField txtInvIdRemover;
     private JTextArea txtInvDetalle;
     private PanelImagen imgInvItem;
-    private JButton btnEntrenarMascota;
-    private JButton btnEquiparArmadura;
+
 
     // Controles - Vista Catálogo
     private DefaultTableModel modeloCatalogo;
@@ -516,32 +515,40 @@ public class InterfazPrincipal extends JFrame {
                 txtInvDetalle = crearAreaDetalle()
         );
 
-        JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        JButton btnRemoverSel = TemaFantasia.boton("Remover seleccionado");
-        btnEntrenarMascota = TemaFantasia.boton("Entrenar mascota (+100 XP)");
-        btnEquiparArmadura = TemaFantasia.boton("Equipar visualmente");
-        JButton btnSubastarSel = TemaFantasia.boton("Subastar seleccionado");
-        JButton btnRefrescar = TemaFantasia.boton("Actualizar");
+        JPanel acciones = new JPanel(
+                new FlowLayout(FlowLayout.LEFT, 6, 0));
 
-        btnEntrenarMascota.setEnabled(false);
-        btnEquiparArmadura.setEnabled(false);
+        JButton btnRemoverSel =
+                TemaFantasia.boton("Remover seleccionado");
+
+        JButton btnSubastarSel =
+                TemaFantasia.boton("Subastar seleccionado");
+
+        JButton btnRefrescar =
+                TemaFantasia.boton("Actualizar");
 
         btnRemoverSel.addActionListener(e -> {
             String id = obtenerIdSeleccionado(tablaInventario);
+
             if (id == null) {
-                JOptionPane.showMessageDialog(this, "Selecciona un ítem de la tabla.");
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Selecciona un ítem de la tabla."
+                );
                 return;
             }
+
             removerItemInventario(id);
         });
-        btnEntrenarMascota.addActionListener(e -> entrenarMascotaSeleccionada());
-        btnEquiparArmadura.addActionListener(e -> equiparArmaduraSeleccionada());
-        btnSubastarSel.addActionListener(e -> enviarSeleccionASubasta());
-        btnRefrescar.addActionListener(e -> refrescarInventario(obtenerIdSeleccionado(tablaInventario)));
+
+        btnSubastarSel.addActionListener(
+                e -> enviarSeleccionASubasta());
+
+        btnRefrescar.addActionListener(
+                e -> refrescarInventario(
+                        obtenerIdSeleccionado(tablaInventario)));
 
         acciones.add(btnRemoverSel);
-        acciones.add(btnEntrenarMascota);
-        acciones.add(btnEquiparArmadura);
         acciones.add(btnSubastarSel);
         acciones.add(btnRefrescar);
 
@@ -568,37 +575,26 @@ public class InterfazPrincipal extends JFrame {
 
     private void actualizarDetalleInventario() {
         String id = obtenerIdSeleccionado(tablaInventario);
+
         if (id == null) {
             imgInvItem.mostrarPlaceholder("[ Sin selección ]");
-            txtInvDetalle.setText("Selecciona un ítem para ver sus datos.");
-            btnEntrenarMascota.setEnabled(false);
-            btnEquiparArmadura.setEnabled(false);
+            txtInvDetalle.setText(
+                    "Selecciona un ítem para ver sus datos.");
             return;
         }
-        Coleccionables item = jugadorActual.getInventarioPersonal().obtenerItem(id);
+
+        Coleccionables item = jugadorActual
+                .getInventarioPersonal()
+                .obtenerItem(id);
+
         if (item == null) {
             imgInvItem.mostrarPlaceholder("[ Sin selección ]");
             txtInvDetalle.setText("");
-            btnEntrenarMascota.setEnabled(false);
-            btnEquiparArmadura.setEnabled(false);
             return;
         }
+
         imgInvItem.mostrarImagenPorId(item.getIdObjeto());
         txtInvDetalle.setText(formatearDetalle(item));
-
-        if (item instanceof Mascotas) {
-            Mascotas m = (Mascotas) item;
-            btnEntrenarMascota.setEnabled(m.getNivelActual() < 25);
-        } else {
-            btnEntrenarMascota.setEnabled(false);
-        }
-
-        if (item instanceof ArmaduraArmas) {
-            ArmaduraArmas a = (ArmaduraArmas) item;
-            btnEquiparArmadura.setEnabled(!a.isEquipada());
-        } else {
-            btnEquiparArmadura.setEnabled(false);
-        }
     }
 
     private void removerItemInventario(String id) {
@@ -617,35 +613,8 @@ public class InterfazPrincipal extends JFrame {
         }
     }
 
-    private void entrenarMascotaSeleccionada() {
-        String id = obtenerIdSeleccionado(tablaInventario);
-        if (id == null) {
-            return;
-        }
-        Coleccionables item = jugadorActual.getInventarioPersonal().obtenerItem(id);
-        if (item instanceof Mascotas) {
-            Mascotas m = (Mascotas) item;
-            if (m.getNivelActual() >= 25) {
-                JOptionPane.showMessageDialog(this, "Esta mascota ya está en nivel máximo (25).");
-                return;
-            }
-            m.entrenar(100);
-            refrescarInventario(id);
-        }
-    }
 
-    private void equiparArmaduraSeleccionada() {
-        String id = obtenerIdSeleccionado(tablaInventario);
-        if (id == null) {
-            return;
-        }
-        Coleccionables item = jugadorActual.getInventarioPersonal().obtenerItem(id);
-        if (item instanceof ArmaduraArmas) {
-            ArmaduraArmas a = (ArmaduraArmas) item;
-            a.equiparVisualmente();
-            refrescarInventario(id);
-        }
-    }
+
 
     private void enviarSeleccionASubasta() {
         String id = obtenerIdSeleccionado(tablaInventario);

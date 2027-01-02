@@ -80,7 +80,4 @@ public class ArmaduraArmas extends Coleccionables {
         return this.equipada;
     }
 
-    public void equiparVisualmente() {
-        this.equipada = true;
-    }
 }

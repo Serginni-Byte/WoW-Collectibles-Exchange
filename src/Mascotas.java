@@ -58,11 +58,6 @@ public class Mascotas extends Coleccionables{
         return familiaAtaque;
     }
 
-    public void entrenar(int experiencia){
-        if (experiencia < 100 || this.nivelActual >= 25) {
-            return;
-        }
-        this.nivelActual = Math.min(25, this.nivelActual + (experiencia / 100));
-    }
+
 
 }
