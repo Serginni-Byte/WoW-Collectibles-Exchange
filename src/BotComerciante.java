@@ -255,16 +255,7 @@ public class BotComerciante extends ActorMercado {
         return ultimaAuditoriaActualizacion;
     }
 
-    private void reemplazarInventarioActivo(List<Coleccionables> nuevosItems) {
-        Inventario inv = getInventarioPersonal();
-        List<Coleccionables> actuales = new ArrayList<>(inv.getListaObjetos());
-        for (Coleccionables actual : actuales) {
-            inv.removerItem(actual.getIdObjeto());
-        }
-        for (Coleccionables item : nuevosItems) {
-            inv.agregarItem(item);
-        }
-    }
+
 
     private List<Coleccionables> filtrarPorUmbral(
             List<Coleccionables> items,
@@ -299,10 +290,15 @@ public class BotComerciante extends ActorMercado {
         if (itemOfrecidoJugador == null || itemSolicitadoBot == null) {
             return false;
         }
-        if (itemOfrecidoJugador.getIdObjeto().equalsIgnoreCase(itemSolicitadoBot.getIdObjeto())) {
+        String idJugador = itemOfrecidoJugador.getIdObjeto().trim();
+        String idBot = itemSolicitadoBot.getIdObjeto().trim();
+        if (idJugador.equalsIgnoreCase(idBot)) {
             return false;
         }
-        if (getInventarioPersonal().obtenerItem(itemSolicitadoBot.getIdObjeto()) == null) {
+        if (getInventarioPersonal().obtenerItem(idBot) == null) {
+            return false;
+        }
+        if (getInventarioPersonal().obtenerItem(idJugador) != null) {
             return false;
         }
 
@@ -314,6 +310,58 @@ public class BotComerciante extends ActorMercado {
 
         // Tolerancia de trueque puro: el ítem del jugador debe cubrir al menos el 85% del valor del bot
         return valorJugador >= valorBot * 0.85;
+    }
+
+    public void realizarTrueque(
+            ActorMercado jugador,
+            Coleccionables itemOfrecidoJugador,
+            Coleccionables itemSolicitadoBot
+    ) {
+        if (jugador == null || itemOfrecidoJugador == null || itemSolicitadoBot == null) {
+            throw new IllegalArgumentException("Datos de intercambio inválidos.");
+        }
+        String idJugador = itemOfrecidoJugador.getIdObjeto().trim();
+        String idBot = itemSolicitadoBot.getIdObjeto().trim();
+        if (idJugador.equalsIgnoreCase(idBot)) {
+            throw new IllegalArgumentException("No puedes intercambiar el mismo ID.");
+        }
+        if (jugador.getInventarioPersonal().obtenerItem(idJugador) == null) {
+            throw new IllegalStateException("Ya no posees el ítem ofrecido.");
+        }
+        if (jugador.getInventarioPersonal().obtenerItem(idBot) != null) {
+            throw new IllegalStateException("Ya tienes ese ítem en tu inventario.");
+        }
+        if (getInventarioPersonal().obtenerItem(idBot) == null) {
+            throw new IllegalStateException("El bot ya no posee el ítem solicitado.");
+        }
+        if (getInventarioPersonal().obtenerItem(idJugador) != null) {
+            throw new IllegalStateException("El bot ya posee el ítem que intentas ofrecer.");
+        }
+        if (!aceptarIntercambio(itemOfrecidoJugador, itemSolicitadoBot)) {
+            throw new IllegalStateException("El ítem ofrecido no cubre el 85% del valor del bot.");
+        }
+
+        Coleccionables saleJugador = jugador.getInventarioPersonal().removerItem(idJugador);
+        Coleccionables saleBot = getInventarioPersonal().removerItem(idBot);
+        boolean agregadoAJugador = false;
+        try {
+            jugador.getInventarioPersonal().agregarItem(saleBot);
+            agregadoAJugador = true;
+            getInventarioPersonal().agregarItem(saleJugador);
+            idsLoteGenerado.remove(idBot.toUpperCase(Locale.ROOT));
+            idsLoteGenerado.remove(idJugador.toUpperCase(Locale.ROOT));
+        } catch (RuntimeException ex) {
+            if (agregadoAJugador) {
+                jugador.getInventarioPersonal().removerItem(idBot);
+            }
+            if (jugador.getInventarioPersonal().obtenerItem(idJugador) == null) {
+                jugador.getInventarioPersonal().agregarItem(saleJugador);
+            }
+            if (getInventarioPersonal().obtenerItem(idBot) == null) {
+                getInventarioPersonal().agregarItem(saleBot);
+            }
+            throw ex;
+        }
     }
 
     private Coleccionables seleccionarConRuleta(
