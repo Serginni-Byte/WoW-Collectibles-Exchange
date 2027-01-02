@@ -106,8 +106,12 @@ public class GeneradorUsuariosAleatorios {
                 double oro = Double.parseDouble(partes[2].trim().replace(',', '.'));
                 String idsRaw = partes[3].trim();
 
-                if (!auth.existeUsuario(usuario)) {
-                    auth.registrar(usuario, pass, oro);
+                if (auth.existeUsuario(usuario)) {
+                    // No repoblar cuentas existentes para evitar resucitar ítems vendidos/borrados
+                    continue;
+                }
+                if (!auth.registrar(usuario, pass, oro)) {
+                    continue;
                 }
 
                 Coleccionista cuenta = auth.getUsuariosPorNombre().get(usuario.toLowerCase());

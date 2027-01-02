@@ -41,8 +41,6 @@ public class MainGUI {
         GestorAutenticacion auth = new GestorAutenticacion();
         GestorPersistencia persistencia = new GestorPersistencia();
         persistencia.cargarUsuarios(auth.getUsuariosPorNombre());
-        persistencia.cargarInventarios(auth.getUsuariosPorNombre(), catalogoGlobal);
-
 
         GeneradorUsuariosAleatorios generadorDB = new GeneradorUsuariosAleatorios();
         int importados = generadorDB.importarInventariosDesdeBD(
@@ -57,6 +55,7 @@ public class MainGUI {
                     catalogoGlobal, auth, persistencia
             );
         }
+        persistencia.cargarInventarios(auth.getUsuariosPorNombre(), catalogoGlobal);
 
         MotorEconomía motor = new MotorEconomía(catalogoGlobal);
         BotComerciante bot = new BotComerciante(motor);
