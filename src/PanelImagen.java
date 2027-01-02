@@ -5,7 +5,8 @@ import java.io.File;
 
 public class PanelImagen extends JPanel {
 
-    private static final String CARPETA_IMAGENES = "imagenes";
+    private static final String[] CARPETAS_IMAGENES = {"images", "images/items", "imagenes"};
+    private static final String[] EXTENSIONES_IMAGEN = {".png", ".jpg", ".jpeg", ".gif"};
     private final JLabel lblContenido;
     private final int ancho;
     private final int alto;
@@ -17,11 +18,11 @@ public class PanelImagen extends JPanel {
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(ancho, alto));
         setMinimumSize(new Dimension(ancho, alto));
-        setBackground(new Color(240, 240, 240));
-        setBorder(new LineBorder(new Color(180, 180, 180)));
+        setBackground(TemaFantasia.CAMPO);
+        setBorder(new LineBorder(TemaFantasia.BORDE));
 
         lblContenido = new JLabel(textoInicial, SwingConstants.CENTER);
-        lblContenido.setForeground(new Color(100, 100, 100));
+        lblContenido.setForeground(TemaFantasia.SUAVE);
         lblContenido.setFont(new Font("SansSerif", Font.PLAIN, 11));
         add(lblContenido, BorderLayout.CENTER);
     }
@@ -66,14 +67,16 @@ public class PanelImagen extends JPanel {
             mostrarPlaceholder("[ Sin imagen ]");
             return;
         }
-        String[] extensiones = {".png", ".jpg", ".jpeg"};
-        for (String ext : extensiones) {
-            File f = new File(CARPETA_IMAGENES, idObjeto + ext);
-            if (f.exists() && f.isFile()) {
-                mostrarImagen(f.getPath(), "[ Sin imagen ]");
-                return;
+        String idLimpio = idObjeto.trim();
+        for (String carpeta : CARPETAS_IMAGENES) {
+            for (String ext : EXTENSIONES_IMAGEN) {
+                File f = new File(carpeta, idLimpio + ext);
+                if (f.isFile()) {
+                    mostrarImagen(f.getPath(), "[ Sin imagen ]");
+                    return;
+                }
             }
         }
-        mostrarPlaceholder("<html><center>[ Espacio imagen ]<br>" + idObjeto + "</center></html>");
+        mostrarPlaceholder("<html><center>[ Espacio imagen ]<br>" + idLimpio + "</center></html>");
     }
 }

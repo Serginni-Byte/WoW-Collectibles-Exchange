@@ -1,3 +1,6 @@
 fecha;idObjeto;vendedor;comprador;precioFinal
 2026-12-30 20:48:26;ARM-001;Sergio;BotComerciante;45317.75
+2026-12-31 17:01:48;PET-318;liadrin_138_5;BotComerciante;3603.26
+2026-12-31 17:07:58;ARM-100;liadrin_138_5;BotComerciante;33183.24
+2026-12-31 17:16:52;ARM-100;liadrin_138_5;BotComerciante;33183.24
 2026-12-31 17:56:41;PET-170;Sergio;BotComerciante;535420.95

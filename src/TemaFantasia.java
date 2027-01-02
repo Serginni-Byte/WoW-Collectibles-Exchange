@@ -29,6 +29,7 @@ public final class TemaFantasia {
     public static final Font NORMAL = new Font("SansSerif", Font.PLAIN, 13);
     public static final Font TITULO = new Font("Serif", Font.BOLD, 25);
 
+
     private TemaFantasia() {}
 
     /** Antes de crear los controles de la ventana. */
@@ -69,6 +70,7 @@ public final class TemaFantasia {
         UIManager.put("TableHeader.foreground", ORO);
     }
 
+
     public static Border marco(String titulo) {
         TitledBorder b = BorderFactory.createTitledBorder(
             BorderFactory.createCompoundBorder(
@@ -97,16 +99,46 @@ public final class TemaFantasia {
 
     private static BufferedImage cargarImagen(String ruta) {
         if (ruta == null || ruta.isEmpty()) return null;
-        try (InputStream in = TemaFantasia.class.getResourceAsStream("/" + ruta)) {
-            if (in != null) return ImageIO.read(in);
-            File f = new File(ruta);
-            if (f.isFile()) return ImageIO.read(f);
-        } catch (IOException | SecurityException ex) {
-            // Sin archivo o imagen inválida: usar el fondo pintado.
+
+        BufferedImage directa = leerImagenSiExiste(ruta);
+        if (directa != null) return directa;
+
+        String normalizada = ruta.replace('\\', '/');
+        int ultimaBarra = normalizada.lastIndexOf('/');
+        String archivo = ultimaBarra >= 0 ? normalizada.substring(ultimaBarra + 1) : normalizada;
+        int ultimoPunto = archivo.lastIndexOf('.');
+        String nombreBase = ultimoPunto > 0 ? archivo.substring(0, ultimoPunto) : archivo;
+
+        String[] carpetas = {"images", "imagenes"};
+        String[] extensiones = {".png", ".jpg", ".jpeg"};
+        for (String carpeta : carpetas) {
+            for (String ext : extensiones) {
+                BufferedImage encontrada = leerImagenSiExiste(carpeta + "/" + nombreBase + ext);
+                if (encontrada != null) return encontrada;
+            }
         }
         return null;
     }
 
+    private static BufferedImage leerImagenSiExiste(String ruta) {
+        try (InputStream in = TemaFantasia.class.getResourceAsStream("/" + ruta)) {
+            if (in != null) {
+                BufferedImage img = ImageIO.read(in);
+                if (img != null) return img;
+            }
+        } catch (IOException | SecurityException ex) {
+            // Probar en disco
+        }
+        try {
+            File f = new File(ruta);
+            if (f.isFile()) {
+                return ImageIO.read(f);
+            }
+        } catch (IOException | SecurityException ex) {
+            // Sin archivo o formato no soportado por ImageIO (ej. .webp / .avif)
+        }
+        return null;
+    }
     private static void cubrir(Graphics2D g, BufferedImage imagen, int w, int h) {
         double escala = Math.max(w / (double) imagen.getWidth(), h / (double) imagen.getHeight());
         int iw = (int) Math.ceil(imagen.getWidth() * escala);
