@@ -30,7 +30,6 @@ public class GeneradorUsuariosAleatorios {
         this.random = new Random(semilla);
     }
 
-
     public int generarYGuardarUsuarios(
             int cantidadUsuarios,
             int minItems,
@@ -76,7 +75,6 @@ public class GeneradorUsuariosAleatorios {
         return creados;
     }
 
-
     public int importarInventariosDesdeBD(
             Path rutaArchivo,
             Inventario catalogoGlobal,
@@ -88,6 +86,7 @@ public class GeneradorUsuariosAleatorios {
             return 0;
         }
 
+        int usuariosCreados = 0;
         int asignaciones = 0;
         try (BufferedReader br = Files.newBufferedReader(objetivo, StandardCharsets.UTF_8)) {
             br.readLine(); // Encabezado: usuario;contrasena;oro;ids_separados_por_coma
@@ -113,6 +112,7 @@ public class GeneradorUsuariosAleatorios {
                 if (!auth.registrar(usuario, pass, oro)) {
                     continue;
                 }
+                usuariosCreados++;
 
                 Coleccionista cuenta = auth.getUsuariosPorNombre().get(usuario.toLowerCase());
                 if (cuenta == null || idsRaw.isEmpty()) {
@@ -130,7 +130,7 @@ public class GeneradorUsuariosAleatorios {
             }
         }
 
-        if (persistencia != null) {
+        if (persistencia != null && (usuariosCreados > 0 || asignaciones > 0)) {
             persistencia.guardarUsuarios(auth.getUsuariosPorNombre().values());
             persistencia.guardarInventarios(auth.getUsuariosPorNombre().values());
         }
